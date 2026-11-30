@@ -16,9 +16,12 @@ import {
   Printer, 
   ChevronRight, 
   FileCheck, 
-  ChevronDown
+  ChevronDown,
+  Share2,
+  Check
 } from 'lucide-react';
 import emailjs from '@emailjs/browser';
+import { getEventPaymentShareUrl } from '../utils/urlRouter';
 
 // ── EmailJS config ─────────────────────────────────────────────
 const EMAILJS_SERVICE_ID = 'service_j7a181v';
@@ -117,6 +120,27 @@ export default function VendorPaymentPage({ event, onBack, onSuccessReturn }: Ve
   const [transactionDate, setTransactionDate] = useState('');
   const [formError, setFormError] = useState<string | null>(null);
   const [emailDispatched, setEmailDispatched] = useState<boolean | null>(null);
+  const [linkCopied, setLinkCopied] = useState(false);
+
+  const handleCopyPaymentLink = async () => {
+    const paymentUrl = getEventPaymentShareUrl(event);
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(paymentUrl);
+      } else {
+        const el = document.createElement('textarea');
+        el.value = paymentUrl;
+        document.body.appendChild(el);
+        el.select();
+        document.execCommand('copy');
+        document.body.removeChild(el);
+      }
+      setLinkCopied(true);
+      setTimeout(() => setLinkCopied(false), 3000);
+    } catch (err) {
+      console.error('Failed to copy payment link', err);
+    }
+  };
 
   // Auto-redirect to events page after payment processing page is displayed for a few seconds
   const redirectTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -386,9 +410,30 @@ export default function VendorPaymentPage({ event, onBack, onSuccessReturn }: Ve
               <span>Back to {event.title}</span>
             </button>
 
-            <div className="flex items-center space-x-2 text-xs text-charcoal/70 dark:text-cream/75">
-              <ShieldCheck className="h-4 w-4 text-forest dark:text-gold" />
-              <span className="font-mono text-[11px] font-semibold">256-Bit SSL Encrypted Payment</span>
+            <div className="flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                onClick={handleCopyPaymentLink}
+                id="copy-payment-link-btn"
+                className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg border border-gold/30 bg-white dark:bg-[#131F1B] hover:bg-gold/10 dark:hover:bg-gold/15 text-forest dark:text-gold text-[11px] font-semibold transition-colors cursor-pointer"
+              >
+                {linkCopied ? (
+                  <>
+                    <Check className="h-3.5 w-3.5 text-emerald-500" />
+                    <span className="text-emerald-600 dark:text-emerald-400">Payment Link Copied!</span>
+                  </>
+                ) : (
+                  <>
+                    <Share2 className="h-3.5 w-3.5 text-gold" />
+                    <span>Copy Payment Link</span>
+                  </>
+                )}
+              </button>
+
+              <div className="flex items-center space-x-2 text-xs text-charcoal/70 dark:text-cream/75">
+                <ShieldCheck className="h-4 w-4 text-forest dark:text-gold" />
+                <span className="font-mono text-[11px] font-semibold">256-Bit SSL Encrypted Payment</span>
+              </div>
             </div>
           </div>
         )}

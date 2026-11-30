@@ -82,8 +82,17 @@ export function parseInitialUrlState(events: Event[]): {
 } {
   try {
     const searchParams = new URLSearchParams(window.location.search);
-    const hash = window.location.hash ? window.location.hash.replace(/^#\/?/, '') : '';
-    const path = window.location.pathname ? window.location.pathname.replace(/^\//, '') : '';
+    const hash = window.location.hash ? window.location.hash.replace(/^#\/?|\/+$/g, '') : '';
+    const path = window.location.pathname ? window.location.pathname.replace(/^\/+|\/+$/g, '') : '';
+
+    // Check for page param: ?page=events, ?page=payment, ?page=vendors, etc.
+    const pageParam = searchParams.get('page') as PageType | null;
+    const validPages: PageType[] = [
+      'home', 'events', 'vendor-info', 'vendors', 'contact', 
+      'event-detail', 'terms-of-service', 
+      'privacy-policy', 'sponsorship-deck', 'about', 'faq', 'refund-policy',
+      'payment'
+    ];
 
     // Check for event query parameters: ?event=... or ?id=... or ?slug=... or ?event_id=...
     const eventQuery = 
@@ -92,6 +101,42 @@ export function parseInitialUrlState(events: Event[]): {
       searchParams.get('slug') || 
       searchParams.get('event_id') || 
       searchParams.get('e');
+
+    // Prioritize explicit payment routes BEFORE generic event-detail matching
+    if (pageParam === 'payment' || hash === 'pay' || hash === 'payment' || path === 'pay' || path === 'payment') {
+      const matched = eventQuery ? findEventInList(eventQuery, events) : null;
+      return {
+        page: 'payment',
+        selectedEventId: matched ? matched.id : (events.length > 0 ? events[0].id : null),
+        searchQuery: ''
+      };
+    }
+
+    // Check hash-based payment route e.g. #/payment/union-station-holiday-market or #/event/ev-86/payment
+    if (hash.startsWith('payment/') || hash.startsWith('pay/') || /^events?\/[^/]+\/pay(ment)?$/i.test(hash)) {
+      const hashPaymentQuery = hash.startsWith('payment/') || hash.startsWith('pay/')
+        ? hash.replace(/^pay(ment)?\//, '')
+        : hash.replace(/^events?\//, '').replace(/\/pay(ment)?$/i, '');
+      const matched = findEventInList(hashPaymentQuery, events) || (eventQuery ? findEventInList(eventQuery, events) : null);
+      return {
+        page: 'payment',
+        selectedEventId: matched ? matched.id : (events.length > 0 ? events[0].id : null),
+        searchQuery: ''
+      };
+    }
+
+    // Check path-based payment route e.g. /payment/union-station-holiday-market or /event/ev-86/payment
+    if (path.startsWith('payment/') || path.startsWith('pay/') || /^events?\/[^/]+\/pay(ment)?$/i.test(path)) {
+      const pathPaymentQuery = path.startsWith('payment/') || path.startsWith('pay/')
+        ? path.replace(/^pay(ment)?\//, '')
+        : path.replace(/^events?\//, '').replace(/\/pay(ment)?$/i, '');
+      const matched = findEventInList(pathPaymentQuery, events) || (eventQuery ? findEventInList(eventQuery, events) : null);
+      return {
+        page: 'payment',
+        selectedEventId: matched ? matched.id : (events.length > 0 ? events[0].id : null),
+        searchQuery: ''
+      };
+    }
 
     if (eventQuery) {
       const matched = findEventInList(eventQuery, events);
@@ -149,25 +194,6 @@ export function parseInitialUrlState(events: Event[]): {
       };
     }
 
-    // Check for page param: ?page=events, ?page=payment, ?page=vendors, etc.
-    const pageParam = searchParams.get('page') as PageType | null;
-    const validPages: PageType[] = [
-      'home', 'events', 'vendor-info', 'vendors', 'contact', 
-      'event-detail', 'terms-of-service', 
-      'privacy-policy', 'sponsorship-deck', 'about', 'faq', 'refund-policy',
-      'payment'
-    ];
-
-    if (pageParam === 'payment') {
-      const eventQuery = searchParams.get('event') || searchParams.get('id') || searchParams.get('slug');
-      const matched = eventQuery ? findEventInList(eventQuery, events) : null;
-      return {
-        page: 'payment',
-        selectedEventId: matched ? matched.id : (events.length > 0 ? events[0].id : null),
-        searchQuery: ''
-      };
-    }
-
     if (pageParam && validPages.includes(pageParam)) {
       return {
         page: pageParam,
@@ -211,7 +237,9 @@ export function updateBrowserUrl(
   searchQuery?: string
 ): void {
   try {
-    let newUrl = window.location.pathname;
+    const rawPathname = window.location.pathname || '/';
+    const basePathname = /^\/(events?|pay(ment)?)\b/i.test(rawPathname) ? '/' : rawPathname;
+    let newUrl = basePathname;
     const params = new URLSearchParams();
 
     if (page === 'event-detail' && eventId) {
@@ -242,7 +270,7 @@ export function updateBrowserUrl(
     }
 
     const queryString = params.toString();
-    newUrl = queryString ? `${window.location.pathname}?${queryString}` : window.location.pathname;
+    newUrl = queryString ? `${basePathname}?${queryString}` : basePathname;
 
     if (replace) {
       window.history.replaceState({ page, eventId }, '', newUrl);
@@ -264,6 +292,18 @@ export function updateBrowserUrl(
 export function getEventShareUrl(event: Event): string {
   const slug = getEventSlug(event);
   const origin = typeof window !== 'undefined' ? window.location.origin : '';
-  const pathname = typeof window !== 'undefined' ? window.location.pathname : '/';
+  const rawPathname = typeof window !== 'undefined' ? window.location.pathname : '/';
+  const pathname = /^\/(events?|pay(ment)?)\b/i.test(rawPathname) ? '/' : rawPathname;
   return `${origin}${pathname}?event=${slug}`;
+}
+
+/**
+ * Generates a direct shareable payment link URL for a specific event
+ */
+export function getEventPaymentShareUrl(event: Event): string {
+  const slug = getEventSlug(event);
+  const origin = typeof window !== 'undefined' ? window.location.origin : '';
+  const rawPathname = typeof window !== 'undefined' ? window.location.pathname : '/';
+  const pathname = /^\/(events?|pay(ment)?)\b/i.test(rawPathname) ? '/' : rawPathname;
+  return `${origin}${pathname}?page=payment&event=${slug}`;
 }

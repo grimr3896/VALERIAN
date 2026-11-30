@@ -48,12 +48,12 @@ import {
 } from 'lucide-react';
 
 export default function App() {
-  const [currentPage, setCurrentPage] = useState<PageType>('home');
-  const [selectedEventId, setSelectedEventId] = useState<string | null>(null);
+  const [currentPage, setCurrentPage] = useState<PageType>(() => parseInitialUrlState(EVENTS_DATA).page);
+  const [selectedEventId, setSelectedEventId] = useState<string | null>(() => parseInitialUrlState(EVENTS_DATA).selectedEventId);
   const [selectedEventForApplication, setSelectedEventForApplication] = useState<string>('');
-  const [activeFilter, setActiveFilter] = useState<string>('All');
+  const [activeFilter, setActiveFilter] = useState<string>(() => parseInitialUrlState(EVENTS_DATA).activeFilter || 'All');
   const [timeFilter, setTimeFilter] = useState<'upcoming' | 'past'>('upcoming');
-  const [searchQuery, setSearchQuery] = useState<string>('');
+  const [searchQuery, setSearchQuery] = useState<string>(() => parseInitialUrlState(EVENTS_DATA).searchQuery || '');
   const [theme, setTheme] = useState<'light' | 'dark'>(() => {
     try {
       if (typeof window !== 'undefined' && window.localStorage) {
