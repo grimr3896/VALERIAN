@@ -578,10 +578,10 @@ export const ALL_VENDOR_EVENTS: UpcomingVendorEvent[] = [
     "location": "Las Vegas, NV"
   },
   {
-    "id": "holiday-kickoff-food-vendor-festival-2026",
-    "name": "Holiday Kickoff Food & Vendor Festival 2026",
-    "date": "Nov 27–29, 2026",
-    "location": "1701 North Highland Avenue, Tampa, FL 33602"
+    "id": "union-station-holiday-market",
+    "name": "Union Station Holiday Market",
+    "date": "Dec 6, 2026",
+    "location": "Worcester, MA"
   }
 ];
 

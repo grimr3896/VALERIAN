@@ -373,56 +373,56 @@ export default function VendorPaymentPage({ event, onBack, onSuccessReturn }: Ve
   const isProcessing = isPaidSuccess || isSubmitting;
 
   return (
-    <div className="min-h-screen bg-cream/30 py-10">
+    <div className="min-h-screen bg-cream/30 dark:bg-[#0B1411] py-10 transition-colors duration-300">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         {!isProcessing && (
           <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-gold/20 mb-8">
             <button
               onClick={onBack}
               id="back-to-event-from-payment"
-              className="inline-flex items-center space-x-2 text-xs font-bold uppercase tracking-wider text-forest hover:text-gold transition-colors cursor-pointer"
+              className="inline-flex items-center space-x-2 text-xs font-bold uppercase tracking-wider text-forest dark:text-cream hover:text-gold transition-colors cursor-pointer"
             >
               <ArrowLeft className="h-4 w-4 text-gold" />
               <span>Back to {event.title}</span>
             </button>
 
-            <div className="flex items-center space-x-2 text-xs text-charcoal/70">
-              <ShieldCheck className="h-4 w-4 text-forest" />
+            <div className="flex items-center space-x-2 text-xs text-charcoal/70 dark:text-cream/75">
+              <ShieldCheck className="h-4 w-4 text-forest dark:text-gold" />
               <span className="font-mono text-[11px] font-semibold">256-Bit SSL Encrypted Payment</span>
             </div>
           </div>
         )}
 
         {isProcessing ? (
-          <div className="max-w-2xl mx-auto bg-white rounded-3xl border border-gold/30 shadow-lg p-10 sm:p-14 text-center my-8 animate-fadeIn">
+          <div className="max-w-2xl mx-auto bg-white dark:bg-[#131F1B] rounded-3xl border border-gold/30 shadow-lg p-10 sm:p-14 text-center my-8 animate-fadeIn">
             {/* Elegant spinner & security icon */}
             <div className="flex justify-center mb-6">
               <div className="relative flex items-center justify-center">
-                <div className="w-16 h-16 rounded-full border-4 border-gold/20 border-t-forest animate-spin" />
+                <div className="w-16 h-16 rounded-full border-4 border-gold/20 border-t-forest dark:border-t-gold animate-spin" />
                 <div className="absolute inset-0 flex items-center justify-center">
                   <ShieldCheck className="w-6 h-6 text-gold" />
                 </div>
               </div>
             </div>
 
-            <h2 className="font-mono text-xl sm:text-2xl font-bold tracking-wider text-forest uppercase">
+            <h2 className="font-mono text-xl sm:text-2xl font-bold tracking-wider text-forest dark:text-cream uppercase">
               TRANSACTION PROCESSING, PLEASE WAIT.
             </h2>
 
-            <p className="mt-3 text-sm text-charcoal/70 font-light max-w-md mx-auto leading-relaxed">
+            <p className="mt-3 text-sm text-charcoal/70 dark:text-cream/75 font-light max-w-md mx-auto leading-relaxed">
               Authorizing your payment and securing your vendor booth for{' '}
-              <strong className="text-forest font-semibold">{event.title}</strong>...
+              <strong className="text-forest dark:text-gold font-semibold">{event.title}</strong>...
             </p>
 
             {/* Subtle animated progress bar */}
-            <div className="mt-6 max-w-xs mx-auto bg-forest/10 rounded-full h-1.5 overflow-hidden">
+            <div className="mt-6 max-w-xs mx-auto bg-forest/10 dark:bg-white/10 rounded-full h-1.5 overflow-hidden">
               <div 
-                className="bg-forest h-full rounded-full animate-pulse"
+                className="bg-forest dark:bg-gold h-full rounded-full animate-pulse"
                 style={{ width: '100%' }}
               />
             </div>
 
-            <p className="mt-4 text-xs font-mono text-charcoal/60 uppercase tracking-wider flex items-center justify-center gap-1.5">
+            <p className="mt-4 text-xs font-mono text-charcoal/60 dark:text-cream/60 uppercase tracking-wider flex items-center justify-center gap-1.5">
               <span>Redirecting to events calendar</span>
               <span className="inline-flex space-x-0.5">
                 <span className="animate-bounce">.</span>
@@ -441,7 +441,7 @@ export default function VendorPaymentPage({ event, onBack, onSuccessReturn }: Ve
                     onBack();
                   }
                 }}
-                className="text-xs text-charcoal/60 hover:text-forest underline transition-colors cursor-pointer"
+                className="text-xs text-charcoal/60 dark:text-cream/60 hover:text-forest dark:hover:text-gold underline transition-colors cursor-pointer"
               >
                 Click here if not redirected automatically
               </button>
@@ -450,17 +450,17 @@ export default function VendorPaymentPage({ event, onBack, onSuccessReturn }: Ve
         ) : (
           <div className="max-w-3xl mx-auto space-y-8">
             <div className="text-center sm:text-left">
-              <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-gold/20 border border-gold/30 text-forest text-[11px] font-bold uppercase tracking-wider mb-2">
-                <CreditCard className="h-3.5 w-3.5 text-forest" />
+              <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-gold/20 border border-gold/30 text-forest dark:text-gold text-[11px] font-bold uppercase tracking-wider mb-2">
+                <CreditCard className="h-3.5 w-3.5 text-forest dark:text-gold" />
                 <span>Approved Vendor Space Payment</span>
               </div>
-              <h1 className="font-serif text-3xl sm:text-4xl font-bold text-forest">
+              <h1 className="font-serif text-3xl sm:text-4xl font-bold text-forest dark:text-cream">
                 Complete Your Booth Fee Payment
               </h1>
-              <p className="text-charcoal/70 text-sm font-light mt-1 max-w-2xl leading-relaxed">
+              <p className="text-charcoal/70 dark:text-cream/75 text-sm font-light mt-1 max-w-2xl leading-relaxed">
                 {isVendorIdValid ? (
                   <>
-                    Authorized rate for Vendor ID <strong className="font-mono text-forest">{normalizedVendorId}</strong> finalized for <strong>{event.title}</strong> (${feeDueToday}.00 USD).
+                    Authorized rate for Vendor ID <strong className="font-mono text-forest dark:text-gold">{normalizedVendorId}</strong> finalized for <strong>{event.title}</strong> (${feeDueToday}.00 USD).
                   </>
                 ) : (
                   <>
@@ -471,29 +471,29 @@ export default function VendorPaymentPage({ event, onBack, onSuccessReturn }: Ve
             </div>
 
             {formError && (
-              <div className="p-4 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs flex items-start space-x-2.5 animate-shake">
-                <AlertCircle className="h-4 w-4 shrink-0 mt-0.5 text-red-600" />
+              <div className="p-4 rounded-xl bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-800/60 text-red-700 dark:text-red-200 text-xs flex items-start space-x-2.5 animate-shake">
+                <AlertCircle className="h-4 w-4 shrink-0 mt-0.5 text-red-600 dark:text-red-400" />
                 <span className="font-medium">{formError}</span>
               </div>
             )}
 
             <form onSubmit={handleSubmitPayment} className="space-y-6" id="vendor-card-payment-form">
-              <div className="p-6 sm:p-7 rounded-2xl bg-white border border-gold/20 shadow-sm space-y-5">
+              <div className="p-6 sm:p-7 rounded-2xl bg-white dark:bg-[#131F1B] border border-gold/20 shadow-sm space-y-5">
                 <div className="border-b border-gold/15 pb-4">
                   <div className="flex items-center space-x-3">
-                    <div className="w-8 h-8 rounded-full bg-forest/10 text-forest font-bold flex items-center justify-center text-xs border border-forest/20 shadow-2xs">
-                      <Building className="h-4 w-4 text-forest" />
+                    <div className="w-8 h-8 rounded-full bg-forest/10 dark:bg-gold/15 text-forest dark:text-gold font-bold flex items-center justify-center text-xs border border-forest/20 dark:border-gold/30 shadow-2xs">
+                      <Building className="h-4 w-4 text-forest dark:text-gold" />
                     </div>
                     <div>
-                      <h2 className="font-serif text-lg font-bold text-forest">Vendor Credentials & Pre-Approval</h2>
-                      <p className="text-xs text-charcoal/60 font-light">Confirm business profile and enter official Valerian Events approval ID</p>
+                      <h2 className="font-serif text-lg font-bold text-forest dark:text-cream">Vendor Credentials & Pre-Approval</h2>
+                      <p className="text-xs text-charcoal/60 dark:text-cream/65 font-light">Confirm business profile and enter official Valerian Events approval ID</p>
                     </div>
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-charcoal/80 mb-1">
+                    <label className="block text-xs font-bold uppercase tracking-wider text-charcoal/80 dark:text-gold mb-1">
                       Business or Brand Name *
                     </label>
                     <div className="relative">
@@ -504,13 +504,13 @@ export default function VendorPaymentPage({ event, onBack, onSuccessReturn }: Ve
                         value={businessName}
                         onChange={(e) => setBusinessName(e.target.value)}
                         placeholder="e.g. Sabor Latino Street Eats"
-                        className="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-gold/30 bg-cream/20 text-xs text-charcoal focus:outline-hidden focus:border-forest focus:bg-white"
+                        className="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-gold/30 bg-cream/20 dark:bg-[#0D1713] text-xs text-charcoal dark:text-cream placeholder:text-charcoal/45 dark:placeholder:text-cream/35 focus:outline-hidden focus:border-forest dark:focus:border-gold focus:bg-white dark:focus:bg-[#111E19]"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-charcoal/80 mb-1">
+                    <label className="block text-xs font-bold uppercase tracking-wider text-charcoal/80 dark:text-gold mb-1">
                       Primary Contact Person *
                     </label>
                     <div className="relative">
@@ -521,13 +521,13 @@ export default function VendorPaymentPage({ event, onBack, onSuccessReturn }: Ve
                         value={contactName}
                         onChange={(e) => setContactName(e.target.value)}
                         placeholder="e.g. Elena Rodriguez"
-                        className="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-gold/30 bg-cream/20 text-xs text-charcoal focus:outline-hidden focus:border-forest focus:bg-white"
+                        className="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-gold/30 bg-cream/20 dark:bg-[#0D1713] text-xs text-charcoal dark:text-cream placeholder:text-charcoal/45 dark:placeholder:text-cream/35 focus:outline-hidden focus:border-forest dark:focus:border-gold focus:bg-white dark:focus:bg-[#111E19]"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-charcoal/80 mb-1">
+                    <label className="block text-xs font-bold uppercase tracking-wider text-charcoal/80 dark:text-gold mb-1">
                       Confirmation Receipt Email *
                     </label>
                     <div className="relative">
@@ -538,16 +538,16 @@ export default function VendorPaymentPage({ event, onBack, onSuccessReturn }: Ve
                         value={contactEmail}
                         onChange={(e) => setContactEmail(e.target.value)}
                         placeholder="elena@example.com"
-                        className="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-gold/30 bg-cream/20 text-xs text-charcoal focus:outline-hidden focus:border-forest focus:bg-white"
+                        className="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-gold/30 bg-cream/20 dark:bg-[#0D1713] text-xs text-charcoal dark:text-cream placeholder:text-charcoal/45 dark:placeholder:text-cream/35 focus:outline-hidden focus:border-forest dark:focus:border-gold focus:bg-white dark:focus:bg-[#111E19]"
                       />
                     </div>
-                    <p className="text-[10px] text-charcoal/60 mt-1">
+                    <p className="text-[10px] text-charcoal/60 dark:text-cream/60 mt-1">
                       Official transaction receipt and credentials will be sent to this email address.
                     </p>
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-charcoal/80 mb-1">
+                    <label className="block text-xs font-bold uppercase tracking-wider text-charcoal/80 dark:text-gold mb-1">
                       Contact Phone Number *
                     </label>
                     <div className="relative">
@@ -558,19 +558,19 @@ export default function VendorPaymentPage({ event, onBack, onSuccessReturn }: Ve
                         value={contactPhone}
                         onChange={(e) => setContactPhone(e.target.value)}
                         placeholder="(305) 555-0199"
-                        className="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-gold/30 bg-cream/20 text-xs text-charcoal focus:outline-hidden focus:border-forest focus:bg-white"
+                        className="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-gold/30 bg-cream/20 dark:bg-[#0D1713] text-xs text-charcoal dark:text-cream placeholder:text-charcoal/45 dark:placeholder:text-cream/35 focus:outline-hidden focus:border-forest dark:focus:border-gold focus:bg-white dark:focus:bg-[#111E19]"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-charcoal/80 mb-1">
+                    <label className="block text-xs font-bold uppercase tracking-wider text-charcoal/80 dark:text-gold mb-1">
                       Category
                     </label>
                     <select
                       value={vendorCategory}
                       onChange={(e) => setVendorCategory(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-gold/30 bg-cream/20 text-xs text-charcoal focus:outline-hidden focus:border-forest focus:bg-white cursor-pointer"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-gold/30 bg-cream/20 dark:bg-[#0D1713] text-xs text-charcoal dark:text-cream focus:outline-hidden focus:border-forest dark:focus:border-gold focus:bg-white dark:focus:bg-[#111E19] cursor-pointer"
                     >
                       <option value="Food & Beverage">Food & Mobile Culinary</option>
                       <option value="Artisan & Handmade">Artisan, Craft & Handmade</option>
@@ -581,17 +581,17 @@ export default function VendorPaymentPage({ event, onBack, onSuccessReturn }: Ve
                     </select>
                   </div>
 
-                  <div className="sm:col-span-2 bg-cream/50 border-2 border-gold/40 rounded-xl p-4 sm:p-5 space-y-3" id="valerian-application-id-field">
+                  <div className="sm:col-span-2 bg-cream/50 dark:bg-[#0D1713] border-2 border-gold/40 rounded-xl p-4 sm:p-5 space-y-3" id="valerian-application-id-field">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <label className="block text-xs font-bold uppercase tracking-wider text-forest flex items-center space-x-1.5">
-                        <FileCheck className="h-4 w-4 text-forest" />
+                      <label className="block text-xs font-bold uppercase tracking-wider text-forest dark:text-cream flex items-center space-x-1.5">
+                        <FileCheck className="h-4 w-4 text-forest dark:text-gold" />
                         <span>Vendor ID / Application ID *</span>
                       </label>
                       <div className="flex items-center space-x-2">
-                        <span className="text-[10px] font-mono font-bold text-forest bg-gold/20 border border-gold/40 px-2 py-0.5 rounded uppercase tracking-wider">
+                        <span className="text-[10px] font-mono font-bold text-forest dark:text-gold bg-gold/20 border border-gold/40 px-2 py-0.5 rounded uppercase tracking-wider">
                           Format: VCN-264
                         </span>
-                        <span className="text-[10px] font-mono font-bold text-red-700 bg-red-100/80 border border-red-200 px-2 py-0.5 rounded-md uppercase tracking-wide">
+                        <span className="text-[10px] font-mono font-bold text-red-700 dark:text-red-300 bg-red-100/80 dark:bg-red-950/60 border border-red-200 dark:border-red-800/60 px-2 py-0.5 rounded-md uppercase tracking-wide">
                           Required
                         </span>
                       </div>
@@ -608,22 +608,22 @@ export default function VendorPaymentPage({ event, onBack, onSuccessReturn }: Ve
                         maxLength={7}
                         className={`w-full px-4 py-3 rounded-xl border text-sm font-mono font-bold uppercase transition-all shadow-xs ${
                           !appReference.trim()
-                            ? 'border-gold/40 bg-white text-forest placeholder:text-charcoal/40 placeholder:font-sans placeholder:font-normal focus:outline-hidden focus:border-forest focus:ring-1 focus:ring-forest'
+                            ? 'border-gold/40 bg-white dark:bg-[#131F1B] text-forest dark:text-cream placeholder:text-charcoal/40 dark:placeholder:text-cream/35 placeholder:font-sans placeholder:font-normal focus:outline-hidden focus:border-forest dark:focus:border-gold focus:ring-1 focus:ring-forest dark:focus:ring-gold'
                             : isVendorIdValid
-                            ? 'border-emerald-500 bg-emerald-50/30 text-emerald-900 focus:outline-hidden focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600'
-                            : 'border-red-500 bg-red-50/30 text-red-900 focus:outline-hidden focus:border-red-600 focus:ring-1 focus:ring-red-600'
+                            ? 'border-emerald-500 bg-emerald-50/30 dark:bg-emerald-950/30 text-emerald-900 dark:text-emerald-200 focus:outline-hidden focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600'
+                            : 'border-red-500 bg-red-50/30 dark:bg-red-950/30 text-red-900 dark:text-red-200 focus:outline-hidden focus:border-red-600 focus:ring-1 focus:ring-red-600'
                         }`}
                       />
                       {appReference.trim() && (
                         <div className="absolute right-3.5 top-1/2 -translate-y-1/2 flex items-center space-x-1">
                           {isVendorIdValid ? (
-                            <span className="inline-flex items-center space-x-1 text-emerald-700 bg-emerald-100 px-2 py-1 rounded-md text-[11px] font-bold font-mono">
-                              <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
+                            <span className="inline-flex items-center space-x-1 text-emerald-700 dark:text-emerald-200 bg-emerald-100 dark:bg-emerald-900/60 px-2 py-1 rounded-md text-[11px] font-bold font-mono">
+                              <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
                               <span>VALID</span>
                             </span>
                           ) : (
-                            <span className="inline-flex items-center space-x-1 text-red-700 bg-red-100 px-2 py-1 rounded-md text-[11px] font-bold font-mono">
-                              <AlertCircle className="h-3.5 w-3.5 text-red-600 shrink-0" />
+                            <span className="inline-flex items-center space-x-1 text-red-700 dark:text-red-200 bg-red-100 dark:bg-red-900/60 px-2 py-1 rounded-md text-[11px] font-bold font-mono">
+                              <AlertCircle className="h-3.5 w-3.5 text-red-600 dark:text-red-400 shrink-0" />
                               <span>INVALID</span>
                             </span>
                           )}
@@ -634,28 +634,28 @@ export default function VendorPaymentPage({ event, onBack, onSuccessReturn }: Ve
                     {/* Dynamic Real-Time Validation Feedback */}
                     {appReference.trim() ? (
                       isVendorIdValid ? (
-                        <div className="flex items-center justify-between flex-wrap gap-2 text-xs text-emerald-800 bg-emerald-50 border border-emerald-200 p-3 rounded-lg">
+                        <div className="flex items-center justify-between flex-wrap gap-2 text-xs text-emerald-800 dark:text-emerald-200 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/60 p-3 rounded-lg">
                           <div className="flex items-center space-x-2">
-                            <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
+                            <CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
                             <span className="font-medium">
                               Vendor ID <strong>{normalizedVendorId}</strong> verified & authorized.
                             </span>
                           </div>
-                          <div className="flex items-center space-x-1 font-mono font-bold bg-emerald-100/90 text-emerald-900 px-2.5 py-1 rounded border border-emerald-300">
-                            <span className="text-[10px] font-sans font-normal uppercase text-emerald-700">Booth Fee:</span>
+                          <div className="flex items-center space-x-1 font-mono font-bold bg-emerald-100/90 dark:bg-emerald-900/60 text-emerald-900 dark:text-emerald-100 px-2.5 py-1 rounded border border-emerald-300 dark:border-emerald-700">
+                            <span className="text-[10px] font-sans font-normal uppercase text-emerald-700 dark:text-emerald-300">Booth Fee:</span>
                             <span>${feeDueToday}.00 USD</span>
                           </div>
                         </div>
                       ) : (
-                        <div className="flex items-start space-x-2 text-xs text-red-800 bg-red-50 border border-red-200 p-2.5 rounded-lg animate-shake">
-                          <AlertCircle className="h-4 w-4 text-red-600 shrink-0 mt-0.5" />
+                        <div className="flex items-start space-x-2 text-xs text-red-800 dark:text-red-200 bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800/60 p-2.5 rounded-lg animate-shake">
+                          <AlertCircle className="h-4 w-4 text-red-600 dark:text-red-400 shrink-0 mt-0.5" />
                           <div className="space-y-0.5">
                             <span className="font-semibold block">
                               {!isFormatValid
                                 ? 'Invalid Vendor ID format.'
                                 : `Vendor ID "${normalizedVendorId}" is invalid: Not found in system.`}
                             </span>
-                            <span className="text-[11px] text-red-700 block">
+                            <span className="text-[11px] text-red-700 dark:text-red-300 block">
                               {!isFormatValid
                                 ? 'Vendor ID must follow the format: VCN-264 (3 uppercase letters, hyphen, 3 digits).'
                                 : 'Any Vendor ID that has not been input to the system is automatically invalid. Please use an authorized Vendor ID.'}
@@ -664,7 +664,7 @@ export default function VendorPaymentPage({ event, onBack, onSuccessReturn }: Ve
                         </div>
                       )
                     ) : (
-                      <p className="text-[11px] text-charcoal/70 font-light flex items-center space-x-1 pt-0.5">
+                      <p className="text-[11px] text-charcoal/70 dark:text-cream/70 font-light flex items-center space-x-1 pt-0.5">
                         <AlertCircle className="h-3.5 w-3.5 text-gold shrink-0" />
                         <span>Vendor ID must follow the format <strong>VCN-264</strong>. Any Vendor ID not pre-recorded in the system is automatically invalid.</span>
                       </p>
@@ -674,19 +674,19 @@ export default function VendorPaymentPage({ event, onBack, onSuccessReturn }: Ve
               </div>
 
               {/* Billing Info Section */}
-              <div className="p-6 sm:p-8 rounded-lg bg-white border border-gray-200 shadow-sm space-y-5" id="billing-info-card">
+              <div className="p-6 sm:p-8 rounded-lg bg-white dark:bg-[#131F1B] border border-gray-200 dark:border-gold/20 shadow-sm space-y-5" id="billing-info-card">
                 <div className="flex items-center space-x-3 pb-1">
                   <div className="w-6 h-6 rounded-full border-2 border-[#00b4d8] text-[#00b4d8] flex items-center justify-center text-xs font-semibold shrink-0">
                     1
                   </div>
-                  <h2 className="text-xl font-medium text-gray-800 tracking-tight font-sans">
+                  <h2 className="text-xl font-medium text-gray-800 dark:text-cream tracking-tight font-sans">
                     Billing Info
                   </h2>
                 </div>
 
                 <div className="space-y-4 pt-1">
                   <div>
-                    <label className="block text-[11px] font-semibold text-gray-500 uppercase tracking-wider mb-1.5">
+                    <label className="block text-[11px] font-semibold text-gray-500 dark:text-cream/70 uppercase tracking-wider mb-1.5">
                       FULL NAME
                     </label>
                     <input
@@ -694,12 +694,12 @@ export default function VendorPaymentPage({ event, onBack, onSuccessReturn }: Ve
                       value={billingFullName}
                       onChange={(e) => setBillingFullName(e.target.value)}
                       placeholder="John Doe"
-                      className="w-full px-3.5 py-2.5 text-sm text-gray-800 bg-white border border-gray-300 rounded-md placeholder:italic placeholder:text-gray-400 placeholder:font-light focus:outline-hidden focus:border-[#00b4d8] focus:ring-1 focus:ring-[#00b4d8] transition-colors"
+                      className="w-full px-3.5 py-2.5 text-sm text-gray-800 dark:text-cream bg-white dark:bg-[#0D1713] border border-gray-300 dark:border-gold/25 rounded-md placeholder:italic placeholder:text-gray-400 dark:placeholder:text-cream/35 placeholder:font-light focus:outline-hidden focus:border-[#00b4d8] focus:ring-1 focus:ring-[#00b4d8] transition-colors"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-semibold text-gray-500 uppercase tracking-wider mb-1.5">
+                    <label className="block text-[11px] font-semibold text-gray-500 dark:text-cream/70 uppercase tracking-wider mb-1.5">
                       BILLING ADDRESS
                     </label>
                     <div className="relative">
@@ -708,15 +708,15 @@ export default function VendorPaymentPage({ event, onBack, onSuccessReturn }: Ve
                         value={billingAddress}
                         onChange={(e) => setBillingAddress(e.target.value)}
                         placeholder="Fyrtorn"
-                        className="w-full pl-3.5 pr-10 py-2.5 text-sm text-gray-800 bg-white border border-[#00b4d8] ring-1 ring-[#00b4d8]/20 rounded-md placeholder:italic placeholder:text-gray-400 placeholder:font-light focus:outline-hidden focus:border-[#00b4d8] focus:ring-1 focus:ring-[#00b4d8] transition-colors"
+                        className="w-full pl-3.5 pr-10 py-2.5 text-sm text-gray-800 dark:text-cream bg-white dark:bg-[#0D1713] border border-[#00b4d8] ring-1 ring-[#00b4d8]/20 rounded-md placeholder:italic placeholder:text-gray-400 dark:placeholder:text-cream/35 placeholder:font-light focus:outline-hidden focus:border-[#00b4d8] focus:ring-1 focus:ring-[#00b4d8] transition-colors"
                       />
-                      <MapPin className="absolute right-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400 pointer-events-none" />
+                      <MapPin className="absolute right-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400 dark:text-cream/40 pointer-events-none" />
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-[11px] font-semibold text-gray-500 uppercase tracking-wider mb-1.5">
+                      <label className="block text-[11px] font-semibold text-gray-500 dark:text-cream/70 uppercase tracking-wider mb-1.5">
                         CITY
                       </label>
                       <input
@@ -724,12 +724,12 @@ export default function VendorPaymentPage({ event, onBack, onSuccessReturn }: Ve
                         value={billingCity}
                         onChange={(e) => setBillingCity(e.target.value)}
                         placeholder="Stockholm"
-                        className="w-full px-3.5 py-2.5 text-sm text-gray-800 bg-white border border-gray-300 rounded-md placeholder:italic placeholder:text-gray-400 placeholder:font-light focus:outline-hidden focus:border-[#00b4d8] focus:ring-1 focus:ring-[#00b4d8] transition-colors"
+                        className="w-full px-3.5 py-2.5 text-sm text-gray-800 dark:text-cream bg-white dark:bg-[#0D1713] border border-gray-300 dark:border-gold/25 rounded-md placeholder:italic placeholder:text-gray-400 dark:placeholder:text-cream/35 placeholder:font-light focus:outline-hidden focus:border-[#00b4d8] focus:ring-1 focus:ring-[#00b4d8] transition-colors"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-[11px] font-semibold text-gray-500 uppercase tracking-wider mb-1.5">
+                      <label className="block text-[11px] font-semibold text-gray-500 dark:text-cream/70 uppercase tracking-wider mb-1.5">
                         ZIP CODE
                       </label>
                       <input
@@ -737,20 +737,20 @@ export default function VendorPaymentPage({ event, onBack, onSuccessReturn }: Ve
                         value={billingZip}
                         onChange={(e) => setBillingZip(e.target.value)}
                         placeholder="12804"
-                        className="w-full px-3.5 py-2.5 text-sm text-gray-800 bg-white border border-gray-300 rounded-md placeholder:italic placeholder:text-gray-400 placeholder:font-light focus:outline-hidden focus:border-[#00b4d8] focus:ring-1 focus:ring-[#00b4d8] transition-colors"
+                        className="w-full px-3.5 py-2.5 text-sm text-gray-800 dark:text-cream bg-white dark:bg-[#0D1713] border border-gray-300 dark:border-gold/25 rounded-md placeholder:italic placeholder:text-gray-400 dark:placeholder:text-cream/35 placeholder:font-light focus:outline-hidden focus:border-[#00b4d8] focus:ring-1 focus:ring-[#00b4d8] transition-colors"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-semibold text-gray-500 uppercase tracking-wider mb-1.5">
+                    <label className="block text-[11px] font-semibold text-gray-500 dark:text-cream/70 uppercase tracking-wider mb-1.5">
                       COUNTRY
                     </label>
                     <div className="relative">
                       <select
                         value={billingCountry}
                         onChange={(e) => setBillingCountry(e.target.value)}
-                        className="w-full pl-3.5 pr-10 py-2.5 text-sm text-gray-800 bg-white border border-gray-300 rounded-md appearance-none focus:outline-hidden focus:border-[#00b4d8] focus:ring-1 focus:ring-[#00b4d8] transition-colors cursor-pointer"
+                        className="w-full pl-3.5 pr-10 py-2.5 text-sm text-gray-800 dark:text-cream bg-white dark:bg-[#0D1713] border border-gray-300 dark:border-gold/25 rounded-md appearance-none focus:outline-hidden focus:border-[#00b4d8] focus:ring-1 focus:ring-[#00b4d8] transition-colors cursor-pointer"
                       >
                         <option value="Sweden">Sweden</option>
                         <option value="United States">United States</option>
@@ -767,21 +767,21 @@ export default function VendorPaymentPage({ event, onBack, onSuccessReturn }: Ve
                         <option value="Australia">Australia</option>
                         <option value="Japan">Japan</option>
                       </select>
-                      <ChevronDown className="absolute right-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400 pointer-events-none" />
+                      <ChevronDown className="absolute right-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400 dark:text-cream/40 pointer-events-none" />
                     </div>
                   </div>
                 </div>
               </div>
 
               {/* Step 2: Payment Method & Card Details */}
-              <div className="p-6 sm:p-8 rounded-lg bg-white border border-gray-200 shadow-sm space-y-6">
-                <div className="flex items-center space-x-2.5 border-b border-gray-100 pb-3.5">
-                  <div className="w-7 h-7 rounded-full bg-forest text-cream font-mono font-bold flex items-center justify-center text-xs shadow-2xs">
+              <div className="p-6 sm:p-8 rounded-lg bg-white dark:bg-[#131F1B] border border-gray-200 dark:border-gold/20 shadow-sm space-y-6">
+                <div className="flex items-center space-x-2.5 border-b border-gray-100 dark:border-gold/15 pb-3.5">
+                  <div className="w-7 h-7 rounded-full bg-forest dark:bg-gold text-cream dark:text-forest font-mono font-bold flex items-center justify-center text-xs shadow-2xs">
                     2
                   </div>
                   <div>
-                    <h3 className="font-serif text-base font-bold text-forest leading-tight">Payment Method & Authorization</h3>
-                    <p className="text-[11px] text-gray-500 font-light">Select payment channel and enter authorization details</p>
+                    <h3 className="font-serif text-base font-bold text-forest dark:text-cream leading-tight">Payment Method & Authorization</h3>
+                    <p className="text-[11px] text-gray-500 dark:text-cream/65 font-light">Select payment channel and enter authorization details</p>
                   </div>
                 </div>
 
@@ -794,16 +794,16 @@ export default function VendorPaymentPage({ event, onBack, onSuccessReturn }: Ve
                     className="flex items-center space-x-2 cursor-pointer text-left focus:outline-hidden"
                   >
                     <div className={`w-3.5 h-3.5 rounded-full border flex items-center justify-center shrink-0 ${
-                      selectedPaymentMethod === 'visa' ? 'border-[#1A1F71]' : 'border-gray-300'
+                      selectedPaymentMethod === 'visa' ? 'border-[#1A1F71] dark:border-gold' : 'border-gray-300 dark:border-cream/30'
                     }`}>
                       {selectedPaymentMethod === 'visa' && (
-                        <div className="w-2 h-2 rounded-full bg-[#1A1F71]" />
+                        <div className="w-2 h-2 rounded-full bg-[#1A1F71] dark:bg-gold" />
                       )}
                     </div>
-                    <div className={`flex-1 h-11 border rounded-md bg-white flex items-center justify-center p-1 shadow-2xs transition-all ${
-                      selectedPaymentMethod === 'visa' ? 'border-[#1A1F71] ring-1 ring-[#1A1F71]/30 shadow-xs' : 'border-gray-200 hover:border-gray-300'
+                    <div className={`flex-1 h-11 border rounded-md bg-white dark:bg-[#0D1713] flex items-center justify-center p-1 shadow-2xs transition-all ${
+                      selectedPaymentMethod === 'visa' ? 'border-[#1A1F71] dark:border-gold ring-1 ring-[#1A1F71]/30 dark:ring-gold/40 shadow-xs' : 'border-gray-200 dark:border-gold/20 hover:border-gray-300 dark:hover:border-gold/40'
                     }`}>
-                      <span className="font-sans font-black italic text-lg text-[#1A1F71] tracking-tighter leading-none">
+                      <span className="font-sans font-black italic text-lg text-[#1A1F71] dark:text-cream tracking-tighter leading-none">
                         VISA
                       </span>
                     </div>
@@ -816,20 +816,20 @@ export default function VendorPaymentPage({ event, onBack, onSuccessReturn }: Ve
                     className="flex items-center space-x-2 cursor-pointer text-left focus:outline-hidden"
                   >
                     <div className={`w-3.5 h-3.5 rounded-full border flex items-center justify-center shrink-0 ${
-                      selectedPaymentMethod === 'mastercard' ? 'border-[#EB001B]' : 'border-gray-300'
+                      selectedPaymentMethod === 'mastercard' ? 'border-[#EB001B]' : 'border-gray-300 dark:border-cream/30'
                     }`}>
                       {selectedPaymentMethod === 'mastercard' && (
                         <div className="w-2 h-2 rounded-full bg-[#EB001B]" />
                       )}
                     </div>
-                    <div className={`flex-1 h-11 border rounded-md bg-white flex flex-col items-center justify-center p-1 shadow-2xs transition-all ${
-                      selectedPaymentMethod === 'mastercard' ? 'border-[#EB001B] ring-1 ring-[#EB001B]/30 shadow-xs' : 'border-gray-200 hover:border-gray-300'
+                    <div className={`flex-1 h-11 border rounded-md bg-white dark:bg-[#0D1713] flex flex-col items-center justify-center p-1 shadow-2xs transition-all ${
+                      selectedPaymentMethod === 'mastercard' ? 'border-[#EB001B] ring-1 ring-[#EB001B]/30 shadow-xs' : 'border-gray-200 dark:border-gold/20 hover:border-gray-300 dark:hover:border-gold/40'
                     }`}>
                       <div className="flex items-center -space-x-1.5">
                         <div className="w-4 h-4 rounded-full bg-[#EB001B] opacity-95"></div>
                         <div className="w-4 h-4 rounded-full bg-[#F79E1B] opacity-95"></div>
                       </div>
-                      <span className="text-[8px] font-medium text-gray-600 tracking-tight leading-none mt-0.5">
+                      <span className="text-[8px] font-medium text-gray-600 dark:text-cream/75 tracking-tight leading-none mt-0.5">
                         mastercard
                       </span>
                     </div>
@@ -842,14 +842,14 @@ export default function VendorPaymentPage({ event, onBack, onSuccessReturn }: Ve
                     className="flex items-center space-x-2 cursor-pointer text-left focus:outline-hidden"
                   >
                     <div className={`w-3.5 h-3.5 rounded-full border flex items-center justify-center shrink-0 ${
-                      selectedPaymentMethod === 'amex' ? 'border-[#006FCF]' : 'border-gray-300'
+                      selectedPaymentMethod === 'amex' ? 'border-[#006FCF]' : 'border-gray-300 dark:border-cream/30'
                     }`}>
                       {selectedPaymentMethod === 'amex' && (
                         <div className="w-2 h-2 rounded-full bg-[#006FCF]" />
                       )}
                     </div>
                     <div className={`flex-1 h-11 border rounded-md bg-[#006FCF] flex items-center justify-center p-1 shadow-2xs transition-all ${
-                      selectedPaymentMethod === 'amex' ? 'ring-2 ring-offset-1 ring-[#006FCF]' : 'opacity-90 hover:opacity-100'
+                      selectedPaymentMethod === 'amex' ? 'ring-2 ring-offset-1 dark:ring-offset-[#131F1B] ring-[#006FCF]' : 'opacity-90 hover:opacity-100 border-transparent'
                     }`}>
                       <span className="font-sans font-black text-xs text-white tracking-widest leading-none">
                         AMEX
@@ -864,16 +864,16 @@ export default function VendorPaymentPage({ event, onBack, onSuccessReturn }: Ve
                     className="flex items-center space-x-2 cursor-pointer text-left focus:outline-hidden"
                   >
                     <div className={`w-3.5 h-3.5 rounded-full border flex items-center justify-center shrink-0 ${
-                      selectedPaymentMethod === 'discover' ? 'border-[#FF6000]' : 'border-gray-300'
+                      selectedPaymentMethod === 'discover' ? 'border-[#FF6000]' : 'border-gray-300 dark:border-cream/30'
                     }`}>
                       {selectedPaymentMethod === 'discover' && (
                         <div className="w-2 h-2 rounded-full bg-[#FF6000]" />
                       )}
                     </div>
-                    <div className={`flex-1 h-11 border rounded-md bg-white flex items-center justify-center p-1 shadow-2xs transition-all ${
-                      selectedPaymentMethod === 'discover' ? 'border-[#FF6000] ring-1 ring-[#FF6000]/30 shadow-xs' : 'border-gray-200 hover:border-gray-300'
+                    <div className={`flex-1 h-11 border rounded-md bg-white dark:bg-[#0D1713] flex items-center justify-center p-1 shadow-2xs transition-all ${
+                      selectedPaymentMethod === 'discover' ? 'border-[#FF6000] ring-1 ring-[#FF6000]/30 shadow-xs' : 'border-gray-200 dark:border-gold/20 hover:border-gray-300 dark:hover:border-gold/40'
                     }`}>
-                      <span className="font-sans font-bold text-xs text-gray-800 tracking-tight leading-none">
+                      <span className="font-sans font-bold text-xs text-gray-800 dark:text-cream tracking-tight leading-none">
                         DISC<span className="inline-block w-2.5 h-2.5 rounded-full bg-[#FF6000] mx-0.5 align-middle"></span>VER
                       </span>
                     </div>
@@ -882,8 +882,8 @@ export default function VendorPaymentPage({ event, onBack, onSuccessReturn }: Ve
 
                 {/* Optional note for digital wallets */}
                 {!isCardPayment && (
-                  <div className="p-3.5 rounded-lg bg-blue-50/70 border border-blue-200/80 text-xs text-blue-900 flex items-center space-x-2">
-                    <CheckCircle2 className="h-4 w-4 text-blue-600 shrink-0" />
+                  <div className="p-3.5 rounded-lg bg-blue-50/70 dark:bg-blue-950/40 border border-blue-200/80 dark:border-blue-800/60 text-xs text-blue-900 dark:text-blue-200 flex items-center space-x-2">
+                    <CheckCircle2 className="h-4 w-4 text-blue-600 dark:text-blue-400 shrink-0" />
                     <span>
                       {selectedPaymentMethod === 'paypal' && 'You will authorize this payment using your connected PayPal account upon confirmation.'}
                       {selectedPaymentMethod === 'applepay' && 'Apple Pay biometric one-touch authorization will be requested upon clicking Confirm.'}
@@ -895,7 +895,7 @@ export default function VendorPaymentPage({ event, onBack, onSuccessReturn }: Ve
                 <div className={`space-y-4 pt-2 transition-opacity ${!isCardPayment ? 'opacity-50 pointer-events-none' : ''}`}>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
                     <div>
-                      <label className="block text-xs font-normal text-gray-600 mb-1.5">
+                      <label className="block text-xs font-normal text-gray-600 dark:text-cream/75 mb-1.5">
                         Card number {isCardPayment && '*'}
                       </label>
                       <input
@@ -907,12 +907,12 @@ export default function VendorPaymentPage({ event, onBack, onSuccessReturn }: Ve
                         onChange={handleCardNumberChange}
                         placeholder={!isCardPayment ? 'Authorized via wallet' : ''}
                         disabled={!isCardPayment}
-                        className="w-full px-3 py-2 text-sm text-gray-800 bg-white border border-gray-300 rounded-xs focus:outline-hidden focus:border-[#10e5a5] focus:ring-1 focus:ring-[#10e5a5] transition-colors disabled:bg-gray-100"
+                        className="w-full px-3 py-2 text-sm text-gray-800 dark:text-cream bg-white dark:bg-[#0D1713] border border-gray-300 dark:border-gold/25 rounded-xs focus:outline-hidden focus:border-[#10e5a5] focus:ring-1 focus:ring-[#10e5a5] transition-colors disabled:bg-gray-100 dark:disabled:bg-white/5"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-normal text-gray-600 mb-1.5">
+                      <label className="block text-xs font-normal text-gray-600 dark:text-cream/75 mb-1.5">
                         Cardholder {isCardPayment && '*'}
                       </label>
                       <input
@@ -923,14 +923,14 @@ export default function VendorPaymentPage({ event, onBack, onSuccessReturn }: Ve
                         onChange={(e) => setCardHolder(e.target.value)}
                         placeholder={!isCardPayment ? contactName || 'Authorized via wallet' : ''}
                         disabled={!isCardPayment}
-                        className="w-full px-3 py-2 text-sm text-gray-800 bg-white border border-gray-300 rounded-xs focus:outline-hidden focus:border-[#10e5a5] focus:ring-1 focus:ring-[#10e5a5] transition-colors disabled:bg-gray-100"
+                        className="w-full px-3 py-2 text-sm text-gray-800 dark:text-cream bg-white dark:bg-[#0D1713] border border-gray-300 dark:border-gold/25 rounded-xs focus:outline-hidden focus:border-[#10e5a5] focus:ring-1 focus:ring-[#10e5a5] transition-colors disabled:bg-gray-100 dark:disabled:bg-white/5"
                       />
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
                     <div>
-                      <label className="block text-xs font-normal text-gray-600 mb-1.5">
+                      <label className="block text-xs font-normal text-gray-600 dark:text-cream/75 mb-1.5">
                         Expiry date {isCardPayment && '*'}
                       </label>
                       <div className="grid grid-cols-2 gap-2">
@@ -942,14 +942,14 @@ export default function VendorPaymentPage({ event, onBack, onSuccessReturn }: Ve
                               setExpiryMonth(e.target.value);
                               setCardExpiry(`${e.target.value}/${expiryYear}`);
                             }}
-                            className="w-full appearance-none px-3 py-2 text-xs text-gray-700 bg-white border border-gray-300 rounded-xs focus:outline-hidden focus:border-[#10e5a5] focus:ring-1 focus:ring-[#10e5a5] pr-7 cursor-pointer disabled:bg-gray-100"
+                            className="w-full appearance-none px-3 py-2 text-xs text-gray-700 dark:text-cream bg-white dark:bg-[#0D1713] border border-gray-300 dark:border-gold/25 rounded-xs focus:outline-hidden focus:border-[#10e5a5] focus:ring-1 focus:ring-[#10e5a5] pr-7 cursor-pointer disabled:bg-gray-100 dark:disabled:bg-white/5"
                           >
                             <option value="">Month</option>
                             {['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12'].map((m) => (
                               <option key={m} value={m}>{m}</option>
                             ))}
                           </select>
-                          <ChevronDown className="absolute right-2.5 top-2.5 h-3.5 w-3.5 text-gray-400 pointer-events-none" />
+                          <ChevronDown className="absolute right-2.5 top-2.5 h-3.5 w-3.5 text-gray-400 dark:text-cream/40 pointer-events-none" />
                         </div>
 
                         <div className="relative">
@@ -960,20 +960,20 @@ export default function VendorPaymentPage({ event, onBack, onSuccessReturn }: Ve
                               setExpiryYear(e.target.value);
                               setCardExpiry(`${expiryMonth}/${e.target.value}`);
                             }}
-                            className="w-full appearance-none px-3 py-2 text-xs text-gray-700 bg-white border border-gray-300 rounded-xs focus:outline-hidden focus:border-[#10e5a5] focus:ring-1 focus:ring-[#10e5a5] pr-7 cursor-pointer disabled:bg-gray-100"
+                            className="w-full appearance-none px-3 py-2 text-xs text-gray-700 dark:text-cream bg-white dark:bg-[#0D1713] border border-gray-300 dark:border-gold/25 rounded-xs focus:outline-hidden focus:border-[#10e5a5] focus:ring-1 focus:ring-[#10e5a5] pr-7 cursor-pointer disabled:bg-gray-100 dark:disabled:bg-white/5"
                           >
                             <option value="">Year</option>
                             {['26', '27', '28', '29', '30', '31', '32', '33'].map((y) => (
                               <option key={y} value={y}>20{y}</option>
                             ))}
                           </select>
-                          <ChevronDown className="absolute right-2.5 top-2.5 h-3.5 w-3.5 text-gray-400 pointer-events-none" />
+                          <ChevronDown className="absolute right-2.5 top-2.5 h-3.5 w-3.5 text-gray-400 dark:text-cream/40 pointer-events-none" />
                         </div>
                       </div>
                     </div>
 
                     <div>
-                      <label className="block text-xs font-normal text-gray-600 mb-1.5">
+                      <label className="block text-xs font-normal text-gray-600 dark:text-cream/75 mb-1.5">
                         CVC {isCardPayment && '*'}
                       </label>
                       <div className="flex items-center space-x-2">
@@ -987,13 +987,13 @@ export default function VendorPaymentPage({ event, onBack, onSuccessReturn }: Ve
                           placeholder={!isCardPayment ? '---' : 'e.g. 123'}
                           maxLength={4}
                           disabled={!isCardPayment}
-                          className="w-full px-3 py-2 text-sm text-gray-800 bg-white border border-gray-300 rounded-xs focus:outline-hidden focus:border-[#10e5a5] focus:ring-1 focus:ring-[#10e5a5] transition-colors font-mono disabled:bg-gray-100"
+                          className="w-full px-3 py-2 text-sm text-gray-800 dark:text-cream bg-white dark:bg-[#0D1713] border border-gray-300 dark:border-gold/25 rounded-xs focus:outline-hidden focus:border-[#10e5a5] focus:ring-1 focus:ring-[#10e5a5] transition-colors font-mono disabled:bg-gray-100 dark:disabled:bg-white/5"
                         />
                         <div 
-                          className="shrink-0 p-1 text-gray-400 hover:text-gray-600 cursor-help"
+                          className="shrink-0 p-1 text-gray-400 dark:text-cream/50 hover:text-gray-600 dark:hover:text-cream cursor-help"
                           title="3 or 4-digit security code on card"
                         >
-                          <div className="w-4 h-4 rounded-full border border-gray-400 flex items-center justify-center text-[10px] font-serif font-bold text-gray-500">
+                          <div className="w-4 h-4 rounded-full border border-gray-400 dark:border-cream/40 flex items-center justify-center text-[10px] font-serif font-bold text-gray-500 dark:text-cream/60">
                             i
                           </div>
                         </div>
@@ -1021,22 +1021,22 @@ export default function VendorPaymentPage({ event, onBack, onSuccessReturn }: Ve
                 </button>
               </div>
 
-              <div className="text-center text-[11px] text-charcoal/60 font-light flex items-center justify-center space-x-2">
-                <ShieldCheck className="h-4 w-4 text-forest shrink-0" />
+              <div className="text-center text-[11px] text-charcoal/60 dark:text-cream/60 font-light flex items-center justify-center space-x-2">
+                <ShieldCheck className="h-4 w-4 text-forest dark:text-gold shrink-0" />
                 <span>Zero commission taken. You keep 100% of your festival retail sales.</span>
               </div>
             </form>
 
-            <div className="p-5 rounded-2xl bg-forest/5 border border-gold/25 text-xs flex flex-col sm:flex-row items-center justify-between gap-3">
-              <div className="text-charcoal/70 text-center sm:text-left">
-                <span className="font-bold text-forest uppercase tracking-wider text-[11px] block">
+            <div className="p-5 rounded-2xl bg-forest/5 dark:bg-[#131F1B] border border-gold/25 text-xs flex flex-col sm:flex-row items-center justify-between gap-3">
+              <div className="text-charcoal/70 dark:text-cream/75 text-center sm:text-left">
+                <span className="font-bold text-forest dark:text-gold uppercase tracking-wider text-[11px] block">
                   Vendor Coordination Desk
                 </span>
                 <span>Need an invoice for corporate wire transfer or tax accounting? Contact our team directly.</span>
               </div>
               <a 
                 href="mailto:info@valerianevents.com" 
-                className="font-mono text-xs font-bold text-forest hover:text-gold shrink-0 px-3 py-1.5 rounded-lg bg-white border border-forest/20 shadow-2xs"
+                className="font-mono text-xs font-bold text-forest dark:text-gold hover:text-gold dark:hover:text-cream shrink-0 px-3 py-1.5 rounded-lg bg-white dark:bg-[#0D1713] border border-forest/20 dark:border-gold/25 shadow-2xs"
               >
                 info@valerianevents.com
               </a>

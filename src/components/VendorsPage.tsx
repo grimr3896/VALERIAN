@@ -234,12 +234,12 @@ export default function VendorsPage({ onBack, onPageChange, prefilledEventName }
     <div className="fade-in space-y-20 pb-24" id="vendors-recruitment-page">
       
       {/* Hero Section */}
-      <section className="relative py-20 px-4 text-center bg-white border-b border-gold/15" id="vendors-hero">
+      <section className="relative py-20 px-4 text-center bg-white dark:bg-[#101C18] border-b border-gold/15 transition-colors duration-300" id="vendors-hero">
         <div className="absolute inset-0 z-0 overflow-hidden">
           <img
             src="https://images.unsplash.com/photo-1565123409695-7b5ef63a2efb?auto=format&fit=crop&w=1600&q=80"
             alt="Outdoor market stalls and visitors"
-            className="w-full h-full object-cover opacity-5 filter grayscale brightness-95"
+            className="w-full h-full object-cover opacity-5 dark:opacity-10 filter grayscale brightness-95"
             referrerPolicy="no-referrer"
           />
         </div>
@@ -247,7 +247,7 @@ export default function VendorsPage({ onBack, onPageChange, prefilledEventName }
         <div className="relative z-10 max-w-4xl mx-auto space-y-5">
           <button
             onClick={onBack}
-            className="inline-flex items-center space-x-2 px-4 py-2.5 rounded-xl border border-gold/30 bg-white hover:bg-forest/5 text-forest font-sans text-xs font-bold tracking-widest uppercase transition-all duration-200 cursor-pointer"
+            className="inline-flex items-center space-x-2 px-4 py-2.5 rounded-xl border border-gold/30 bg-white dark:bg-[#131F1B] hover:bg-forest/5 dark:hover:bg-white/5 text-forest dark:text-cream font-sans text-xs font-bold tracking-widest uppercase transition-all duration-200 cursor-pointer"
             id="vendors-back-btn"
           >
             <ArrowLeft className="h-4 w-4 text-gold" />
@@ -255,14 +255,14 @@ export default function VendorsPage({ onBack, onPageChange, prefilledEventName }
           </button>
 
           <div className="space-y-4 max-w-3xl mx-auto pt-4">
-            <span className="px-3.5 py-1.5 text-[10px] font-mono font-bold tracking-widest uppercase rounded-full bg-forest/10 text-forest border border-gold/20 inline-block">
+            <span className="px-3.5 py-1.5 text-[10px] font-mono font-bold tracking-widest uppercase rounded-full bg-forest/10 dark:bg-gold/15 text-forest dark:text-gold border border-gold/20 inline-block">
               Event Participation & Partnership Opportunities
             </span>
-            <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-forest tracking-tight leading-tight uppercase">
+            <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-forest dark:text-cream tracking-tight leading-tight uppercase">
               Choose the Level That Fits <br className="hidden sm:inline" />
               <span className="text-gold">Your Business & Budget</span>
             </h1>
-            <p className="text-charcoal/70 font-light text-sm sm:text-base leading-relaxed max-w-2xl mx-auto">
+            <p className="text-charcoal/70 dark:text-cream/75 font-light text-sm sm:text-base leading-relaxed max-w-2xl mx-auto">
               From an affordable marketplace booth to a full headline event sponsorship, Valerian Events offers high-converting opportunities for businesses of every scale.
             </p>
           </div>
@@ -271,16 +271,16 @@ export default function VendorsPage({ onBack, onPageChange, prefilledEventName }
 
       {/* Spots Remaining Urgency Banner */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="p-4 rounded-2xl bg-gold/10 border border-gold/30 text-center flex flex-col sm:flex-row items-center justify-center gap-4 text-charcoal shadow-sm">
+        <div className="p-4 rounded-2xl bg-gold/10 dark:bg-[#131F1B] border border-gold/30 text-center flex flex-col sm:flex-row items-center justify-center gap-4 text-charcoal dark:text-cream shadow-sm">
           <div className="flex items-center space-x-2.5">
             <Flame className="h-5 w-5 text-gold animate-pulse shrink-0" />
             <span className="text-sm font-medium">
-              Curated Placement: <strong className="font-bold text-forest">{VENDOR_CONFIG.spotsRemaining} of {VENDOR_CONFIG.totalSpots}</strong> prime booth spots remaining for upcoming dates.
+              Curated Placement: <strong className="font-bold text-forest dark:text-gold">{VENDOR_CONFIG.spotsRemaining} of {VENDOR_CONFIG.totalSpots}</strong> prime booth spots remaining for upcoming dates.
             </span>
           </div>
           <button
             onClick={() => handleSelectTier('starter-booth')}
-            className="px-4 py-1.5 bg-forest hover:bg-forest/90 text-cream text-[10px] font-bold tracking-wider uppercase rounded-lg transition-colors cursor-pointer"
+            className="px-4 py-1.5 bg-forest dark:bg-gold hover:bg-forest/90 dark:hover:bg-gold/90 text-cream dark:text-forest text-[10px] font-bold tracking-wider uppercase rounded-lg transition-colors cursor-pointer"
           >
             Lock In Your Space
           </button>
@@ -291,14 +291,14 @@ export default function VendorsPage({ onBack, onPageChange, prefilledEventName }
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10" id="participation-menu-section">
         <div className="text-center space-y-3 max-w-3xl mx-auto">
           <span className="text-xs font-bold text-gold uppercase tracking-widest font-sans">Full Opportunity Menu</span>
-          <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-forest uppercase">Participation & Space Packages</h2>
-          <p className="text-charcoal/65 text-xs sm:text-sm font-light leading-relaxed">
+          <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-forest dark:text-cream uppercase">Participation & Space Packages</h2>
+          <p className="text-charcoal/65 dark:text-cream/70 text-xs sm:text-sm font-light leading-relaxed">
             Select the tier aligned with your setup, footprint, and audience engagement goals. All options feature flexible payment terms.
           </p>
         </div>
 
         {/* Pillar Filter Tabs */}
-        <div className="flex flex-wrap items-center justify-center gap-2 p-1.5 bg-charcoal/5 rounded-2xl max-w-5xl mx-auto border border-gold/15">
+        <div className="flex flex-wrap items-center justify-center gap-2 p-1.5 bg-charcoal/5 dark:bg-[#131F1B] rounded-2xl max-w-5xl mx-auto border border-gold/15">
           {pillarsList.map((pillar) => {
             const Icon = pillar.icon;
             const isActive = activePillarFilter === pillar.id;
@@ -309,13 +309,13 @@ export default function VendorsPage({ onBack, onPageChange, prefilledEventName }
                 className={`flex items-center space-x-2 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl font-sans text-xs font-semibold tracking-wider transition-all duration-200 cursor-pointer whitespace-nowrap ${
                   isActive
                     ? 'bg-forest text-cream shadow-sm ring-1 ring-gold/30'
-                    : 'text-charcoal/70 hover:text-forest hover:bg-white/60'
+                    : 'text-charcoal/70 dark:text-cream/75 hover:text-forest dark:hover:text-gold hover:bg-white/60 dark:hover:bg-white/5'
                 }`}
               >
-                <Icon className={`h-3.5 w-3.5 ${isActive ? 'text-gold' : 'text-charcoal/40'}`} />
+                <Icon className={`h-3.5 w-3.5 ${isActive ? 'text-gold' : 'text-charcoal/40 dark:text-cream/40'}`} />
                 <span>{pillar.label}</span>
                 <span className={`text-[10px] font-mono px-1.5 py-0.5 rounded-full ${
-                  isActive ? 'bg-gold/20 text-gold font-bold' : 'bg-charcoal/10 text-charcoal/60'
+                  isActive ? 'bg-gold/20 text-gold font-bold' : 'bg-charcoal/10 dark:bg-white/10 text-charcoal/60 dark:text-cream/65'
                 }`}>
                   {pillar.count}
                 </span>
@@ -326,21 +326,21 @@ export default function VendorsPage({ onBack, onPageChange, prefilledEventName }
 
         {/* Sponsor Dedicated Banner */}
         {activePillarFilter === 'sponsorship' && (
-          <div className="p-6 rounded-2xl bg-[#FAF6F0] border border-gold/40 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm">
+          <div className="p-6 rounded-2xl bg-[#FAF6F0] dark:bg-[#131F1B] border border-gold/40 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm">
             <div className="space-y-1 text-center sm:text-left">
               <div className="flex items-center justify-center sm:justify-start space-x-2">
                 <span className="px-2.5 py-0.5 text-[9px] font-mono font-bold tracking-widest uppercase rounded-full bg-forest text-gold">
                   SPONSOR PORTAL
                 </span>
-                <span className="text-xs font-semibold text-forest">Looking for the dedicated sponsorship deck & Executive Sponsor packages?</span>
+                <span className="text-xs font-semibold text-forest dark:text-cream">Looking for the dedicated sponsorship deck & Executive Sponsor packages?</span>
               </div>
-              <p className="text-xs text-charcoal/70 font-light">
+              <p className="text-xs text-charcoal/70 dark:text-cream/75 font-light">
                 Explore custom activations, deliverable matrices, flexible payment schedules, and custom proposal builders in our dedicated portal.
               </p>
             </div>
             <button
               onClick={() => onPageChange('sponsorship-deck')}
-              className="shrink-0 px-5 py-2.5 bg-forest hover:bg-forest/90 text-gold hover:text-cream text-xs font-bold tracking-wider uppercase rounded-xl transition-all shadow-md cursor-pointer border border-gold/30"
+              className="shrink-0 px-5 py-2.5 bg-forest dark:bg-gold hover:bg-forest/90 dark:hover:bg-gold/90 text-gold dark:text-forest hover:text-cream text-xs font-bold tracking-wider uppercase rounded-xl transition-all shadow-md cursor-pointer border border-gold/30"
             >
               Open Sponsor Tab →
             </button>
@@ -361,8 +361,8 @@ export default function VendorsPage({ onBack, onPageChange, prefilledEventName }
                   isTopSponsor
                     ? 'bg-forest text-cream border-gold/40 ring-1 ring-gold/20'
                     : isFeatured
-                    ? 'bg-white border-gold/40 ring-1 ring-gold/20 shadow-md'
-                    : 'bg-white text-charcoal border-gold/20'
+                    ? 'bg-white dark:bg-[#131F1B] text-charcoal dark:text-cream border-gold/40 ring-1 ring-gold/20 shadow-md'
+                    : 'bg-white dark:bg-[#131F1B] text-charcoal dark:text-cream border-gold/20'
                 }`}
               >
                 {tier.highlightBadge && (
@@ -380,21 +380,21 @@ export default function VendorsPage({ onBack, onPageChange, prefilledEventName }
                   <div className="space-y-1.5 text-left">
                     <div className="flex items-center justify-between pr-16">
                       <span className={`text-[10px] font-mono font-bold tracking-widest uppercase block ${
-                        isTopSponsor ? 'text-gold' : 'text-forest/70'
+                        isTopSponsor ? 'text-gold' : 'text-forest/70 dark:text-gold'
                       }`}>
                         {tier.pillarLabel}
                       </span>
                     </div>
 
                     <h3 className={`font-serif text-xl sm:text-2xl font-bold tracking-tight ${
-                      isTopSponsor ? 'text-cream' : 'text-forest'
+                      isTopSponsor ? 'text-cream' : 'text-forest dark:text-cream'
                     }`}>
                       {tier.name}
                     </h3>
 
                     {tier.tagline && (
                       <p className={`text-xs italic font-medium ${
-                        isTopSponsor ? 'text-gold' : 'text-forest/80'
+                        isTopSponsor ? 'text-gold' : 'text-forest/80 dark:text-gold/90'
                       }`}>
                         "{tier.tagline}"
                       </p>
@@ -405,7 +405,7 @@ export default function VendorsPage({ onBack, onPageChange, prefilledEventName }
                       <span className={`inline-flex items-center px-2 py-0.5 rounded text-[10px] font-mono font-medium border ${
                         isTopSponsor
                           ? 'bg-white/10 text-gold border-gold/30'
-                          : 'bg-cream/50 text-forest border-gold/20'
+                          : 'bg-cream/50 dark:bg-[#0D1713] text-forest dark:text-gold border-gold/20'
                       }`}>
                         Footprint: {tier.size}
                       </span>
@@ -416,13 +416,13 @@ export default function VendorsPage({ onBack, onPageChange, prefilledEventName }
                   <div className="pt-2 pb-1 text-left border-y border-gold/10 py-3">
                     <div className="flex items-baseline space-x-2">
                       <span className={`text-2xl sm:text-3xl font-serif font-bold ${
-                        isTopSponsor ? 'text-gold' : 'text-forest'
+                        isTopSponsor ? 'text-gold' : 'text-forest dark:text-gold'
                       }`}>
                         {tier.price}
                       </span>
                     </div>
                     <span className={`block text-[10px] font-mono uppercase tracking-wider mt-1 ${
-                      isTopSponsor ? 'text-cream/60' : 'text-charcoal/50'
+                      isTopSponsor ? 'text-cream/60' : 'text-charcoal/50 dark:text-cream/55'
                     }`}>
                       ✨ Flexible payment options available
                     </span>
@@ -431,7 +431,7 @@ export default function VendorsPage({ onBack, onPageChange, prefilledEventName }
                   {/* Description & Best For */}
                   <div className="space-y-2 text-left">
                     <p className={`text-xs font-light leading-relaxed ${
-                      isTopSponsor ? 'text-cream/80' : 'text-charcoal/70'
+                      isTopSponsor ? 'text-cream/80' : 'text-charcoal/70 dark:text-cream/75'
                     }`}>
                       {tier.description}
                     </p>
@@ -439,9 +439,9 @@ export default function VendorsPage({ onBack, onPageChange, prefilledEventName }
                       <div className={`p-2.5 rounded-lg text-[11px] leading-relaxed border ${
                         isTopSponsor 
                           ? 'bg-white/5 border-gold/20 text-cream/90' 
-                          : 'bg-[#FAF6F0] border-gold/15 text-charcoal/80'
+                          : 'bg-[#FAF6F0] dark:bg-[#0D1713] border-gold/15 text-charcoal/80 dark:text-cream/80'
                       }`}>
-                        <strong className={isTopSponsor ? 'text-gold' : 'text-forest'}>Best for: </strong>
+                        <strong className={isTopSponsor ? 'text-gold' : 'text-forest dark:text-gold'}>Best for: </strong>
                         <span className="font-light">{tier.bestFor}</span>
                       </div>
                     )}
@@ -450,7 +450,7 @@ export default function VendorsPage({ onBack, onPageChange, prefilledEventName }
                   {/* Features List */}
                   <div className="pt-2">
                     <span className={`block text-[10px] font-mono font-bold uppercase tracking-widest mb-2.5 text-left ${
-                      isTopSponsor ? 'text-gold' : 'text-forest/80'
+                      isTopSponsor ? 'text-gold' : 'text-forest/80 dark:text-gold'
                     }`}>
                       What's Included:
                     </span>
@@ -458,9 +458,9 @@ export default function VendorsPage({ onBack, onPageChange, prefilledEventName }
                       {tier.features.map((feature, i) => (
                         <li key={i} className="flex items-start space-x-2">
                           <Check className={`h-3.5 w-3.5 shrink-0 mt-0.5 ${
-                            isTopSponsor ? 'text-gold' : 'text-forest'
+                            isTopSponsor ? 'text-gold' : 'text-forest dark:text-gold'
                           }`} />
-                          <span className={isTopSponsor ? 'text-cream/80' : 'text-charcoal/75'}>
+                          <span className={isTopSponsor ? 'text-cream/80' : 'text-charcoal/75 dark:text-cream/80'}>
                             {feature}
                           </span>
                         </li>
@@ -475,7 +475,7 @@ export default function VendorsPage({ onBack, onPageChange, prefilledEventName }
                     className={`w-full py-3 rounded-xl font-sans text-xs font-bold tracking-widest uppercase transition-all duration-200 cursor-pointer flex items-center justify-center space-x-1.5 ${
                       isTopSponsor
                         ? 'bg-gold hover:bg-gold/90 text-forest shadow-md'
-                        : 'bg-forest hover:bg-forest/95 text-cream shadow-sm'
+                        : 'bg-forest dark:bg-gold hover:bg-forest/95 dark:hover:bg-gold/90 text-cream dark:text-forest shadow-sm'
                     }`}
                   >
                     <span>Apply For {tier.name}</span>
@@ -489,16 +489,16 @@ export default function VendorsPage({ onBack, onPageChange, prefilledEventName }
 
       {/* Flexible Payment Options Section */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8" id="flexible-payment-plans-section">
-        <div className="p-8 md:p-12 rounded-3xl bg-white border border-gold/25 shadow-md space-y-8">
+        <div className="p-8 md:p-12 rounded-3xl bg-white dark:bg-[#131F1B] border border-gold/25 shadow-md space-y-8 transition-colors duration-300">
           <div className="text-center space-y-3 max-w-2xl mx-auto">
             <span className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-gold/10 text-gold text-[10px] font-mono font-bold uppercase tracking-widest border border-gold/25">
               <CreditCard className="h-3.5 w-3.5" />
               <span>Capital Flexibility</span>
             </span>
-            <h3 className="font-serif text-2xl sm:text-3xl font-bold text-forest uppercase">
+            <h3 className="font-serif text-2xl sm:text-3xl font-bold text-forest dark:text-cream uppercase">
               Flexible Payment Schedules
             </h3>
-            <p className="text-xs sm:text-sm text-charcoal/65 font-light leading-relaxed">
+            <p className="text-xs sm:text-sm text-charcoal/65 dark:text-cream/70 font-light leading-relaxed">
               We provide structured milestone options to preserve your operating cash flow leading up to the festival.
             </p>
           </div>
@@ -509,15 +509,15 @@ export default function VendorsPage({ onBack, onPageChange, prefilledEventName }
                 key={option.id}
                 className={`p-5 rounded-2xl border flex flex-col justify-between space-y-4 text-left ${
                   option.recommended
-                    ? 'bg-[#FAF6F0] border-gold/40 shadow-sm ring-1 ring-gold/20'
-                    : 'bg-white border-gold/15'
+                    ? 'bg-[#FAF6F0] dark:bg-[#16241F] border-gold/40 shadow-sm ring-1 ring-gold/20'
+                    : 'bg-white dark:bg-[#0D1713] border-gold/15'
                 }`}
               >
                 <div className="space-y-2.5">
                   <div className="flex items-center justify-between">
-                    <h4 className="font-serif text-lg font-bold text-forest">{option.title}</h4>
+                    <h4 className="font-serif text-lg font-bold text-forest dark:text-cream">{option.title}</h4>
                     {option.recommended && (
-                      <span className="text-[9px] font-mono font-bold uppercase px-2 py-0.5 bg-forest text-cream rounded-full">
+                      <span className="text-[9px] font-mono font-bold uppercase px-2 py-0.5 bg-forest dark:bg-gold text-cream dark:text-forest rounded-full">
                         Direct
                       </span>
                     )}
@@ -525,14 +525,14 @@ export default function VendorsPage({ onBack, onPageChange, prefilledEventName }
                   <span className="text-[10px] font-mono text-gold font-bold uppercase tracking-wider block">
                     {option.tagline}
                   </span>
-                  <p className="text-xs text-charcoal/70 font-light leading-relaxed">
+                  <p className="text-xs text-charcoal/70 dark:text-cream/75 font-light leading-relaxed">
                     {option.description}
                   </p>
                 </div>
 
                 <div className="pt-3 border-t border-gold/10 space-y-2 text-xs">
                   {option.breakdown.map((item, idx) => (
-                    <div key={idx} className="flex items-start space-x-1.5 text-charcoal/75">
+                    <div key={idx} className="flex items-start space-x-1.5 text-charcoal/75 dark:text-cream/80">
                       <Check className="h-3.5 w-3.5 text-gold shrink-0 mt-0.5" />
                       <span>{item}</span>
                     </div>
@@ -662,49 +662,49 @@ export default function VendorsPage({ onBack, onPageChange, prefilledEventName }
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10" id="how-we-attract-attendees">
         <div className="text-center space-y-3 max-w-2xl mx-auto">
           <span className="text-xs font-bold text-gold uppercase tracking-widest font-sans">Audience & Marketing Engine</span>
-          <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-forest uppercase">How We Attract Attendees</h2>
-          <p className="text-charcoal/65 text-xs sm:text-sm font-light leading-relaxed">
+          <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-forest dark:text-cream uppercase">How We Attract Attendees</h2>
+          <p className="text-charcoal/65 dark:text-cream/70 text-xs sm:text-sm font-light leading-relaxed">
             We don't rely on luck or hope. We deploy an aggressive, multi-channel marketing campaign in every host city to guarantee continuous, high-intent foot traffic from open to close.
           </p>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          <div className="p-6 bg-white border border-gold/20 rounded-2xl space-y-3 shadow-xs">
-            <div className="p-3 bg-forest/5 text-forest rounded-xl border border-gold/15 w-fit">
+          <div className="p-6 bg-white dark:bg-[#131F1B] border border-gold/20 rounded-2xl space-y-3 shadow-xs">
+            <div className="p-3 bg-forest/5 dark:bg-gold/10 text-forest dark:text-gold rounded-xl border border-gold/15 w-fit">
               <Megaphone className="h-6 w-6 text-gold" />
             </div>
-            <h4 className="font-serif font-bold text-forest text-base uppercase tracking-wide">Paid Social Ad Campaigns</h4>
-            <p className="text-xs text-charcoal/70 font-light leading-relaxed">
+            <h4 className="font-serif font-bold text-forest dark:text-cream text-base uppercase tracking-wide">Paid Social Ad Campaigns</h4>
+            <p className="text-xs text-charcoal/70 dark:text-cream/75 font-light leading-relaxed">
               <strong>$15,000+ dedicated ad spend per city</strong> across Meta (Instagram/Facebook) and TikTok, geo-targeted to food lovers and shoppers within a 25-mile radius.
             </p>
           </div>
 
-          <div className="p-6 bg-white border border-gold/20 rounded-2xl space-y-3 shadow-xs">
-            <div className="p-3 bg-forest/5 text-forest rounded-xl border border-gold/15 w-fit">
+          <div className="p-6 bg-white dark:bg-[#131F1B] border border-gold/20 rounded-2xl space-y-3 shadow-xs">
+            <div className="p-3 bg-forest/5 dark:bg-gold/10 text-forest dark:text-gold rounded-xl border border-gold/15 w-fit">
               <Mail className="h-6 w-6 text-gold" />
             </div>
-            <h4 className="font-serif font-bold text-forest text-base uppercase tracking-wide">Direct Foodie Email List</h4>
-            <p className="text-xs text-charcoal/70 font-light leading-relaxed">
+            <h4 className="font-serif font-bold text-forest dark:text-cream text-base uppercase tracking-wide">Direct Foodie Email List</h4>
+            <p className="text-xs text-charcoal/70 dark:text-cream/75 font-light leading-relaxed">
               <strong>12,000+ local foodie subscribers</strong> receiving dedicated city preview guides, vendor highlights, and interactive marketplace menus before opening day.
             </p>
           </div>
 
-          <div className="p-6 bg-white border border-gold/20 rounded-2xl space-y-3 shadow-xs">
-            <div className="p-3 bg-forest/5 text-forest rounded-xl border border-gold/15 w-fit">
+          <div className="p-6 bg-white dark:bg-[#131F1B] border border-gold/20 rounded-2xl space-y-3 shadow-xs">
+            <div className="p-3 bg-forest/5 dark:bg-gold/10 text-forest dark:text-gold rounded-xl border border-gold/15 w-fit">
               <Building className="h-6 w-6 text-gold" />
             </div>
-            <h4 className="font-serif font-bold text-forest text-base uppercase tracking-wide">Tourism & Chamber Partners</h4>
-            <p className="text-xs text-charcoal/70 font-light leading-relaxed">
+            <h4 className="font-serif font-bold text-forest dark:text-cream text-base uppercase tracking-wide">Tourism & Chamber Partners</h4>
+            <p className="text-xs text-charcoal/70 dark:text-cream/75 font-light leading-relaxed">
               Official partnerships with <strong>Local Chambers of Commerce</strong>, Downtown Business Alliances, and Regional Tourism Boards driving visitor and resident attendance.
             </p>
           </div>
 
-          <div className="p-6 bg-white border border-gold/20 rounded-2xl space-y-3 shadow-xs">
-            <div className="p-3 bg-forest/5 text-forest rounded-xl border border-gold/15 w-fit">
+          <div className="p-6 bg-white dark:bg-[#131F1B] border border-gold/20 rounded-2xl space-y-3 shadow-xs">
+            <div className="p-3 bg-forest/5 dark:bg-gold/10 text-forest dark:text-gold rounded-xl border border-gold/15 w-fit">
               <Sparkles className="h-6 w-6 text-gold" />
             </div>
-            <h4 className="font-serif font-bold text-forest text-base uppercase tracking-wide">Influencer Collaborations</h4>
-            <p className="text-xs text-charcoal/70 font-light leading-relaxed">
+            <h4 className="font-serif font-bold text-forest dark:text-cream text-base uppercase tracking-wide">Influencer Collaborations</h4>
+            <p className="text-xs text-charcoal/70 dark:text-cream/75 font-light leading-relaxed">
               <strong>15+ vetted culinary creators (50k+ followers each)</strong> hosting live tastings, story takeovers, and reels during setup and festival hours.
             </p>
           </div>
@@ -715,39 +715,39 @@ export default function VendorsPage({ onBack, onPageChange, prefilledEventName }
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         <div className="text-center space-y-3 max-w-2xl mx-auto">
           <span className="text-xs font-bold text-gold uppercase tracking-widest font-sans">Strategic Advantage</span>
-          <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-forest uppercase">Why Partner With Valerian Events?</h2>
-          <p className="text-charcoal/65 text-xs sm:text-sm font-light leading-relaxed">
+          <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-forest dark:text-cream uppercase">Why Partner With Valerian Events?</h2>
+          <p className="text-charcoal/65 dark:text-cream/70 text-xs sm:text-sm font-light leading-relaxed">
             We don't just sell spaces—we engineer a high-energy festival ecosystem built entirely around merchant and partner ROI.
           </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          <div className="p-6 bg-white border border-gold/15 rounded-2xl space-y-4 text-left shadow-sm">
-            <div className="p-3 bg-forest/5 text-forest rounded-xl border border-gold/10 inline-block">
+          <div className="p-6 bg-white dark:bg-[#131F1B] border border-gold/15 rounded-2xl space-y-4 text-left shadow-sm">
+            <div className="p-3 bg-forest/5 dark:bg-gold/10 text-forest dark:text-gold rounded-xl border border-gold/10 inline-block">
               <TrendingUp className="h-6 w-6 text-gold" />
             </div>
-            <h3 className="font-serif text-lg font-bold text-forest">High-Volume Foot Traffic</h3>
-            <p className="text-xs text-charcoal/70 font-light leading-relaxed">
+            <h3 className="font-serif text-lg font-bold text-forest dark:text-cream">High-Volume Foot Traffic</h3>
+            <p className="text-xs text-charcoal/70 dark:text-cream/75 font-light leading-relaxed">
               Our festivals attract average crowds of 8,000 to 15,000+ passionate, hungry foodies per weekend event, resulting in high sales volume and instant repeat customer discovery.
             </p>
           </div>
 
-          <div className="p-6 bg-white border border-gold/15 rounded-2xl space-y-4 text-left shadow-sm">
-            <div className="p-3 bg-forest/5 text-forest rounded-xl border border-gold/10 inline-block">
+          <div className="p-6 bg-white dark:bg-[#131F1B] border border-gold/15 rounded-2xl space-y-4 text-left shadow-sm">
+            <div className="p-3 bg-forest/5 dark:bg-gold/10 text-forest dark:text-gold rounded-xl border border-gold/10 inline-block">
               <Megaphone className="h-6 w-6 text-gold" />
             </div>
-            <h3 className="font-serif text-lg font-bold text-forest">100% Sales Retained (0% Commission)</h3>
-            <p className="text-xs text-charcoal/70 font-light leading-relaxed">
+            <h3 className="font-serif text-lg font-bold text-forest dark:text-cream">100% Sales Retained (0% Commission)</h3>
+            <p className="text-xs text-charcoal/70 dark:text-cream/75 font-light leading-relaxed">
               Unlike traditional corporate expos that take a 20%–35% cut of your register, we operate strictly on a transparent flat booth fee. You keep every dollar you make.
             </p>
           </div>
 
-          <div className="p-6 bg-white border border-gold/15 rounded-2xl space-y-4 text-left shadow-sm">
-            <div className="p-3 bg-forest/5 text-forest rounded-xl border border-gold/10 inline-block">
+          <div className="p-6 bg-white dark:bg-[#131F1B] border border-gold/15 rounded-2xl space-y-4 text-left shadow-sm">
+            <div className="p-3 bg-forest/5 dark:bg-gold/10 text-forest dark:text-gold rounded-xl border border-gold/10 inline-block">
               <Clock className="h-6 w-6 text-gold" />
             </div>
-            <h3 className="font-serif text-lg font-bold text-forest">Turnkey Infrastructure Included</h3>
-            <p className="text-xs text-charcoal/70 font-light leading-relaxed">
+            <h3 className="font-serif text-lg font-bold text-forest dark:text-cream">Turnkey Infrastructure Included</h3>
+            <p className="text-xs text-charcoal/70 dark:text-cream/75 font-light leading-relaxed">
               Forget unstable generators. We provide standard electric current hookups, professional waste compactors, greywater ports, tables, chairs, and free parking on-site.
             </p>
           </div>
@@ -756,12 +756,12 @@ export default function VendorsPage({ onBack, onPageChange, prefilledEventName }
 
       {/* Vendor Application Form */}
       <section className="max-w-4xl mx-auto px-4 sm:px-6" id="vendor-application-section">
-        <div className="p-8 md:p-10 bg-white border border-gold/20 rounded-2xl shadow-xl shadow-forest/5 space-y-6">
+        <div className="p-8 md:p-10 bg-white dark:bg-[#131F1B] border border-gold/20 rounded-2xl shadow-xl shadow-forest/5 space-y-6 transition-colors duration-300">
           <div className="text-center md:text-left">
-            <h3 className="font-serif text-xl sm:text-2xl font-bold tracking-wide text-forest uppercase">
+            <h3 className="font-serif text-xl sm:text-2xl font-bold tracking-wide text-forest dark:text-cream uppercase">
               Exhibitor & Partner Application Form
             </h3>
-            <p className="text-xs text-charcoal/65 mt-1 font-light">
+            <p className="text-xs text-charcoal/65 dark:text-cream/70 mt-1 font-light">
               Submit your brand profile and select your preferred opportunity level to receive priority placement review.
             </p>
           </div>
@@ -769,48 +769,48 @@ export default function VendorsPage({ onBack, onPageChange, prefilledEventName }
           {submitted ? (
             submittedPillar === 'sponsorship' ? (
               <div className="p-8 text-center space-y-6 fade-in" id="vendor-form-success">
-                <div className="inline-flex p-4 bg-forest/10 text-forest rounded-full border border-forest/20 shadow-[0_0_20px_rgba(27,77,62,0.1)]">
+                <div className="inline-flex p-4 bg-forest/10 dark:bg-gold/15 text-forest dark:text-gold rounded-full border border-forest/20 dark:border-gold/30 shadow-[0_0_20px_rgba(27,77,62,0.1)]">
                   <CheckCircle2 className="h-10 w-10 text-gold" />
                 </div>
                 <div className="space-y-2">
-                  <h3 className="font-serif text-2xl font-bold tracking-tight text-forest">Sponsorship Inquiry Received!</h3>
-                  <p className="text-charcoal/80 text-sm max-w-md mx-auto leading-relaxed font-light">
+                  <h3 className="font-serif text-2xl font-bold tracking-tight text-forest dark:text-cream">Sponsorship Inquiry Received!</h3>
+                  <p className="text-charcoal/80 dark:text-cream/80 text-sm max-w-md mx-auto leading-relaxed font-light">
                     Thank you for your interest in sponsoring! Check your email — we've sent a link to complete your formal sponsorship application.
                   </p>
                 </div>
-                <div className="p-5 rounded-xl bg-cream border border-gold/20 max-w-sm mx-auto text-xs text-charcoal/80 space-y-2">
-                  <span className="block font-bold text-forest tracking-wider uppercase text-[10px]">What Happens Next?</span>
+                <div className="p-5 rounded-xl bg-cream dark:bg-[#0D1713] border border-gold/20 max-w-sm mx-auto text-xs text-charcoal/80 dark:text-cream/80 space-y-2">
+                  <span className="block font-bold text-forest dark:text-gold tracking-wider uppercase text-[10px]">What Happens Next?</span>
                   <p className="font-light leading-relaxed">
                     Our team is reviewing your initial inquiry. In the meantime, look out for the direct link in your inbox to provide your detailed branding assets and activation preferences.
                   </p>
                 </div>
                 <button
                   onClick={resetForm}
-                  className="px-6 py-3 rounded-full border border-gold/30 bg-transparent text-forest hover:bg-neutral-50 text-xs font-bold tracking-wider uppercase transition-all duration-300 cursor-pointer"
+                  className="px-6 py-3 rounded-full border border-gold/30 bg-transparent text-forest dark:text-cream hover:bg-neutral-50 dark:hover:bg-white/5 text-xs font-bold tracking-wider uppercase transition-all duration-300 cursor-pointer"
                 >
                   Submit Another Inquiry
                 </button>
               </div>
             ) : (
               <div className="p-8 text-center space-y-6 fade-in" id="vendor-form-success">
-                <div className="inline-flex p-4 bg-forest/10 text-forest rounded-full border border-forest/20 shadow-[0_0_20px_rgba(27,77,62,0.1)]">
+                <div className="inline-flex p-4 bg-forest/10 dark:bg-gold/15 text-forest dark:text-gold rounded-full border border-forest/20 dark:border-gold/30 shadow-[0_0_20px_rgba(27,77,62,0.1)]">
                   <CheckCircle2 className="h-10 w-10 text-gold" />
                 </div>
                 <div className="space-y-2">
-                  <h3 className="font-serif text-2xl font-bold tracking-tight text-forest">Application Received!</h3>
-                  <p className="text-charcoal/80 text-sm max-w-md mx-auto leading-relaxed font-light">
+                  <h3 className="font-serif text-2xl font-bold tracking-tight text-forest dark:text-cream">Application Received!</h3>
+                  <p className="text-charcoal/80 dark:text-cream/80 text-sm max-w-md mx-auto leading-relaxed font-light">
                     Thank you! Our curated vendor and partnership team has received your application and will reach out to you within 24 business hours.
                   </p>
                 </div>
-                <div className="p-5 rounded-xl bg-cream border border-gold/20 max-w-sm mx-auto text-xs text-charcoal/80 space-y-2">
-                  <span className="block font-bold text-forest tracking-wider uppercase text-[10px]">What Happens Next?</span>
+                <div className="p-5 rounded-xl bg-cream dark:bg-[#0D1713] border border-gold/20 max-w-sm mx-auto text-xs text-charcoal/80 dark:text-cream/80 space-y-2">
+                  <span className="block font-bold text-forest dark:text-gold tracking-wider uppercase text-[10px]">What Happens Next?</span>
                   <p className="font-light leading-relaxed">
                     We will evaluate your category synergy, confirm layout availability, and email your official approval notice along with your selected payment schedule.
                   </p>
                 </div>
                 <button
                   onClick={resetForm}
-                  className="px-6 py-3 rounded-full border border-gold/30 bg-transparent text-forest hover:bg-neutral-50 text-xs font-bold tracking-wider uppercase transition-all duration-300 cursor-pointer"
+                  className="px-6 py-3 rounded-full border border-gold/30 bg-transparent text-forest dark:text-cream hover:bg-neutral-50 dark:hover:bg-white/5 text-xs font-bold tracking-wider uppercase transition-all duration-300 cursor-pointer"
                 >
                   Submit Another Application
                 </button>
@@ -819,7 +819,7 @@ export default function VendorsPage({ onBack, onPageChange, prefilledEventName }
           ) : (
             <form ref={formRef} onSubmit={handleSubmit} className="space-y-5" id="vendors-apply-form">
               {error && (
-                <div className="p-4 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700 font-semibold leading-relaxed flex items-start space-x-2.5">
+                <div className="p-4 rounded-xl bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-800/60 text-xs text-red-700 dark:text-red-200 font-semibold leading-relaxed flex items-start space-x-2.5">
                   <AlertCircle className="h-4 w-4 mt-0.5 shrink-0" />
                   <span>{error}</span>
                 </div>
@@ -828,7 +828,7 @@ export default function VendorsPage({ onBack, onPageChange, prefilledEventName }
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 {/* Contact Name */}
                 <div className="space-y-1.5">
-                  <label htmlFor="name" className="block text-[10px] font-bold tracking-widest uppercase text-forest/80">
+                  <label htmlFor="name" className="block text-[10px] font-bold tracking-widest uppercase text-forest/80 dark:text-gold">
                     Contact Name <span className="text-red-500">*</span>
                   </label>
                   <input
@@ -839,13 +839,13 @@ export default function VendorsPage({ onBack, onPageChange, prefilledEventName }
                     value={formData.name}
                     onChange={handleChange}
                     placeholder="e.g. Martha Razine"
-                    className="w-full px-4 py-3 rounded-xl bg-cream/30 border border-gold/20 focus:border-forest/50 focus:bg-white text-charcoal placeholder-charcoal/45 text-sm outline-none transition-all duration-200"
+                    className="w-full px-4 py-3 rounded-xl bg-cream/30 dark:bg-[#0D1713] border border-gold/20 focus:border-forest/50 dark:focus:border-gold focus:bg-white dark:focus:bg-[#111E19] text-charcoal dark:text-cream placeholder-charcoal/45 dark:placeholder-cream/35 text-sm outline-none transition-all duration-200"
                   />
                 </div>
 
                 {/* Business Name */}
                 <div className="space-y-1.5">
-                  <label htmlFor="business" className="block text-[10px] font-bold tracking-widest uppercase text-forest/80">
+                  <label htmlFor="business" className="block text-[10px] font-bold tracking-widest uppercase text-forest/80 dark:text-gold">
                     Business / Brand Name <span className="text-red-500">*</span>
                   </label>
                   <input
@@ -856,7 +856,7 @@ export default function VendorsPage({ onBack, onPageChange, prefilledEventName }
                     value={formData.business}
                     onChange={handleChange}
                     placeholder="e.g. Artisan Kitchen Co."
-                    className="w-full px-4 py-3 rounded-xl bg-cream/30 border border-gold/20 focus:border-forest/50 focus:bg-white text-charcoal placeholder-charcoal/45 text-sm outline-none transition-all duration-200"
+                    className="w-full px-4 py-3 rounded-xl bg-cream/30 dark:bg-[#0D1713] border border-gold/20 focus:border-forest/50 dark:focus:border-gold focus:bg-white dark:focus:bg-[#111E19] text-charcoal dark:text-cream placeholder-charcoal/45 dark:placeholder-cream/35 text-sm outline-none transition-all duration-200"
                   />
                 </div>
               </div>
@@ -864,7 +864,7 @@ export default function VendorsPage({ onBack, onPageChange, prefilledEventName }
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 {/* Email */}
                 <div className="space-y-1.5">
-                  <label htmlFor="email" className="block text-[10px] font-bold tracking-widest uppercase text-forest/80">
+                  <label htmlFor="email" className="block text-[10px] font-bold tracking-widest uppercase text-forest/80 dark:text-gold">
                     Email Address <span className="text-red-500">*</span>
                   </label>
                   <input
@@ -875,13 +875,13 @@ export default function VendorsPage({ onBack, onPageChange, prefilledEventName }
                     value={formData.email}
                     onChange={handleChange}
                     placeholder="e.g. contact@artisankitchen.com"
-                    className="w-full px-4 py-3 rounded-xl bg-cream/30 border border-gold/20 focus:border-forest/50 focus:bg-white text-charcoal placeholder-charcoal/45 text-sm outline-none transition-all duration-200"
+                    className="w-full px-4 py-3 rounded-xl bg-cream/30 dark:bg-[#0D1713] border border-gold/20 focus:border-forest/50 dark:focus:border-gold focus:bg-white dark:focus:bg-[#111E19] text-charcoal dark:text-cream placeholder-charcoal/45 dark:placeholder-cream/35 text-sm outline-none transition-all duration-200"
                   />
                 </div>
 
                 {/* Phone */}
                 <div className="space-y-1.5">
-                  <label htmlFor="phone" className="block text-[10px] font-bold tracking-widest uppercase text-forest/80">
+                  <label htmlFor="phone" className="block text-[10px] font-bold tracking-widest uppercase text-forest/80 dark:text-gold">
                     Phone Number <span className="text-red-500">*</span>
                   </label>
                   <input
@@ -892,7 +892,7 @@ export default function VendorsPage({ onBack, onPageChange, prefilledEventName }
                     value={formData.phone}
                     onChange={handleChange}
                     placeholder="e.g. (123) 456-7890"
-                    className="w-full px-4 py-3 rounded-xl bg-cream/30 border border-gold/20 focus:border-forest/50 focus:bg-white text-charcoal placeholder-charcoal/45 text-sm outline-none transition-all duration-200"
+                    className="w-full px-4 py-3 rounded-xl bg-cream/30 dark:bg-[#0D1713] border border-gold/20 focus:border-forest/50 dark:focus:border-gold focus:bg-white dark:focus:bg-[#111E19] text-charcoal dark:text-cream placeholder-charcoal/45 dark:placeholder-cream/35 text-sm outline-none transition-all duration-200"
                   />
                 </div>
               </div>
@@ -900,7 +900,7 @@ export default function VendorsPage({ onBack, onPageChange, prefilledEventName }
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 {/* Product/Category */}
                 <div className="space-y-1.5">
-                  <label htmlFor="category" className="block text-[10px] font-bold tracking-widest uppercase text-forest/80">
+                  <label htmlFor="category" className="block text-[10px] font-bold tracking-widest uppercase text-forest/80 dark:text-gold">
                     Product / Business Category {VENDOR_CONFIG.tiers.find(t => t.id === formData.tier)?.pillar !== 'sponsorship' && <span className="text-red-500">*</span>}
                   </label>
                   <input
@@ -911,13 +911,13 @@ export default function VendorsPage({ onBack, onPageChange, prefilledEventName }
                     value={formData.category}
                     onChange={handleChange}
                     placeholder={VENDOR_CONFIG.tiers.find(t => t.id === formData.tier)?.pillar === 'sponsorship' ? "e.g. Technology, Beverage, Financial Services" : "e.g. Artisan Bakery, Food Truck, Jewelry, Corporate"}
-                    className="w-full px-4 py-3 rounded-xl bg-cream/30 border border-gold/20 focus:border-forest/50 focus:bg-white text-charcoal placeholder-charcoal/45 text-sm outline-none transition-all duration-200"
+                    className="w-full px-4 py-3 rounded-xl bg-cream/30 dark:bg-[#0D1713] border border-gold/20 focus:border-forest/50 dark:focus:border-gold focus:bg-white dark:focus:bg-[#111E19] text-charcoal dark:text-cream placeholder-charcoal/45 dark:placeholder-cream/35 text-sm outline-none transition-all duration-200"
                   />
                 </div>
 
                 {/* Event Preference */}
                 <div className="space-y-1.5">
-                  <label htmlFor="event" className="block text-[10px] font-bold tracking-widest uppercase text-forest/80">
+                  <label htmlFor="event" className="block text-[10px] font-bold tracking-widest uppercase text-forest/80 dark:text-gold">
                     Target Festival / Event <span className="text-red-500">*</span>
                   </label>
                   <div className="relative">
@@ -926,7 +926,7 @@ export default function VendorsPage({ onBack, onPageChange, prefilledEventName }
                       name="event"
                       value={formData.event}
                       onChange={handleChange}
-                      className="w-full px-4 py-3 rounded-xl bg-cream/30 border border-gold/20 focus:border-forest/50 focus:bg-white text-charcoal text-sm outline-none transition-all duration-200 appearance-none cursor-pointer"
+                      className="w-full px-4 py-3 rounded-xl bg-cream/30 dark:bg-[#0D1713] border border-gold/20 focus:border-forest/50 dark:focus:border-gold focus:bg-white dark:focus:bg-[#111E19] text-charcoal dark:text-cream text-sm outline-none transition-all duration-200 appearance-none cursor-pointer"
                     >
                       {VENDOR_CONFIG.upcomingEvents.map((evt) => (
                         <option key={evt.id} value={evt.id}>
@@ -946,7 +946,7 @@ export default function VendorsPage({ onBack, onPageChange, prefilledEventName }
 
               {/* Tier Interest Grouped Dropdown */}
               <div className="space-y-1.5">
-                <label htmlFor="tier" className="block text-[10px] font-bold tracking-widest uppercase text-forest/80">
+                <label htmlFor="tier" className="block text-[10px] font-bold tracking-widest uppercase text-forest/80 dark:text-gold">
                   Opportunity / Space Level <span className="text-red-500">*</span>
                 </label>
                 <div className="relative">
@@ -955,7 +955,7 @@ export default function VendorsPage({ onBack, onPageChange, prefilledEventName }
                     name="tier"
                     value={formData.tier}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 rounded-xl bg-cream/30 border border-gold/20 focus:border-forest/50 focus:bg-white text-charcoal text-sm outline-none transition-all duration-200 appearance-none cursor-pointer font-medium"
+                    className="w-full px-4 py-3 rounded-xl bg-cream/30 dark:bg-[#0D1713] border border-gold/20 focus:border-forest/50 dark:focus:border-gold focus:bg-white dark:focus:bg-[#111E19] text-charcoal dark:text-cream text-sm outline-none transition-all duration-200 appearance-none cursor-pointer font-medium"
                   >
                     <optgroup label="🛍️ MARKETPLACE BOOTHS">
                       {VENDOR_CONFIG.tiers.filter(t => t.pillar === 'marketplace').map(t => (
@@ -997,9 +997,9 @@ export default function VendorsPage({ onBack, onPageChange, prefilledEventName }
 
               {/* Message */}
               <div className="space-y-1.5">
-                <label htmlFor="message" className="block text-[10px] font-bold tracking-widest uppercase text-forest/80">
+                <label htmlFor="message" className="block text-[10px] font-bold tracking-widest uppercase text-forest/80 dark:text-gold">
                   {VENDOR_CONFIG.tiers.find(t => t.id === formData.tier)?.pillar === 'sponsorship' ? (
-                    <>Tell Us About Your Brand & Sponsorship Goals <span className="text-charcoal/40 font-normal lowercase">(optional)</span></>
+                    <>Tell Us About Your Brand & Sponsorship Goals <span className="text-charcoal/40 dark:text-cream/40 font-normal lowercase">(optional)</span></>
                   ) : (
                     <>Tell Us About Your Brand, Setup, & Special Requirements <span className="text-red-500">*</span></>
                   )}
@@ -1012,7 +1012,7 @@ export default function VendorsPage({ onBack, onPageChange, prefilledEventName }
                   value={formData.message}
                   onChange={handleChange}
                   placeholder={VENDOR_CONFIG.tiers.find(t => t.id === formData.tier)?.pillar === 'sponsorship' ? "Optional: Notes on your sponsorship objectives, target demographics, or custom activation ideas..." : "Describe your display setup, trailer dimensions, electrical needs, menu items, or activation vision..."}
-                  className="w-full px-4 py-3 rounded-xl bg-cream/30 border border-gold/20 focus:border-forest/50 focus:bg-white text-charcoal placeholder-charcoal/45 text-sm outline-none transition-all duration-200 resize-none"
+                  className="w-full px-4 py-3 rounded-xl bg-cream/30 dark:bg-[#0D1713] border border-gold/20 focus:border-forest/50 dark:focus:border-gold focus:bg-white dark:focus:bg-[#111E19] text-charcoal dark:text-cream placeholder-charcoal/45 dark:placeholder-cream/35 text-sm outline-none transition-all duration-200 resize-none"
                 />
               </div>
 
@@ -1020,11 +1020,11 @@ export default function VendorsPage({ onBack, onPageChange, prefilledEventName }
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-4 rounded-xl bg-forest hover:bg-forest/95 text-cream font-sans text-xs font-bold tracking-widest uppercase transition-all shadow-sm cursor-pointer flex items-center justify-center space-x-2"
+                className="w-full py-4 rounded-xl bg-forest dark:bg-gold hover:bg-forest/95 dark:hover:bg-gold/90 text-cream dark:text-forest font-sans text-xs font-bold tracking-widest uppercase transition-all shadow-sm cursor-pointer flex items-center justify-center space-x-2"
               >
                 {loading ? (
                   <>
-                    <Loader2 className="h-4 w-4 animate-spin text-gold" />
+                    <Loader2 className="h-4 w-4 animate-spin text-gold dark:text-forest" />
                     <span>TRANSMITTING APPLICATION...</span>
                   </>
                 ) : (
@@ -1038,18 +1038,18 @@ export default function VendorsPage({ onBack, onPageChange, prefilledEventName }
 
       {/* Repeated Bottom Contact Block */}
       <section className="max-w-4xl mx-auto px-4 sm:px-6">
-        <div className="p-8 md:p-10 rounded-2xl bg-[#FAF6F0] border border-gold/20 space-y-6 text-center shadow-sm">
+        <div className="p-8 md:p-10 rounded-2xl bg-[#FAF6F0] dark:bg-[#131F1B] border border-gold/20 space-y-6 text-center shadow-sm transition-colors duration-300">
           <div className="space-y-2">
             <span className="text-[10px] font-bold text-gold uppercase tracking-widest font-sans">Planning Concierge</span>
-            <h3 className="font-serif text-xl sm:text-2xl font-bold text-forest uppercase">Speak Directly with Curators</h3>
-            <p className="text-xs text-charcoal/70 max-w-md mx-auto leading-relaxed font-light">
+            <h3 className="font-serif text-xl sm:text-2xl font-bold text-forest dark:text-cream uppercase">Speak Directly with Curators</h3>
+            <p className="text-xs text-charcoal/70 dark:text-cream/75 max-w-md mx-auto leading-relaxed font-light">
               Have questions regarding power, health permits, load-in corridors, or corporate sponsorship packages? We're here to assist.
             </p>
           </div>
           <div className="flex flex-col sm:flex-row justify-center items-center gap-4 pt-2">
             <a
               href={`mailto:${VENDOR_CONFIG.contact.email}`}
-              className="w-full sm:w-auto px-6 py-3 rounded-xl border border-gold text-forest hover:bg-white text-xs font-bold tracking-widest uppercase transition-all duration-200 flex items-center justify-center space-x-2 cursor-pointer"
+              className="w-full sm:w-auto px-6 py-3 rounded-xl border border-gold text-forest dark:text-gold hover:bg-white dark:hover:bg-white/5 text-xs font-bold tracking-widest uppercase transition-all duration-200 flex items-center justify-center space-x-2 cursor-pointer"
             >
               <Mail className="h-4 w-4 text-gold" />
               <span>{VENDOR_CONFIG.contact.email}</span>

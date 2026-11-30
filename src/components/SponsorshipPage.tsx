@@ -347,17 +347,17 @@ export default function SponsorshipPage({ onBack, onApplyForSponsorship }: Spons
       <section className="space-y-6" id="standard-sponsorship-levels">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between border-b border-gold/15 pb-4 gap-2">
           <div className="space-y-1">
-            <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-forest/70 block">
+            <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-forest/70 dark:text-gold block">
               Entry & Growth Packages
             </span>
             <div className="flex items-center space-x-2">
               <Sparkles className="h-5 w-5 text-gold" />
-              <h2 className="font-serif text-2xl sm:text-3xl font-bold text-forest uppercase tracking-tight">
+              <h2 className="font-serif text-2xl sm:text-3xl font-bold text-forest dark:text-cream uppercase tracking-tight">
                 Sponsor Levels
               </h2>
             </div>
           </div>
-          <p className="text-xs text-charcoal/60 font-light max-w-md">
+          <p className="text-xs text-charcoal/60 dark:text-cream/65 font-light max-w-md">
             Direct attendee touchpoints, logo visibility, and stage announcements designed for fast ROI.
           </p>
         </div>
@@ -372,8 +372,8 @@ export default function SponsorshipPage({ onBack, onApplyForSponsorship }: Spons
                 id={`tier-card-${key}`}
                 className={`p-6 rounded-2xl border flex flex-col justify-between space-y-6 transition-all duration-300 ${
                   isTop 
-                    ? 'border-gold/50 bg-[#FAF6F0] shadow-md ring-1 ring-gold/25' 
-                    : 'border-gold/20 bg-white hover:border-gold/40 hover:shadow-md'
+                    ? 'border-gold/50 bg-[#FAF6F0] dark:bg-[#16241F] shadow-md ring-1 ring-gold/25' 
+                    : 'border-gold/20 bg-white dark:bg-[#131F1B] hover:border-gold/40 hover:shadow-md'
                 }`}
               >
                 <div className="space-y-4">
@@ -382,27 +382,27 @@ export default function SponsorshipPage({ onBack, onApplyForSponsorship }: Spons
                       <span className={`w-2.5 h-2.5 rounded-full ${
                         key === 'community' ? 'bg-amber-700' :
                         key === 'supporting' ? 'bg-slate-400' :
-                        key === 'gold' ? 'bg-gold' : 'bg-forest'
+                        key === 'gold' ? 'bg-gold' : 'bg-forest dark:bg-gold'
                       }`}></span>
-                      <h3 className="font-serif text-lg font-bold text-forest uppercase tracking-wide">{details.name}</h3>
+                      <h3 className="font-serif text-lg font-bold text-forest dark:text-cream uppercase tracking-wide">{details.name}</h3>
                     </div>
                     <p className="text-xs font-serif italic text-gold font-medium">
                       "{details.tagline}"
                     </p>
                   </div>
 
-                  <div className="p-3.5 rounded-xl bg-cream/40 border border-gold/15 flex items-baseline justify-between">
-                    <span className="text-[10px] font-mono text-charcoal/50 uppercase tracking-wider">Investment</span>
-                    <span className="text-2xl font-bold text-forest font-serif">
+                  <div className="p-3.5 rounded-xl bg-cream/40 dark:bg-[#0D1713] border border-gold/15 flex items-baseline justify-between">
+                    <span className="text-[10px] font-mono text-charcoal/50 dark:text-cream/55 uppercase tracking-wider">Investment</span>
+                    <span className="text-2xl font-bold text-forest dark:text-gold font-serif">
                       {details.priceDisplay || `$${details.price.toLocaleString()}`}
                     </span>
                   </div>
 
                   <div className="space-y-2 pt-1">
-                    <span className="text-[11px] font-bold font-serif text-forest uppercase tracking-wider block">Deliverables:</span>
+                    <span className="text-[11px] font-bold font-serif text-forest dark:text-gold uppercase tracking-wider block">Deliverables:</span>
                     <ul className="space-y-2">
                       {details.bullets.map((bullet, idx) => (
-                        <li key={idx} className="flex items-start space-x-2 text-xs text-charcoal/75 leading-relaxed font-light">
+                        <li key={idx} className="flex items-start space-x-2 text-xs text-charcoal/75 dark:text-cream/80 leading-relaxed font-light">
                           <CheckCircle2 className="h-3.5 w-3.5 text-gold shrink-0 mt-0.5" />
                           <span>{bullet}</span>
                         </li>
@@ -414,9 +414,9 @@ export default function SponsorshipPage({ onBack, onApplyForSponsorship }: Spons
                 <div className="pt-4 border-t border-gold/15">
                   <button
                     onClick={() => onApplyForSponsorship(details.name)}
-                    className="w-full py-2.5 px-3 rounded-xl bg-forest hover:bg-forest/90 text-cream font-sans text-xs font-bold tracking-widest uppercase transition-all shadow-sm flex items-center justify-center space-x-1.5 cursor-pointer"
+                    className="w-full py-2.5 px-3 rounded-xl bg-forest dark:bg-gold hover:bg-forest/90 dark:hover:bg-gold/90 text-cream dark:text-forest font-sans text-xs font-bold tracking-widest uppercase transition-all shadow-sm flex items-center justify-center space-x-1.5 cursor-pointer"
                   >
-                    <Send className="h-3.5 w-3.5 text-gold" />
+                    <Send className="h-3.5 w-3.5 text-gold dark:text-forest" />
                     <span>Apply for {details.name}</span>
                   </button>
                 </div>
@@ -429,22 +429,22 @@ export default function SponsorshipPage({ onBack, onApplyForSponsorship }: Spons
       {/* ========================================================================= */}
       {/* 👑 EXECUTIVE SPONSOR PACKAGES                                             */}
       {/* ========================================================================= */}
-      <section className="p-8 sm:p-12 bg-white border border-gold/25 rounded-3xl shadow-sm space-y-10" id="executive-sponsorship-section">
+      <section className="p-8 sm:p-12 bg-white dark:bg-[#131F1B] border border-gold/25 rounded-3xl shadow-sm space-y-10" id="executive-sponsorship-section">
         <div className="max-w-3xl space-y-3">
           <div className="flex items-center space-x-2">
             <span className="px-3 py-1 text-[10px] font-mono font-bold tracking-widest uppercase rounded-full bg-forest text-gold border border-gold/30 inline-flex items-center space-x-1.5">
               <Crown className="h-3 w-3 text-gold" />
               <span>EXECUTIVE SPONSOR</span>
             </span>
-            <span className="px-2.5 py-1 text-[10px] font-mono font-bold tracking-widest uppercase rounded-full bg-gold/15 text-forest border border-gold/30">
+            <span className="px-2.5 py-1 text-[10px] font-mono font-bold tracking-widest uppercase rounded-full bg-gold/15 text-forest dark:text-gold border border-gold/30">
               PREMIER PACKAGES
             </span>
           </div>
 
-          <h2 className="font-serif text-2xl sm:text-4xl font-bold text-forest tracking-tight uppercase">
+          <h2 className="font-serif text-2xl sm:text-4xl font-bold text-forest dark:text-cream tracking-tight uppercase">
             Executive Sponsor Packages
           </h2>
-          <p className="text-charcoal/70 font-light text-sm sm:text-base italic leading-relaxed">
+          <p className="text-charcoal/70 dark:text-cream/75 font-light text-sm sm:text-base italic leading-relaxed">
             For brands and organizations seeking expanded reach, larger footprints, and deeper audience engagement.
           </p>
         </div>
@@ -459,8 +459,8 @@ export default function SponsorshipPage({ onBack, onApplyForSponsorship }: Spons
                 tier.isExclusive 
                   ? 'bg-forest text-cream border-gold/50 shadow-lg ring-1 ring-gold/30' 
                   : tier.highlight
-                  ? 'bg-[#FAF6F0] border-gold/40 shadow-md ring-1 ring-gold/25'
-                  : 'bg-white border-gold/20 hover:border-gold/40 hover:shadow-md'
+                  ? 'bg-[#FAF6F0] dark:bg-[#16241F] border-gold/40 shadow-md ring-1 ring-gold/25'
+                  : 'bg-white dark:bg-[#0D1713] border-gold/20 hover:border-gold/40 hover:shadow-md'
               }`}
             >
               {/* Badge if present */}
@@ -468,7 +468,7 @@ export default function SponsorshipPage({ onBack, onApplyForSponsorship }: Spons
                 <div className={`absolute top-0 right-0 px-3.5 py-1 text-[9px] font-mono font-bold tracking-widest uppercase rounded-bl-xl ${
                   tier.isExclusive 
                     ? 'bg-gold text-forest' 
-                    : 'bg-gold/20 text-forest border-l border-b border-gold/30'
+                    : 'bg-gold/20 text-forest dark:text-gold border-l border-b border-gold/30'
                 }`}>
                   {tier.badge}
                 </div>
@@ -478,18 +478,16 @@ export default function SponsorshipPage({ onBack, onApplyForSponsorship }: Spons
                 {/* Header info */}
                 <div className="space-y-1">
                   <span className={`text-[10px] font-mono font-bold tracking-widest uppercase block ${
-                    tier.isExclusive ? 'text-gold' : 'text-forest/60'
+                    tier.isExclusive ? 'text-gold' : 'text-forest/60 dark:text-gold/80'
                   }`}>
                     Executive Tier
                   </span>
                   <h3 className={`font-serif text-2xl font-bold uppercase tracking-tight ${
-                    tier.isExclusive ? 'text-cream' : 'text-forest'
+                    tier.isExclusive ? 'text-cream' : 'text-forest dark:text-cream'
                   }`}>
                     {tier.name}
                   </h3>
-                  <p className={`text-xs italic font-serif ${
-                    tier.isExclusive ? 'text-gold' : 'text-gold'
-                  }`}>
+                  <p className="text-xs italic font-serif text-gold">
                     "{tier.tagline}"
                   </p>
                 </div>
@@ -498,29 +496,29 @@ export default function SponsorshipPage({ onBack, onApplyForSponsorship }: Spons
                 <div className={`p-4 rounded-xl border space-y-1.5 ${
                   tier.isExclusive 
                     ? 'bg-white/5 border-gold/20 text-cream' 
-                    : 'bg-cream/40 border-gold/15 text-charcoal'
+                    : 'bg-cream/40 dark:bg-white/5 border-gold/15 text-charcoal dark:text-cream'
                 }`}>
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
                     <div>
                       <span className={`block text-[10px] font-mono uppercase tracking-wider ${
-                        tier.isExclusive ? 'text-cream/50' : 'text-charcoal/50'
+                        tier.isExclusive ? 'text-cream/50' : 'text-charcoal/50 dark:text-cream/55'
                       }`}>
                         Footprint
                       </span>
                       <span className={`font-mono text-xs font-semibold ${
-                        tier.isExclusive ? 'text-cream' : 'text-forest'
+                        tier.isExclusive ? 'text-cream' : 'text-forest dark:text-cream'
                       }`}>
                         {tier.footprint}
                       </span>
                     </div>
                     <div className="text-right">
                       <span className={`block text-[10px] font-mono uppercase tracking-wider ${
-                        tier.isExclusive ? 'text-cream/50' : 'text-charcoal/50'
+                        tier.isExclusive ? 'text-cream/50' : 'text-charcoal/50 dark:text-cream/55'
                       }`}>
                         Investment
                       </span>
                       <span className={`font-serif text-2xl font-bold ${
-                        tier.isExclusive ? 'text-gold' : 'text-forest'
+                        tier.isExclusive ? 'text-gold' : 'text-forest dark:text-gold'
                       }`}>
                         {tier.price}
                       </span>
@@ -535,7 +533,7 @@ export default function SponsorshipPage({ onBack, onApplyForSponsorship }: Spons
 
                 {/* Description */}
                 <p className={`text-xs leading-relaxed font-light ${
-                  tier.isExclusive ? 'text-cream/80' : 'text-charcoal/75'
+                  tier.isExclusive ? 'text-cream/80' : 'text-charcoal/75 dark:text-cream/80'
                 }`}>
                   {tier.description}
                 </p>
@@ -544,16 +542,16 @@ export default function SponsorshipPage({ onBack, onApplyForSponsorship }: Spons
                 <div className={`p-3 rounded-lg border text-xs leading-relaxed ${
                   tier.isExclusive 
                     ? 'bg-white/5 border-gold/15 text-cream/90' 
-                    : 'bg-[#FAF6F0] border-gold/15 text-charcoal/80'
+                    : 'bg-[#FAF6F0] dark:bg-white/5 border-gold/15 text-charcoal/80 dark:text-cream/85'
                 }`}>
-                  <strong className={`font-semibold ${tier.isExclusive ? 'text-gold' : 'text-forest'}`}>Best for: </strong>
+                  <strong className={`font-semibold ${tier.isExclusive ? 'text-gold' : 'text-forest dark:text-gold'}`}>Best for: </strong>
                   <span>{tier.bestFor}</span>
                 </div>
 
                 {/* Deliverables Checklist */}
                 <div className="space-y-2 pt-2">
                   <div className={`text-xs font-bold font-serif uppercase tracking-wider ${
-                    tier.isExclusive ? 'text-gold' : 'text-forest'
+                    tier.isExclusive ? 'text-gold' : 'text-forest dark:text-gold'
                   }`}>
                     {tier.includedNote ? (
                       <span>What's Included: <span className="font-normal italic lowercase font-sans text-charcoal/60 dark:text-cream/60">({tier.includedNote})</span></span>
@@ -564,10 +562,8 @@ export default function SponsorshipPage({ onBack, onApplyForSponsorship }: Spons
                   <ul className="space-y-2">
                     {tier.deliverables.map((item, idx) => (
                       <li key={idx} className="flex items-start space-x-2.5 text-xs font-light leading-relaxed">
-                        <CheckCircle2 className={`h-4 w-4 shrink-0 mt-0.5 ${
-                          tier.isExclusive ? 'text-gold' : 'text-gold'
-                        }`} />
-                        <span className={tier.isExclusive ? 'text-cream/90' : 'text-charcoal/80'}>
+                        <CheckCircle2 className="h-4 w-4 shrink-0 mt-0.5 text-gold" />
+                        <span className={tier.isExclusive ? 'text-cream/90' : 'text-charcoal/80 dark:text-cream/80'}>
                           {item}
                         </span>
                       </li>
@@ -583,10 +579,10 @@ export default function SponsorshipPage({ onBack, onApplyForSponsorship }: Spons
                   className={`w-full py-3 px-4 rounded-xl text-xs font-bold tracking-widest uppercase transition-all shadow-md flex items-center justify-center space-x-2 cursor-pointer ${
                     tier.isExclusive
                       ? 'bg-gold hover:bg-gold/90 text-forest shadow-gold/20'
-                      : 'bg-forest hover:bg-forest/90 text-cream'
+                      : 'bg-forest dark:bg-gold hover:bg-forest/90 dark:hover:bg-gold/90 text-cream dark:text-forest'
                   }`}
                 >
-                  <Send className={`h-3.5 w-3.5 ${tier.isExclusive ? 'text-forest' : 'text-gold'}`} />
+                  <Send className={`h-3.5 w-3.5 ${tier.isExclusive ? 'text-forest' : 'text-gold dark:text-forest'}`} />
                   <span>{tier.ctaText}</span>
                 </button>
               </div>
@@ -595,43 +591,43 @@ export default function SponsorshipPage({ onBack, onApplyForSponsorship }: Spons
         </div>
 
         {/* 💳 Flexible Payment Options Breakdown Banner */}
-        <div className="p-6 sm:p-8 bg-[#FAF6F0] border border-gold/30 rounded-2xl space-y-4">
+        <div className="p-6 sm:p-8 bg-[#FAF6F0] dark:bg-[#0D1713] border border-gold/30 rounded-2xl space-y-4">
           <div className="flex items-center space-x-2.5">
             <div className="p-2 rounded-lg bg-forest text-gold">
               <CreditCard className="h-4 w-4" />
             </div>
             <div>
-              <h4 className="font-serif text-base sm:text-lg font-bold text-forest uppercase tracking-wide">
-                Flexible Payment Options <span className="text-xs font-normal italic font-sans text-charcoal/60 lowercase">(applies across all Executive tiers)</span>
+              <h4 className="font-serif text-base sm:text-lg font-bold text-forest dark:text-cream uppercase tracking-wide">
+                Flexible Payment Options <span className="text-xs font-normal italic font-sans text-charcoal/60 dark:text-cream/60 lowercase">(applies across all Executive tiers)</span>
               </h4>
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-2">
-            <div className="p-4 rounded-xl bg-white border border-gold/15 space-y-1">
-              <span className="font-serif font-bold text-forest text-sm block">Pay in Full</span>
-              <p className="text-xs text-charcoal/65 font-light leading-relaxed">
+            <div className="p-4 rounded-xl bg-white dark:bg-[#131F1B] border border-gold/15 space-y-1">
+              <span className="font-serif font-bold text-forest dark:text-gold text-sm block">Pay in Full</span>
+              <p className="text-xs text-charcoal/65 dark:text-cream/70 font-light leading-relaxed">
                 Space confirmed immediately upon approval with full placement guarantee.
               </p>
             </div>
 
-            <div className="p-4 rounded-xl bg-white border border-gold/15 space-y-1">
-              <span className="font-serif font-bold text-forest text-sm block">2-Payment Split</span>
-              <p className="text-xs text-charcoal/65 font-light leading-relaxed">
+            <div className="p-4 rounded-xl bg-white dark:bg-[#131F1B] border border-gold/15 space-y-1">
+              <span className="font-serif font-bold text-forest dark:text-gold text-sm block">2-Payment Split</span>
+              <p className="text-xs text-charcoal/65 dark:text-cream/70 font-light leading-relaxed">
                 50% deposit to lock the space, 50% due 14 days before the event date.
               </p>
             </div>
 
-            <div className="p-4 rounded-xl bg-white border border-gold/15 space-y-1">
-              <span className="font-serif font-bold text-forest text-sm block">3-Payment Split</span>
-              <p className="text-xs text-charcoal/65 font-light leading-relaxed">
+            <div className="p-4 rounded-xl bg-white dark:bg-[#131F1B] border border-gold/15 space-y-1">
+              <span className="font-serif font-bold text-forest dark:text-gold text-sm block">3-Payment Split</span>
+              <p className="text-xs text-charcoal/65 dark:text-cream/70 font-light leading-relaxed">
                 <em className="font-medium text-gold">(Marquee/Title tiers)</em> Thirds due at booking, midpoint, and before load-in.
               </p>
             </div>
 
-            <div className="p-4 rounded-xl bg-white border border-gold/15 space-y-1">
-              <span className="font-serif font-bold text-forest text-sm block">Custom Corporate Terms</span>
-              <p className="text-xs text-charcoal/65 font-light leading-relaxed">
+            <div className="p-4 rounded-xl bg-white dark:bg-[#131F1B] border border-gold/15 space-y-1">
+              <span className="font-serif font-bold text-forest dark:text-gold text-sm block">Custom Corporate Terms</span>
+              <p className="text-xs text-charcoal/65 dark:text-cream/70 font-light leading-relaxed">
                 <em className="font-medium text-gold">(Title tier)</em> Invoicing, ACH, and wire terms available for qualifying corporate sponsors.
               </p>
             </div>
@@ -640,15 +636,15 @@ export default function SponsorshipPage({ onBack, onApplyForSponsorship }: Spons
       </section>
 
       {/* 🎯 CUSTOM SPONSORSHIP OPPORTUNITIES SECTION */}
-      <div className="p-8 sm:p-10 bg-white border border-gold/20 rounded-3xl shadow-sm space-y-8" id="custom-sponsorship-opportunities">
+      <div className="p-8 sm:p-10 bg-white dark:bg-[#131F1B] border border-gold/20 rounded-3xl shadow-sm space-y-8" id="custom-sponsorship-opportunities">
         <div className="max-w-3xl space-y-3">
-          <span className="px-3 py-1 text-[10px] font-mono font-bold tracking-widest uppercase rounded-full bg-gold/15 text-forest border border-gold/30 inline-block">
+          <span className="px-3 py-1 text-[10px] font-mono font-bold tracking-widest uppercase rounded-full bg-gold/15 text-forest dark:text-gold border border-gold/30 inline-block">
             Tailored Partnerships
           </span>
-          <h2 className="font-serif text-2xl sm:text-3xl font-bold text-forest">
+          <h2 className="font-serif text-2xl sm:text-3xl font-bold text-forest dark:text-cream">
             Custom Sponsorship Opportunities
           </h2>
-          <p className="text-charcoal/70 font-light text-sm sm:text-base leading-relaxed">
+          <p className="text-charcoal/70 dark:text-cream/75 font-light text-sm sm:text-base leading-relaxed">
             Every organization has different goals — we can build around yours, including:
           </p>
         </div>
@@ -659,14 +655,14 @@ export default function SponsorshipPage({ onBack, onApplyForSponsorship }: Spons
             return (
               <div 
                 key={index}
-                className="p-5 rounded-2xl bg-[#FAF6F0]/70 border border-gold/20 hover:border-gold/50 hover:shadow-md transition-all duration-300 space-y-3 flex flex-col justify-between"
+                className="p-5 rounded-2xl bg-[#FAF6F0]/70 dark:bg-[#0D1713] border border-gold/20 hover:border-gold/50 hover:shadow-md transition-all duration-300 space-y-3 flex flex-col justify-between"
               >
                 <div className="space-y-2">
-                  <div className="w-10 h-10 rounded-xl bg-forest/10 border border-gold/25 flex items-center justify-center text-forest">
+                  <div className="w-10 h-10 rounded-xl bg-forest/10 dark:bg-gold/15 border border-gold/25 flex items-center justify-center text-forest dark:text-gold">
                     <IconComponent className="h-5 w-5 text-gold" />
                   </div>
-                  <h3 className="font-serif text-base font-bold text-forest">{item.title}</h3>
-                  <p className="text-xs text-charcoal/65 font-light leading-relaxed">
+                  <h3 className="font-serif text-base font-bold text-forest dark:text-cream">{item.title}</h3>
+                  <p className="text-xs text-charcoal/65 dark:text-cream/70 font-light leading-relaxed">
                     {item.desc}
                   </p>
                 </div>
@@ -693,16 +689,16 @@ export default function SponsorshipPage({ onBack, onApplyForSponsorship }: Spons
       </div>
 
       {/* Case Study or Testimonial Section */}
-      <div className="p-8 sm:p-10 bg-gradient-to-br from-white to-cream/20 border border-gold/15 rounded-3xl shadow-sm relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-32 h-32 bg-forest/5 rounded-bl-full pointer-events-none" />
+      <div className="p-8 sm:p-10 bg-gradient-to-br from-white to-cream/20 dark:from-[#131F1B] dark:to-[#0D1713] border border-gold/15 rounded-3xl shadow-sm relative overflow-hidden">
+        <div className="absolute top-0 right-0 w-32 h-32 bg-forest/5 dark:bg-gold/5 rounded-bl-full pointer-events-none" />
         <div className="max-w-3xl space-y-4">
           <span className="text-[10px] text-gold font-mono tracking-widest uppercase block font-semibold">PARTNERSHIP TESTIMONIAL</span>
-          <h3 className="font-serif text-lg sm:text-2xl font-bold text-forest italic leading-relaxed">
+          <h3 className="font-serif text-lg sm:text-2xl font-bold text-forest dark:text-cream italic leading-relaxed">
             "Sponsoring Valerian Events put our brand in front of thousands of qualified, high-spending festival attendees with unparalleled stage and on-site visibility."
           </h3>
           <div className="pt-2 border-t border-gold/10">
-            <span className="block font-bold text-forest text-sm font-sans uppercase tracking-wider">marcus vance</span>
-            <span className="block text-xs text-charcoal/50 font-mono">CHIEF OF BRANDING, SPICED BEE HONEY CORP</span>
+            <span className="block font-bold text-forest dark:text-gold text-sm font-sans uppercase tracking-wider">marcus vance</span>
+            <span className="block text-xs text-charcoal/50 dark:text-cream/55 font-mono">CHIEF OF BRANDING, SPICED BEE HONEY CORP</span>
           </div>
         </div>
       </div>

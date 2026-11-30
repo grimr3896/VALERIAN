@@ -54,6 +54,35 @@ export default function App() {
   const [activeFilter, setActiveFilter] = useState<string>('All');
   const [timeFilter, setTimeFilter] = useState<'upcoming' | 'past'>('upcoming');
   const [searchQuery, setSearchQuery] = useState<string>('');
+  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
+    try {
+      if (typeof window !== 'undefined' && window.localStorage) {
+        const saved = window.localStorage.getItem('valerian-theme');
+        if (saved === 'dark' || saved === 'light') return saved;
+      }
+    } catch {
+      // ignore storage errors
+    }
+    return 'light';
+  });
+
+  useEffect(() => {
+    const root = document.documentElement;
+    if (theme === 'dark') {
+      root.classList.add('dark');
+    } else {
+      root.classList.remove('dark');
+    }
+    try {
+      window.localStorage.setItem('valerian-theme', theme);
+    } catch {
+      // ignore storage errors
+    }
+  }, [theme]);
+
+  const toggleTheme = useCallback(() => {
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  }, []);
   
   // Custom Toast State
   const [toastMessage, setToastMessage] = useState<string | null>(null);
@@ -120,6 +149,23 @@ export default function App() {
   };
 
   const handleApplyForEvent = (eventName: string) => {
+    const normalized = eventName.toLowerCase();
+    if (normalized.includes('union station holiday market')) {
+      const unionEvent = EVENTS_DATA.find((e) => e.applicationMode === 'neom-union-station') || EVENTS_DATA.find((e) => e.id === 'ev-86');
+      if (unionEvent) {
+        setSelectedEventId(unionEvent.id);
+        setCurrentPage('event-detail');
+        updateBrowserUrl('event-detail', unionEvent.id, EVENTS_DATA);
+        setTimeout(() => {
+          const el = document.getElementById('union-station-application') || document.getElementById('union-station-application-success');
+          if (el) {
+            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }, 120);
+        return;
+      }
+    }
+
     setSelectedEventForApplication(eventName);
     setCurrentPage('vendors');
     updateBrowserUrl('vendors', null, EVENTS_DATA);
@@ -214,25 +260,25 @@ export default function App() {
   }, [timeFilter, filterCounts, activeFilter]);
 
   return (
-    <div className="min-h-screen bg-cream text-charcoal flex flex-col font-sans selection:bg-gold selection:text-forest">
+    <div className="min-h-screen bg-cream dark:bg-[#0B1411] text-charcoal dark:text-[#F4EFE6] flex flex-col font-sans selection:bg-gold selection:text-forest transition-colors duration-300">
       
       {/* Floating Toast Notification */}
       {toastMessage && (
         <div className="fixed bottom-6 right-6 z-50 max-w-sm animate-bounce" id="toast-notification">
           <div className={`p-4 rounded-xl border flex items-center space-x-3.5 shadow-2xl backdrop-blur-md ${
             toastType === 'success'
-              ? 'bg-white/95 border-forest/30 text-forest shadow-md'
-              : 'bg-white/95 border-gold/30 text-gold shadow-md'
+              ? 'bg-white/95 dark:bg-[#131F1B]/95 border-forest/30 dark:border-gold/35 text-forest dark:text-cream shadow-md'
+              : 'bg-white/95 dark:bg-[#131F1B]/95 border-gold/30 text-gold shadow-md'
           }`}>
             {toastType === 'success' ? (
-              <ShieldCheck className="h-5 w-5 shrink-0 text-forest" />
+              <ShieldCheck className="h-5 w-5 shrink-0 text-forest dark:text-gold" />
             ) : (
               <Sparkles className="h-5 w-5 shrink-0 text-gold" />
             )}
-            <p className="text-xs md:text-sm font-medium text-charcoal">{toastMessage}</p>
+            <p className="text-xs md:text-sm font-medium text-charcoal dark:text-cream">{toastMessage}</p>
             <button
               onClick={() => setToastMessage(null)}
-              className="text-charcoal/40 hover:text-charcoal transition-colors ml-auto"
+              className="text-charcoal/40 dark:text-cream/40 hover:text-charcoal dark:hover:text-cream transition-colors ml-auto cursor-pointer"
             >
               <X className="h-4 w-4" />
             </button>
@@ -241,7 +287,7 @@ export default function App() {
       )}
 
       {/* Navigation */}
-      <Navbar currentPage={currentPage} onPageChange={handlePageChange} />
+      <Navbar currentPage={currentPage} onPageChange={handlePageChange} theme={theme} onToggleTheme={toggleTheme} />
 
       {/* Main Page Routing */}
       <main className="flex-grow">
@@ -262,12 +308,12 @@ export default function App() {
                   className="w-full h-full object-cover opacity-85 transition-opacity duration-300"
                   referrerPolicy="no-referrer"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-cream/40 via-transparent to-transparent"></div>
+                <div className="absolute inset-0 bg-gradient-to-t from-cream/55 via-charcoal/25 to-charcoal/30 dark:from-[#0B1411] dark:via-[#0B1411]/45 dark:to-[#0B1411]/40"></div>
               </div>
 
               {/* Hero content */}
               <div className="relative z-10 max-w-4xl mx-auto text-center space-y-8">
-                <div className="inline-flex items-center space-x-2 px-4 py-2 rounded-full bg-forest/15 border border-gold/40 text-forest backdrop-blur-xs">
+                <div className="inline-flex items-center space-x-2 px-4 py-2 rounded-full bg-white/85 dark:bg-[#0D1915]/85 border border-gold/40 text-forest dark:text-gold backdrop-blur-xs shadow-sm">
                   <Sparkles className="h-4 w-4 text-gold" />
                   <span className="text-[11px] md:text-xs font-bold tracking-widest uppercase font-mono">
                     Debut Season 2026 – 5 Cities | Apply by May 15, 2026
@@ -279,7 +325,7 @@ export default function App() {
                   <span className="italic font-light text-[#e8e5db]">Festival</span>
                 </h1>
 
-                <p className="text-cream/90 text-sm md:text-base font-light max-w-2xl text-left drop-shadow-xs leading-relaxed">
+                <p className="text-cream/95 text-sm md:text-base font-light max-w-2xl text-left drop-shadow-xs leading-relaxed">
                   Curating America's top trade shows, major industry expos, creator conventions, and artisanal festivals in Las Vegas, New York, Orlando, Atlanta, Anaheim, Chicago, and across the nation. Transparent exhibitor registration, verified booth infrastructure, and comprehensive attendee guides.
                 </p>
 
@@ -290,7 +336,7 @@ export default function App() {
                       window.scrollTo({ top: 0, behavior: 'smooth' });
                     }}
                     id="hero-view-events-btn"
-                    className="w-full sm:w-auto px-8 py-4 rounded-xl bg-forest hover:bg-forest/95 text-cream font-sans text-xs font-bold tracking-widest uppercase shadow-lg shadow-forest/10 transition-all duration-300 cursor-pointer"
+                    className="w-full sm:w-auto px-8 py-4 rounded-xl bg-forest hover:bg-forest/95 text-cream font-sans text-xs font-bold tracking-widest uppercase shadow-lg shadow-forest/10 transition-all duration-300 cursor-pointer border border-gold/30"
                   >
                     VIEW 2026 EVENTS
                   </button>
@@ -300,7 +346,7 @@ export default function App() {
                       window.scrollTo({ top: 0, behavior: 'smooth' });
                     }}
                     id="hero-apply-btn"
-                    className="w-full sm:w-auto px-8 py-4 rounded-xl border border-white/40 bg-white/20 hover:bg-white/40 text-cream font-sans text-xs font-bold tracking-widest uppercase transition-all duration-300 cursor-pointer backdrop-blur-xs"
+                    className="w-full sm:w-auto px-8 py-4 rounded-xl border border-white/40 bg-white/20 hover:bg-white/35 text-cream font-sans text-xs font-bold tracking-widest uppercase transition-all duration-300 cursor-pointer backdrop-blur-xs"
                   >
                     APPLY AS VENDOR
                   </button>
@@ -308,7 +354,7 @@ export default function App() {
               </div>
 
               {/* Decorative side margins indicators */}
-              <div className="absolute bottom-6 left-6 right-6 hidden md:flex items-center justify-between text-[10px] text-forest/70 font-mono tracking-widest uppercase">
+              <div className="absolute bottom-6 left-6 right-6 hidden md:flex items-center justify-between text-[10px] text-forest/80 dark:text-cream/75 font-mono tracking-widest uppercase">
                 <span>[ 5 MAJOR METROS · 100% SALES KEPT ]</span>
                 <span>FLAT BOOTH FEE · COI VERIFICATION INCLUDED</span>
               </div>
@@ -319,8 +365,8 @@ export default function App() {
               <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
                 <div className="space-y-2">
                   <span className="text-xs font-bold text-gold uppercase tracking-widest font-sans">Upcoming Lineup</span>
-                  <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-semibold text-forest">Soon Coming Events & Expos</h2>
-                  <p className="text-charcoal/65 text-sm font-light max-w-xl">
+                  <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-semibold text-forest dark:text-cream">Soon Coming Events & Expos</h2>
+                  <p className="text-charcoal/65 dark:text-cream/65 text-sm font-light max-w-xl">
                     Discover upcoming trade shows, major industry conventions, and premier cultural festivals opening soon across the country.
                   </p>
                 </div>
@@ -329,7 +375,7 @@ export default function App() {
                     setCurrentPage('events');
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
-                  className="inline-flex items-center space-x-2 text-sm font-bold text-forest hover:text-gold transition-colors duration-200 uppercase tracking-wider cursor-pointer"
+                  className="inline-flex items-center space-x-2 text-sm font-bold text-forest dark:text-gold hover:text-gold transition-colors duration-200 uppercase tracking-wider cursor-pointer"
                 >
                   <span>Browse All Events</span>
                   <ArrowRight className="h-4 w-4" />
@@ -350,10 +396,10 @@ export default function App() {
                         handleViewDetails(evt.id);
                       }
                     }}
-                    className="group rounded-2xl bg-white border border-gold/20 overflow-hidden hover:border-gold hover:shadow-lg transition-all duration-300 cursor-pointer focus:outline-hidden focus:ring-2 focus:ring-gold/50 flex flex-col h-full"
+                    className="group rounded-2xl bg-white dark:bg-[#131F1B] border border-gold/20 overflow-hidden hover:border-gold hover:shadow-lg transition-all duration-300 cursor-pointer focus:outline-hidden focus:ring-2 focus:ring-gold/50 flex flex-col h-full"
                     id={`soon-card-${evt.id}`}
                   >
-                    <div className="h-52 overflow-hidden relative bg-neutral-100 shrink-0">
+                    <div className="h-52 overflow-hidden relative bg-neutral-100 dark:bg-[#0D1713] shrink-0">
                       <img
                         src={evt.image}
                         alt={evt.title}
@@ -382,15 +428,15 @@ export default function App() {
                         <span className="text-[10px] font-bold text-gold tracking-widest uppercase font-sans block">
                           {evt.tag} • {evt.location}
                         </span>
-                        <h3 className="font-serif text-lg font-bold text-forest group-hover:text-gold transition-colors line-clamp-2">
+                        <h3 className="font-serif text-lg font-bold text-forest dark:text-cream group-hover:text-gold transition-colors line-clamp-2">
                           {evt.title}
                         </h3>
-                        <p className="text-xs text-charcoal/70 font-light leading-relaxed line-clamp-3">
+                        <p className="text-xs text-charcoal/70 dark:text-cream/75 font-light leading-relaxed line-clamp-3">
                           {evt.highlight || evt.description}
                         </p>
                       </div>
-                      <div className="pt-3 border-t border-gold/15 flex items-center justify-between text-xs font-bold text-forest group-hover:text-gold transition-colors">
-                        <span className="text-[11px] font-mono text-forest/70">{evt.cost}</span>
+                      <div className="pt-3 border-t border-gold/15 flex items-center justify-between text-xs font-bold text-forest dark:text-gold group-hover:text-gold transition-colors">
+                        <span className="text-[11px] font-mono text-forest/70 dark:text-cream/70">{evt.cost}</span>
                         <div className="flex items-center space-x-1">
                           <span>Explore Event Details</span>
                           <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -404,8 +450,8 @@ export default function App() {
 
             {/* Festival Atmosphere & Marketplace Showcase */}
             <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" id="festival-atmosphere-showcase">
-              <div className="rounded-3xl bg-white border border-gold/25 overflow-hidden shadow-lg grid grid-cols-1 lg:grid-cols-12 items-stretch">
-                <div className="lg:col-span-7 relative min-h-[280px] sm:min-h-[360px] bg-neutral-100 overflow-hidden">
+              <div className="rounded-3xl bg-white dark:bg-[#131F1B] border border-gold/25 overflow-hidden shadow-lg grid grid-cols-1 lg:grid-cols-12 items-stretch">
+                <div className="lg:col-span-7 relative min-h-[280px] sm:min-h-[360px] bg-neutral-100 dark:bg-[#0D1713] overflow-hidden">
                   <img
                     src={foodTruckFestivalImg}
                     alt="Outdoor food truck rally and artisan vendor marketplace crowd"
@@ -419,26 +465,26 @@ export default function App() {
                     </span>
                   </div>
                 </div>
-                <div className="lg:col-span-5 p-8 sm:p-10 flex flex-col justify-center space-y-5 bg-cream/30">
+                <div className="lg:col-span-5 p-8 sm:p-10 flex flex-col justify-center space-y-5 bg-cream/30 dark:bg-[#16241F]">
                   <div className="space-y-2">
                     <span className="text-xs font-bold text-gold uppercase tracking-widest font-sans block">
                       Food Trucks & Vendor Festivals
                     </span>
-                    <h2 className="font-serif text-2xl sm:text-3xl font-bold text-forest leading-tight">
+                    <h2 className="font-serif text-2xl sm:text-3xl font-bold text-forest dark:text-cream leading-tight">
                       High-Traffic Outdoor Rallies & Artisan Markets
                     </h2>
-                    <p className="text-xs sm:text-sm text-charcoal/75 font-light leading-relaxed">
+                    <p className="text-xs sm:text-sm text-charcoal/75 dark:text-cream/75 font-light leading-relaxed">
                       From bustling waterfront food truck lineups to curated maker pavilions, our outdoor and indoor showcases unite thousands of enthusiastic attendees with independent culinary rigs and retail merchants.
                     </p>
                   </div>
                   <div className="grid grid-cols-2 gap-3 pt-1 text-xs">
-                    <div className="p-3 rounded-xl bg-white border border-gold/20">
-                      <span className="block font-serif font-bold text-forest text-lg">15K–50K+</span>
-                      <span className="text-[11px] text-charcoal/65 font-light">Weekend Foot Traffic</span>
+                    <div className="p-3 rounded-xl bg-white dark:bg-[#0D1713] border border-gold/20">
+                      <span className="block font-serif font-bold text-forest dark:text-gold text-lg">15K–50K+</span>
+                      <span className="text-[11px] text-charcoal/65 dark:text-cream/65 font-light">Weekend Foot Traffic</span>
                     </div>
-                    <div className="p-3 rounded-xl bg-white border border-gold/20">
-                      <span className="block font-serif font-bold text-forest text-lg">0% Cut</span>
-                      <span className="text-[11px] text-charcoal/65 font-light">Keep All Vendor Sales</span>
+                    <div className="p-3 rounded-xl bg-white dark:bg-[#0D1713] border border-gold/20">
+                      <span className="block font-serif font-bold text-forest dark:text-gold text-lg">0% Cut</span>
+                      <span className="text-[11px] text-charcoal/65 dark:text-cream/65 font-light">Keep All Vendor Sales</span>
                     </div>
                   </div>
                   <div className="pt-2 flex flex-wrap gap-3">
@@ -447,17 +493,17 @@ export default function App() {
                         setCurrentPage('events');
                         window.scrollTo({ top: 0, behavior: 'smooth' });
                       }}
-                      className="px-5 py-3 rounded-xl bg-forest hover:bg-forest/95 text-cream font-sans text-xs font-bold tracking-widest uppercase transition-all cursor-pointer inline-flex items-center space-x-2"
+                      className="px-5 py-3 rounded-xl bg-forest dark:bg-gold hover:bg-forest/95 dark:hover:bg-gold/90 text-cream dark:text-forest font-sans text-xs font-bold tracking-widest uppercase transition-all cursor-pointer inline-flex items-center space-x-2"
                     >
                       <span>Explore Lineup</span>
-                      <ArrowRight className="h-3.5 w-3.5 text-gold" />
+                      <ArrowRight className="h-3.5 w-3.5 text-gold dark:text-forest" />
                     </button>
                     <button
                       onClick={() => {
                         setCurrentPage('vendors');
                         window.scrollTo({ top: 0, behavior: 'smooth' });
                       }}
-                      className="px-5 py-3 rounded-xl border border-gold/40 bg-white hover:bg-gold/10 text-forest font-sans text-xs font-bold tracking-widest uppercase transition-all cursor-pointer"
+                      className="px-5 py-3 rounded-xl border border-gold/40 bg-white dark:bg-[#0D1713] hover:bg-gold/10 dark:hover:bg-gold/15 text-forest dark:text-gold font-sans text-xs font-bold tracking-widest uppercase transition-all cursor-pointer"
                     >
                       Book A Space
                     </button>
@@ -553,7 +599,7 @@ export default function App() {
           <div className="fade-in space-y-16 pb-24">
             
             {/* Header / Hero */}
-            <section className="relative py-20 px-4 text-center border-b border-gold/15 bg-white overflow-hidden" id="events-hero">
+            <section className="relative py-20 px-4 text-center border-b border-gold/15 bg-white dark:bg-[#101C18] overflow-hidden" id="events-hero">
               <div className="absolute inset-0 z-0">
                 <img
                   src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1200&q=80"
@@ -566,10 +612,10 @@ export default function App() {
                 <span className="text-xs font-bold text-gold uppercase tracking-widest font-sans block">
                   {timeFilter === 'upcoming' ? 'Active Lineup' : 'Exhibition History'}
                 </span>
-                <h1 className="font-serif text-4xl sm:text-5xl font-bold text-forest">
+                <h1 className="font-serif text-4xl sm:text-5xl font-bold text-forest dark:text-cream">
                   {timeFilter === 'upcoming' ? 'Upcoming Events & Festivals' : 'Past Exhibition Archive'}
                 </h1>
-                <p className="text-charcoal/75 text-xs md:text-sm font-light max-w-lg mx-auto leading-relaxed">
+                <p className="text-charcoal/75 dark:text-cream/75 text-xs md:text-sm font-light max-w-lg mx-auto leading-relaxed">
                   {timeFilter === 'upcoming'
                     ? 'Filter by city to browse available booth spaces, event statistics, and upcoming weekend schedules. Apply immediately to guarantee spot reservation.'
                     : 'Browse our complete history of past exhibitions. Review attendee statistics and previous events held in major metropolitan hubs.'}
@@ -589,13 +635,13 @@ export default function App() {
                       id="event-search-input"
                       value={searchQuery}
                       onChange={(e) => handleSearchChange(e.target.value)}
-                      placeholder="Search events by name, city, concept (e.g. 'Taste & Shop', 'Miami', 'Tacos')..."
-                      className="w-full pl-11 pr-10 py-3 rounded-xl border border-gold/30 bg-white text-xs text-charcoal placeholder-charcoal/40 focus:outline-none focus:ring-2 focus:ring-gold/50 shadow-sm"
+                      placeholder="Search events by name, city, concept (e.g. 'Union Station', 'Worcester', 'Miami')..."
+                      className="w-full pl-11 pr-10 py-3 rounded-xl border border-gold/30 bg-white dark:bg-[#131F1B] text-xs text-charcoal dark:text-cream placeholder-charcoal/40 dark:placeholder-cream/35 focus:outline-none focus:ring-2 focus:ring-gold/50 shadow-sm"
                     />
                     {searchQuery && (
                       <button
                         onClick={() => handleSearchChange('')}
-                        className="absolute right-3 p-1 rounded-full text-charcoal/40 hover:text-charcoal hover:bg-neutral-100"
+                        className="absolute right-3 p-1 rounded-full text-charcoal/40 dark:text-cream/40 hover:text-charcoal dark:hover:text-cream hover:bg-neutral-100 dark:hover:bg-white/10"
                         title="Clear search"
                       >
                         <X className="h-3.5 w-3.5" />
@@ -603,7 +649,7 @@ export default function App() {
                     )}
                   </div>
                   {searchQuery && (
-                    <div className="mt-2 flex items-center justify-between text-[11px] text-charcoal/60 px-1 font-mono">
+                    <div className="mt-2 flex items-center justify-between text-[11px] text-charcoal/60 dark:text-cream/60 px-1 font-mono">
                       <span>Matching "{searchQuery}"</span>
                       <button
                         onClick={() => handleSearchChange('')}
@@ -617,14 +663,14 @@ export default function App() {
 
                 {/* Time range selector (Upcoming vs Past) */}
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                  <div className="inline-flex p-1 bg-cream/70 rounded-xl border border-gold/20 shadow-sm" id="time-filters">
+                  <div className="inline-flex p-1 bg-cream/70 dark:bg-[#131F1B] rounded-xl border border-gold/20 shadow-sm" id="time-filters">
                     <button
                       onClick={() => { setTimeFilter('upcoming'); setActiveFilter('All'); }}
                       id="time-filter-upcoming"
                       className={`px-4.5 py-2 rounded-lg font-sans text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${
                         timeFilter === 'upcoming'
-                          ? 'bg-forest text-cream shadow-sm'
-                          : 'text-charcoal/60 hover:text-charcoal'
+                          ? 'bg-forest dark:bg-gold text-cream dark:text-forest shadow-sm'
+                          : 'text-charcoal/60 dark:text-cream/65 hover:text-charcoal dark:hover:text-cream'
                       }`}
                     >
                       Upcoming Lineup ({EVENTS_DATA.filter(e => !isEventPast(e)).length})
@@ -634,15 +680,15 @@ export default function App() {
                       id="time-filter-past"
                       className={`px-4.5 py-2 rounded-lg font-sans text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${
                         timeFilter === 'past'
-                          ? 'bg-forest text-cream shadow-sm'
-                          : 'text-charcoal/60 hover:text-charcoal'
+                          ? 'bg-forest dark:bg-gold text-cream dark:text-forest shadow-sm'
+                          : 'text-charcoal/60 dark:text-cream/65 hover:text-charcoal dark:hover:text-cream'
                       }`}
                     >
                       Past Showcase ({EVENTS_DATA.filter(e => isEventPast(e)).length})
                     </button>
                   </div>
 
-                  <div className="text-xs text-charcoal/40 font-mono tracking-wider">
+                  <div className="text-xs text-charcoal/40 dark:text-cream/45 font-mono tracking-wider">
                     SHOWING {filteredEvents.length} OF {EVENTS_DATA.filter(e => timeFilter === 'upcoming' ? !isEventPast(e) : isEventPast(e)).length} {timeFilter === 'upcoming' ? 'ACTIVE' : 'PAST'} EXHIBITIONS
                   </div>
                 </div>
@@ -660,8 +706,8 @@ export default function App() {
                         id={`filter-chip-${city.replace(/\s+/g, '-').toLowerCase()}`}
                         className={`px-4.5 py-2 rounded-full font-sans text-xs font-bold tracking-wider uppercase transition-all cursor-pointer ${
                           isActive
-                            ? 'bg-forest text-cream shadow-sm'
-                            : 'bg-white border border-gold/30 text-charcoal/80 hover:text-forest hover:border-gold'
+                            ? 'bg-forest dark:bg-gold text-cream dark:text-forest shadow-sm'
+                            : 'bg-white dark:bg-[#131F1B] border border-gold/30 text-charcoal/80 dark:text-cream/80 hover:text-forest dark:hover:text-gold hover:border-gold'
                         }`}
                       >
                         {city} ({count})
@@ -684,11 +730,11 @@ export default function App() {
                   ))}
                 </div>
               ) : (
-                <div className="p-16 text-center border border-dashed border-gold/30 rounded-2xl space-y-4 bg-white/50">
-                  <p className="text-charcoal/50 text-sm">No scheduled events match the selected criteria.</p>
+                <div className="p-16 text-center border border-dashed border-gold/30 rounded-2xl space-y-4 bg-white/50 dark:bg-[#131F1B]/60">
+                  <p className="text-charcoal/50 dark:text-cream/60 text-sm">No scheduled events match the selected criteria.</p>
                   <button
                     onClick={() => setActiveFilter('All')}
-                    className="px-4 py-2 bg-forest text-cream rounded-xl hover:bg-forest/90 text-xs font-bold uppercase tracking-wider"
+                    className="px-4 py-2 bg-forest dark:bg-gold text-cream dark:text-forest rounded-xl hover:bg-forest/90 text-xs font-bold uppercase tracking-wider cursor-pointer"
                   >
                     Reset Filter
                   </button>
@@ -698,10 +744,10 @@ export default function App() {
 
             {/* Partnership Enquiries Section */}
             <section className="max-w-5xl mx-auto px-4 sm:px-6">
-              <div className="p-8 md:p-12 rounded-2xl bg-white border border-gold/25 flex flex-col md:flex-row items-center justify-between gap-8 shadow-sm">
+              <div className="p-8 md:p-12 rounded-2xl bg-white dark:bg-[#131F1B] border border-gold/25 flex flex-col md:flex-row items-center justify-between gap-8 shadow-sm">
                 <div className="space-y-2 max-w-lg">
-                  <h3 className="font-serif text-xl font-bold text-forest">Don't miss your chance to exhibit at our next premium event</h3>
-                  <p className="text-xs text-charcoal/70 font-light leading-relaxed">
+                  <h3 className="font-serif text-xl font-bold text-forest dark:text-cream">Don't miss your chance to exhibit at our next premium event</h3>
+                  <p className="text-xs text-charcoal/70 dark:text-cream/70 font-light leading-relaxed">
                     Partner with Valerian Events and gain direct access to over 12,000+ local culinary enthusiasts per weekend.
                   </p>
                 </div>
@@ -711,7 +757,7 @@ export default function App() {
                       setCurrentPage('contact');
                       window.scrollTo({ top: 0, behavior: 'smooth' });
                     }}
-                    className="w-full md:w-auto px-8 py-3.5 rounded-xl bg-forest hover:bg-forest/95 text-cream font-sans text-xs font-bold tracking-widest uppercase transition-all cursor-pointer"
+                    className="w-full md:w-auto px-8 py-3.5 rounded-xl bg-forest dark:bg-gold hover:bg-forest/95 dark:hover:bg-gold/90 text-cream dark:text-forest font-sans text-xs font-bold tracking-widest uppercase transition-all cursor-pointer"
                   >
                     BECOME A VENDOR
                   </button>
@@ -729,7 +775,7 @@ export default function App() {
           <div className="fade-in space-y-24 pb-24">
             
             {/* Header / Hero */}
-            <section className="relative py-20 px-4 text-center bg-white border-b border-gold/15" id="vendor-info-hero">
+            <section className="relative py-20 px-4 text-center bg-white dark:bg-[#101C18] border-b border-gold/15" id="vendor-info-hero">
               <div className="absolute inset-0 z-0">
                 <img
                   src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=1200&q=80"
@@ -740,8 +786,8 @@ export default function App() {
               </div>
               <div className="relative z-10 max-w-2xl mx-auto space-y-4">
                 <span className="text-xs font-bold text-gold uppercase tracking-widest font-sans block">Exhibitor Hub</span>
-                <h1 className="font-serif text-4xl sm:text-5xl font-bold text-forest">Vendor Information</h1>
-                <p className="text-charcoal/75 text-xs md:text-sm font-light max-w-lg mx-auto leading-relaxed">
+                <h1 className="font-serif text-4xl sm:text-5xl font-bold text-forest dark:text-cream">Vendor Information</h1>
+                <p className="text-charcoal/75 dark:text-cream/75 text-xs md:text-sm font-light max-w-lg mx-auto leading-relaxed">
                   Everything you need to know about exhibit inclusions, spatial layouts, eligibility, and booking timelines to maximize your sales success.
                 </p>
               </div>
@@ -751,41 +797,41 @@ export default function App() {
             <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-8" id="inclusions-section">
               
               {/* Left Column: What's Included */}
-              <div className="p-8 md:p-10 rounded-2xl bg-white border border-gold/20 space-y-6 shadow-sm">
+              <div className="p-8 md:p-10 rounded-2xl bg-white dark:bg-[#131F1B] border border-gold/20 space-y-6 shadow-sm">
                 <div className="space-y-1.5">
                   <span className="text-[10px] font-bold text-gold uppercase tracking-widest font-sans">The Booth Package</span>
-                  <h3 className="font-serif text-xl font-bold text-forest">What's Included With Every Spot</h3>
-                  <p className="text-xs text-charcoal/70 font-light leading-relaxed">
+                  <h3 className="font-serif text-xl font-bold text-forest dark:text-cream">What's Included With Every Spot</h3>
+                  <p className="text-xs text-charcoal/70 dark:text-cream/70 font-light leading-relaxed">
                     Unlike typical local markets, we provide high-capacity utility infrastructures to support professional culinary setups safely.
                   </p>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {/* Item 1 */}
-                  <div className="p-4 rounded-xl bg-cream/40 border border-gold/15 space-y-2">
-                    <span className="block font-serif font-bold text-sm text-forest">20A Dedicated Power</span>
-                    <p className="text-xs text-charcoal/70 font-light leading-relaxed">
+                  <div className="p-4 rounded-xl bg-cream/40 dark:bg-[#0D1713] border border-gold/15 space-y-2">
+                    <span className="block font-serif font-bold text-sm text-forest dark:text-gold">20A Dedicated Power</span>
+                    <p className="text-xs text-charcoal/70 dark:text-cream/70 font-light leading-relaxed">
                       Heavy-duty, low-fluctuation direct current access for high-temp grills, coolers, or display canopies.
                     </p>
                   </div>
                   {/* Item 2 */}
-                  <div className="p-4 rounded-xl bg-cream/40 border border-gold/15 space-y-2">
-                    <span className="block font-serif font-bold text-sm text-forest">Social Media Spotlight</span>
-                    <p className="text-xs text-charcoal/70 font-light leading-relaxed">
+                  <div className="p-4 rounded-xl bg-cream/40 dark:bg-[#0D1713] border border-gold/15 space-y-2">
+                    <span className="block font-serif font-bold text-sm text-forest dark:text-gold">Social Media Spotlight</span>
+                    <p className="text-xs text-charcoal/70 dark:text-cream/70 font-light leading-relaxed">
                       Custom graphic profile and tag promotions reaching our combined 40k+ verified foodie fans.
                     </p>
                   </div>
                   {/* Item 3 */}
-                  <div className="p-4 rounded-xl bg-cream/40 border border-gold/15 space-y-2">
-                    <span className="block font-serif font-bold text-sm text-forest">Professional Lighting</span>
-                    <p className="text-xs text-charcoal/70 font-light leading-relaxed">
+                  <div className="p-4 rounded-xl bg-cream/40 dark:bg-[#0D1713] border border-gold/15 space-y-2">
+                    <span className="block font-serif font-bold text-sm text-forest dark:text-gold">Professional Lighting</span>
+                    <p className="text-xs text-charcoal/70 dark:text-cream/70 font-light leading-relaxed">
                       Overhead festoon and bistro wire string arrays integrated into our master metal support truss designs.
                     </p>
                   </div>
                   {/* Item 4 */}
-                  <div className="p-4 rounded-xl bg-cream/40 border border-gold/15 space-y-2">
-                    <span className="block font-serif font-bold text-sm text-forest">Security & Waste Mgmt</span>
-                    <p className="text-xs text-charcoal/70 font-light leading-relaxed">
+                  <div className="p-4 rounded-xl bg-cream/40 dark:bg-[#0D1713] border border-gold/15 space-y-2">
+                    <span className="block font-serif font-bold text-sm text-forest dark:text-gold">Security & Waste Mgmt</span>
+                    <p className="text-xs text-charcoal/70 dark:text-cream/70 font-light leading-relaxed">
                       Overnight patrols, dedicated food-waste compactors, greywater ports, and grease bins.
                     </p>
                   </div>
@@ -793,15 +839,15 @@ export default function App() {
               </div>
 
               {/* Right Column: How to Apply & Download Kit */}
-              <div className="p-8 md:p-10 rounded-2xl bg-white border border-gold/20 flex flex-col justify-between space-y-8 shadow-sm">
+              <div className="p-8 md:p-10 rounded-2xl bg-white dark:bg-[#131F1B] border border-gold/20 flex flex-col justify-between space-y-8 shadow-sm">
                 <div className="space-y-4">
                   <span className="text-[10px] font-bold text-gold uppercase tracking-widest font-sans">Evaluations Desk</span>
-                  <h3 className="font-serif text-xl font-bold text-forest">How We Curate & Select</h3>
-                  <p className="text-sm text-charcoal/70 font-light leading-relaxed">
+                  <h3 className="font-serif text-xl font-bold text-forest dark:text-cream">How We Curate & Select</h3>
+                  <p className="text-sm text-charcoal/70 dark:text-cream/75 font-light leading-relaxed">
                     We select brands based on quality of presentation, menu uniqueness, fire safety standards, and historical performance. We try to avoid vendor duplication to ensure high foot traffic conversion and great sales results for every accepted merchant.
                   </p>
                   
-                  <div className="p-4 rounded-xl bg-gold/10 border border-gold/20 flex items-start space-x-3 text-xs text-charcoal/80">
+                  <div className="p-4 rounded-xl bg-gold/10 border border-gold/20 flex items-start space-x-3 text-xs text-charcoal/80 dark:text-cream/85">
                     <AlertCircle className="h-5 w-5 text-gold shrink-0 mt-0.5" />
                     <p className="leading-relaxed font-light">
                       Accepted applicants receive a custom blueprints floorplan and load-in timing windows inside their exhibitor packet.
@@ -810,13 +856,13 @@ export default function App() {
                 </div>
 
                 <div className="pt-4 border-t border-gold/10 space-y-4">
-                  <p className="text-xs text-charcoal/40 font-light">Ready to lock in your placement, review guidelines, or speak with our planning concierge?</p>
+                  <p className="text-xs text-charcoal/40 dark:text-cream/50 font-light">Ready to lock in your placement, review guidelines, or speak with our planning concierge?</p>
                   <button
                     onClick={() => {
                       setCurrentPage('contact');
                       window.scrollTo({ top: 0, behavior: 'smooth' });
                     }}
-                    className="w-full py-3.5 rounded-xl bg-forest hover:bg-forest/95 text-cream font-sans text-xs font-bold tracking-widest uppercase transition-colors shadow-sm cursor-pointer flex items-center justify-center"
+                    className="w-full py-3.5 rounded-xl bg-forest dark:bg-gold hover:bg-forest/95 dark:hover:bg-gold/90 text-cream dark:text-forest font-sans text-xs font-bold tracking-widest uppercase transition-colors shadow-sm cursor-pointer flex items-center justify-center"
                   >
                     <span>CONTACT CONCIERGE</span>
                   </button>
@@ -828,8 +874,8 @@ export default function App() {
             <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12" id="journey-roadmap">
               <div className="text-center space-y-3 max-w-2xl mx-auto">
                 <span className="text-xs font-bold text-gold uppercase tracking-widest font-sans">Simple Timeline</span>
-                <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-forest">A 3-Step Journey to Success</h2>
-                <p className="text-charcoal/65 text-xs md:text-sm font-light">
+                <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-forest dark:text-cream">A 3-Step Journey to Success</h2>
+                <p className="text-charcoal/65 dark:text-cream/65 text-xs md:text-sm font-light">
                   From initial profile registration to selling under the bistro lights—our concierge is with you.
                 </p>
               </div>
@@ -839,28 +885,28 @@ export default function App() {
                 <div className="absolute top-1/2 left-0 right-0 h-0.5 bg-gradient-to-r from-gold/10 via-gold/30 to-gold/10 z-0 hidden md:block -translate-y-6"></div>
 
                 {/* Step 1 */}
-                <div className="relative z-10 p-6 rounded-xl bg-white border border-gold/15 space-y-4 text-center shadow-sm">
-                  <span className="block font-serif text-4xl font-black text-forest/15 leading-none">01</span>
-                  <h3 className="font-serif font-bold text-forest text-md">Initial Contact</h3>
-                  <p className="text-xs text-charcoal/70 leading-relaxed font-light">
+                <div className="relative z-10 p-6 rounded-xl bg-white dark:bg-[#131F1B] border border-gold/15 space-y-4 text-center shadow-sm">
+                  <span className="block font-serif text-4xl font-black text-forest/15 dark:text-gold/25 leading-none">01</span>
+                  <h3 className="font-serif font-bold text-forest dark:text-cream text-md">Initial Contact</h3>
+                  <p className="text-xs text-charcoal/70 dark:text-cream/70 leading-relaxed font-light">
                     Submit your menu/brand details through our simple digital concierge contact form below or via email.
                   </p>
                 </div>
 
                 {/* Step 2 */}
-                <div className="relative z-10 p-6 rounded-xl bg-white border border-gold/30 space-y-4 text-center shadow-md">
+                <div className="relative z-10 p-6 rounded-xl bg-white dark:bg-[#131F1B] border border-gold/30 space-y-4 text-center shadow-md">
                   <span className="block font-serif text-4xl font-black text-gold/30 leading-none">02</span>
-                  <h3 className="font-serif font-bold text-forest text-md">Receive Options</h3>
-                  <p className="text-xs text-charcoal/70 leading-relaxed font-light">
+                  <h3 className="font-serif font-bold text-forest dark:text-cream text-md">Receive Options</h3>
+                  <p className="text-xs text-charcoal/70 dark:text-cream/70 leading-relaxed font-light">
                     Our team reviews menu synergy and suggests custom event dates, pricing schemes, and layouts.
                   </p>
                 </div>
 
                 {/* Step 3 */}
-                <div className="relative z-10 p-6 rounded-xl bg-white border border-gold/15 space-y-4 text-center shadow-sm">
-                  <span className="block font-serif text-4xl font-black text-forest/15 leading-none">03</span>
-                  <h3 className="font-serif font-bold text-forest text-md">Confirm & Secure</h3>
-                  <p className="text-xs text-charcoal/70 leading-relaxed font-light">
+                <div className="relative z-10 p-6 rounded-xl bg-white dark:bg-[#131F1B] border border-gold/15 space-y-4 text-center shadow-sm">
+                  <span className="block font-serif text-4xl font-black text-forest/15 dark:text-gold/25 leading-none">03</span>
+                  <h3 className="font-serif font-bold text-forest dark:text-cream text-md">Confirm & Secure</h3>
+                  <p className="text-xs text-charcoal/70 dark:text-cream/70 leading-relaxed font-light">
                     Settle your flat-rate booth dues, submit COI permits, and access your custom assigned load-in gates.
                   </p>
                 </div>
@@ -871,8 +917,8 @@ export default function App() {
             <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12" id="heritage-pillars">
               <div className="space-y-2">
                 <span className="text-xs font-bold text-gold uppercase tracking-widest font-sans">Accepted Categories</span>
-                <h2 className="font-serif text-3xl sm:text-4xl font-bold text-forest">Our Diverse Heritage</h2>
-                <p className="text-charcoal/65 text-sm font-light max-w-xl">
+                <h2 className="font-serif text-3xl sm:text-4xl font-bold text-forest dark:text-cream">Our Diverse Heritage</h2>
+                <p className="text-charcoal/65 dark:text-cream/65 text-sm font-light max-w-xl">
                   We welcome passion-driven entrepreneurs across key core categories to maintain balanced festival dynamics.
                 </p>
               </div>
@@ -912,8 +958,8 @@ export default function App() {
             <section className="max-w-4xl mx-auto px-4 sm:px-6 space-y-12" id="faq-section">
               <div className="text-center space-y-3">
                 <span className="text-xs font-bold text-gold uppercase tracking-widest font-sans">Merchant Q&A</span>
-                <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-forest">Frequently Asked Questions</h2>
-                <p className="text-charcoal/65 text-xs md:text-sm font-light">
+                <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-forest dark:text-cream">Frequently Asked Questions</h2>
+                <p className="text-charcoal/65 dark:text-cream/65 text-xs md:text-sm font-light">
                   Got technical inquiries? Let our common exhibitor guidelines clarify insurance, schedules, and power codes.
                 </p>
               </div>
@@ -924,16 +970,16 @@ export default function App() {
 
             {/* Bottom Inquiries CTA */}
             <section className="max-w-4xl mx-auto px-4 sm:px-6">
-              <div className="p-8 md:p-10 rounded-2xl bg-white border border-gold/20 space-y-6 text-center shadow-sm">
+              <div className="p-8 md:p-10 rounded-2xl bg-white dark:bg-[#131F1B] border border-gold/20 space-y-6 text-center shadow-sm">
                 <span className="text-[10px] font-bold text-gold uppercase tracking-widest font-sans">Rolling Curation</span>
-                <h3 className="font-serif text-2xl md:text-3xl font-bold text-forest">Spaces are limited and go fast. Apply today.</h3>
-                <p className="text-xs text-charcoal/70 max-w-md mx-auto leading-relaxed font-light">
+                <h3 className="font-serif text-2xl md:text-3xl font-bold text-forest dark:text-cream">Spaces are limited and go fast. Apply today.</h3>
+                <p className="text-xs text-charcoal/70 dark:text-cream/70 max-w-md mx-auto leading-relaxed font-light">
                   Avoid placement duplication. Secure your city-specific weekend reservation by speaking directly with our lead office.
                 </p>
                 <div className="flex flex-col sm:flex-row justify-center items-center gap-4 pt-2">
                   <a
                     href="mailto:alex@valerianevents.com"
-                    className="w-full sm:w-auto px-6 py-3 rounded-xl border border-gold text-forest hover:bg-neutral-50 text-xs font-bold tracking-widest uppercase transition-colors flex items-center justify-center space-x-2"
+                    className="w-full sm:w-auto px-6 py-3 rounded-xl border border-gold text-forest dark:text-gold hover:bg-neutral-50 dark:hover:bg-white/5 text-xs font-bold tracking-widest uppercase transition-colors flex items-center justify-center space-x-2"
                   >
                     <Mail className="h-4 w-4 text-gold" />
                     <span>EMAIL INQUIRY</span>
@@ -971,8 +1017,8 @@ export default function App() {
             {/* Header */}
             <div className="text-center space-y-2 max-w-2xl mx-auto">
               <span className="text-xs font-bold text-gold uppercase tracking-widest font-sans block">Direct Concierge</span>
-              <h1 className="font-serif text-4xl sm:text-5xl font-bold text-forest">Get In Touch</h1>
-              <p className="text-charcoal/65 text-xs md:text-sm font-light leading-relaxed">
+              <h1 className="font-serif text-4xl sm:text-5xl font-bold text-forest dark:text-cream">Get In Touch</h1>
+              <p className="text-charcoal/65 dark:text-cream/65 text-xs md:text-sm font-light leading-relaxed">
                 Whether you have food safety queries, wish to co-exhibit, or require bespoke corporate options, we are ready to assist.
               </p>
             </div>
@@ -984,7 +1030,7 @@ export default function App() {
               <div className="lg:col-span-5 space-y-8">
                 
                 {/* Main Organizer Profile card */}
-                <div className="p-8 rounded-2xl bg-white border border-gold/20 space-y-6 relative overflow-hidden shadow-sm">
+                <div className="p-8 rounded-2xl bg-white dark:bg-[#131F1B] border border-gold/20 space-y-6 relative overflow-hidden shadow-sm">
                   <div className="absolute top-0 right-0 p-4 opacity-5">
                     <Award className="h-32 w-32 text-gold" />
                   </div>
@@ -997,16 +1043,16 @@ export default function App() {
                       referrerPolicy="no-referrer"
                     />
                     <div className="text-left">
-                      <h3 className="font-serif font-bold text-forest text-lg leading-snug">{FOUNDER_DATA.name}</h3>
+                      <h3 className="font-serif font-bold text-forest dark:text-cream text-lg leading-snug">{FOUNDER_DATA.name}</h3>
                       <p className="text-xs text-gold font-bold font-sans uppercase tracking-wider">{FOUNDER_DATA.title}</p>
                     </div>
                   </div>
 
-                  <p className="text-xs md:text-sm text-charcoal/70 font-light leading-relaxed text-left">
+                  <p className="text-xs md:text-sm text-charcoal/70 dark:text-cream/75 font-light leading-relaxed text-left">
                     {FOUNDER_DATA.bio}
                   </p>
 
-                  <div className="pt-4 border-t border-gold/10 space-y-3.5 text-xs text-charcoal/80 text-left">
+                  <div className="pt-4 border-t border-gold/10 space-y-3.5 text-xs text-charcoal/80 dark:text-cream/85 text-left">
                     <div className="flex items-center space-x-3">
                       <Mail className="h-4.5 w-4.5 text-gold shrink-0" />
                       <a href={`mailto:${FOUNDER_DATA.email}`} className="hover:text-gold transition-colors font-medium">
@@ -1016,16 +1062,16 @@ export default function App() {
                   </div>
 
                   {/* Commitment */}
-                  <p className="text-[10px] text-charcoal/40 italic font-light text-left">
+                  <p className="text-[10px] text-charcoal/40 dark:text-cream/45 italic font-light text-left">
                     * {FOUNDER_DATA.commitment}
                   </p>
                 </div>
 
                 {/* Secondary Help notice */}
                 <div className="p-6 rounded-2xl bg-gold/10 border border-gold/25 space-y-3 text-left">
-                  <h4 className="font-serif font-bold text-sm text-forest uppercase tracking-wider">Prefer to reach us directly?</h4>
-                  <p className="text-xs text-charcoal/70 leading-relaxed font-light">
-                    For corporate sponsorships, food truck associations, or media passes, connect directly via email at <a href="mailto:alex@valerianevents.com" className="text-forest hover:text-gold font-bold underline">alex@valerianevents.com</a>.
+                  <h4 className="font-serif font-bold text-sm text-forest dark:text-gold uppercase tracking-wider">Prefer to reach us directly?</h4>
+                  <p className="text-xs text-charcoal/70 dark:text-cream/75 leading-relaxed font-light">
+                    For corporate sponsorships, food truck associations, or media passes, connect directly via email at <a href="mailto:alex@valerianevents.com" className="text-forest dark:text-gold hover:text-gold font-bold underline">alex@valerianevents.com</a>.
                   </p>
                 </div>
 

@@ -113,25 +113,25 @@ export default function ContactForm({ prefilledEventName, onSuccess }: ContactFo
 
   if (submitted) {
     return (
-      <div className="p-8 md:p-12 text-center bg-white border border-gold/30 rounded-2xl space-y-6 fade-in shadow-xl shadow-forest/5" id="contact-success-panel">
-        <div className="inline-flex p-4 bg-forest/10 text-forest rounded-full border border-forest/20 shadow-[0_0_20px_rgba(27,77,62,0.1)]">
+      <div className="p-8 md:p-12 text-center bg-white dark:bg-[#131F1B] border border-gold/30 rounded-2xl space-y-6 fade-in shadow-xl shadow-forest/5" id="contact-success-panel">
+        <div className="inline-flex p-4 bg-forest/10 dark:bg-gold/15 text-forest dark:text-gold rounded-full border border-forest/20 dark:border-gold/30 shadow-[0_0_20px_rgba(27,77,62,0.1)]">
           <CheckCircle2 className="h-10 w-10 text-gold" />
         </div>
         <div className="space-y-2">
-          <h3 className="font-serif text-2xl font-bold tracking-tight text-forest">Inquiry Received</h3>
-          <p className="text-charcoal/80 text-sm max-w-md mx-auto leading-relaxed font-light">
+          <h3 className="font-serif text-2xl font-bold tracking-tight text-forest dark:text-cream">Inquiry Received</h3>
+          <p className="text-charcoal/80 dark:text-cream/80 text-sm max-w-md mx-auto leading-relaxed font-light">
             Thank you! We'll be in touch within 24 hours.
           </p>
         </div>
-        <div className="p-5 rounded-xl bg-cream border border-gold/20 max-w-sm mx-auto text-xs text-charcoal/80 space-y-2">
-          <span className="block font-bold text-forest tracking-wider uppercase text-[10px]">Next Steps</span>
+        <div className="p-5 rounded-xl bg-cream dark:bg-white/5 border border-gold/20 max-w-sm mx-auto text-xs text-charcoal/80 dark:text-cream/80 space-y-2">
+          <span className="block font-bold text-forest dark:text-gold tracking-wider uppercase text-[10px]">Next Steps</span>
           <p className="font-light leading-relaxed">
             Our team will personally review your profile and respond to your email within 24 hours.
           </p>
         </div>
         <button
           onClick={resetForm}
-          className="px-6 py-3 rounded-full border border-gold/30 bg-transparent text-forest hover:bg-neutral-50 text-xs font-bold tracking-wider uppercase transition-all duration-300 cursor-pointer"
+          className="px-6 py-3 rounded-full border border-gold/30 bg-transparent text-forest dark:text-cream hover:bg-neutral-50 dark:hover:bg-white/5 text-xs font-bold tracking-wider uppercase transition-all duration-300 cursor-pointer"
         >
           Submit Another Inquiry
         </button>
@@ -140,22 +140,22 @@ export default function ContactForm({ prefilledEventName, onSuccess }: ContactFo
   }
 
   return (
-    <div className="p-8 md:p-10 bg-white border border-gold/20 rounded-2xl shadow-xl shadow-forest/5 space-y-6" id="contact-form-panel">
+    <div className="p-8 md:p-10 bg-white dark:bg-[#131F1B] border border-gold/20 rounded-2xl shadow-xl shadow-forest/5 space-y-6" id="contact-form-panel">
       <div>
-        <h3 className="font-serif text-xl font-bold tracking-wide text-forest">Vendor Application Concierge</h3>
-        <p className="text-xs text-charcoal/65 mt-1 font-light">Complete the secure portal form below to receive priority placement evaluation.</p>
+        <h3 className="font-serif text-xl font-bold tracking-wide text-forest dark:text-cream">Vendor Application Concierge</h3>
+        <p className="text-xs text-charcoal/65 dark:text-cream/65 mt-1 font-light">Complete the secure portal form below to receive priority placement evaluation.</p>
       </div>
 
       <form ref={formRef} onSubmit={handleSubmit} className="space-y-5" id="concierge-contact-form">
         {error && (
-          <div className="p-4 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700 font-semibold leading-relaxed">
+          <div className="p-4 rounded-xl bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-800/60 text-xs text-red-700 dark:text-red-200 font-semibold leading-relaxed">
             {error}
           </div>
         )}
 
         {/* Name Input */}
         <div className="space-y-1.5">
-          <label htmlFor="name" className="block text-[10px] font-bold tracking-widest uppercase text-forest/80">
+          <label htmlFor="name" className="block text-[10px] font-bold tracking-widest uppercase text-forest/80 dark:text-gold">
             Full Name <span className="text-red-500">*</span>
           </label>
           <input
@@ -166,13 +166,13 @@ export default function ContactForm({ prefilledEventName, onSuccess }: ContactFo
             value={formData.name}
             onChange={handleChange}
             placeholder="e.g. Sophia Vance"
-            className="w-full px-4 py-3 rounded-xl bg-cream/30 border border-gold/20 focus:border-forest/50 focus:bg-white text-charcoal placeholder-charcoal/45 text-sm outline-none transition-all duration-200"
+            className="w-full px-4 py-3 rounded-xl bg-cream/30 dark:bg-[#0D1713] border border-gold/20 focus:border-forest/50 dark:focus:border-gold focus:bg-white dark:focus:bg-[#111E19] text-charcoal dark:text-cream placeholder-charcoal/45 dark:placeholder-cream/35 text-sm outline-none transition-all duration-200"
           />
         </div>
 
         {/* Business Name Input */}
         <div className="space-y-1.5">
-          <label htmlFor="business" className="block text-[10px] font-bold tracking-widest uppercase text-forest/80">
+          <label htmlFor="business" className="block text-[10px] font-bold tracking-widest uppercase text-forest/80 dark:text-gold">
             Business Name
           </label>
           <input
@@ -182,14 +182,14 @@ export default function ContactForm({ prefilledEventName, onSuccess }: ContactFo
             value={formData.business}
             onChange={handleChange}
             placeholder="e.g. Vance Culinary Brands"
-            className="w-full px-4 py-3 rounded-xl bg-cream/30 border border-gold/20 focus:border-forest/50 focus:bg-white text-charcoal placeholder-charcoal/45 text-sm outline-none transition-all duration-200"
+            className="w-full px-4 py-3 rounded-xl bg-cream/30 dark:bg-[#0D1713] border border-gold/20 focus:border-forest/50 dark:focus:border-gold focus:bg-white dark:focus:bg-[#111E19] text-charcoal dark:text-cream placeholder-charcoal/45 dark:placeholder-cream/35 text-sm outline-none transition-all duration-200"
           />
         </div>
 
         {/* Email & Phone grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="space-y-1.5">
-            <label htmlFor="email" className="block text-[10px] font-bold tracking-widest uppercase text-forest/80">
+            <label htmlFor="email" className="block text-[10px] font-bold tracking-widest uppercase text-forest/80 dark:text-gold">
               Email Address <span className="text-red-500">*</span>
             </label>
             <input
@@ -200,12 +200,12 @@ export default function ContactForm({ prefilledEventName, onSuccess }: ContactFo
               value={formData.email}
               onChange={handleChange}
               placeholder="e.g. sophia@brand.com"
-              className="w-full px-4 py-3 rounded-xl bg-cream/30 border border-gold/20 focus:border-forest/50 focus:bg-white text-charcoal placeholder-charcoal/45 text-sm outline-none transition-all duration-200"
+              className="w-full px-4 py-3 rounded-xl bg-cream/30 dark:bg-[#0D1713] border border-gold/20 focus:border-forest/50 dark:focus:border-gold focus:bg-white dark:focus:bg-[#111E19] text-charcoal dark:text-cream placeholder-charcoal/45 dark:placeholder-cream/35 text-sm outline-none transition-all duration-200"
             />
           </div>
 
           <div className="space-y-1.5">
-            <label htmlFor="phone" className="block text-[10px] font-bold tracking-widest uppercase text-forest/80">
+            <label htmlFor="phone" className="block text-[10px] font-bold tracking-widest uppercase text-forest/80 dark:text-gold">
               Phone Number
             </label>
             <input
@@ -215,14 +215,14 @@ export default function ContactForm({ prefilledEventName, onSuccess }: ContactFo
               value={formData.phone}
               onChange={handleChange}
               placeholder="e.g. (123) 456-7890"
-              className="w-full px-4 py-3 rounded-xl bg-cream/30 border border-gold/20 focus:border-forest/50 focus:bg-white text-charcoal placeholder-charcoal/45 text-sm outline-none transition-all duration-200"
+              className="w-full px-4 py-3 rounded-xl bg-cream/30 dark:bg-[#0D1713] border border-gold/20 focus:border-forest/50 dark:focus:border-gold focus:bg-white dark:focus:bg-[#111E19] text-charcoal dark:text-cream placeholder-charcoal/45 dark:placeholder-cream/35 text-sm outline-none transition-all duration-200"
             />
           </div>
         </div>
 
         {/* Event Dropdown with all events */}
         <div className="space-y-1.5">
-          <label htmlFor="event" className="block text-[10px] font-bold tracking-widest uppercase text-forest/80">
+          <label htmlFor="event" className="block text-[10px] font-bold tracking-widest uppercase text-forest/80 dark:text-gold">
             Which event are you interested in?
           </label>
           <div className="relative">
@@ -231,7 +231,7 @@ export default function ContactForm({ prefilledEventName, onSuccess }: ContactFo
               name="event"
               value={formData.event}
               onChange={handleChange}
-              className="w-full px-4 py-3 rounded-xl bg-cream/30 border border-gold/20 focus:border-forest/50 focus:bg-white text-charcoal text-sm outline-none appearance-none transition-all duration-200"
+              className="w-full px-4 py-3 rounded-xl bg-cream/30 dark:bg-[#0D1713] border border-gold/20 focus:border-forest/50 dark:focus:border-gold focus:bg-white dark:focus:bg-[#111E19] text-charcoal dark:text-cream text-sm outline-none appearance-none transition-all duration-200"
             >
               <option value="" className="text-charcoal/45">Select an event or general inquiry...</option>
               <optgroup label="Upcoming Events & Festivals (2026–2027)">
@@ -258,7 +258,7 @@ export default function ContactForm({ prefilledEventName, onSuccess }: ContactFo
 
         {/* Message Textarea */}
         <div className="space-y-1.5">
-          <label htmlFor="message" className="block text-[10px] font-bold tracking-widest uppercase text-forest/80">
+          <label htmlFor="message" className="block text-[10px] font-bold tracking-widest uppercase text-forest/80 dark:text-gold">
             Message / Tell us about your business <span className="text-red-500">*</span>
           </label>
           <textarea
@@ -269,7 +269,7 @@ export default function ContactForm({ prefilledEventName, onSuccess }: ContactFo
             value={formData.message}
             onChange={handleChange}
             placeholder="Describe your culinary offerings, setup requirements, social handles, or what makes your heritage brand unique..."
-            className="w-full px-4 py-3 rounded-xl bg-cream/30 border border-gold/20 focus:border-forest/50 focus:bg-white text-charcoal placeholder-charcoal/45 text-sm outline-none resize-none transition-all duration-200"
+            className="w-full px-4 py-3 rounded-xl bg-cream/30 dark:bg-[#0D1713] border border-gold/20 focus:border-forest/50 dark:focus:border-gold focus:bg-white dark:focus:bg-[#111E19] text-charcoal dark:text-cream placeholder-charcoal/45 dark:placeholder-cream/35 text-sm outline-none resize-none transition-all duration-200"
           ></textarea>
         </div>
 
@@ -278,7 +278,7 @@ export default function ContactForm({ prefilledEventName, onSuccess }: ContactFo
           type="submit"
           id="contact-submit-btn"
           disabled={loading}
-          className="w-full py-4 rounded-full bg-forest hover:bg-forest/95 text-cream font-sans text-xs font-bold tracking-widest uppercase transition-all duration-300 shadow-md shadow-forest/10 flex items-center justify-center space-x-2 cursor-pointer"
+          className="w-full py-4 rounded-full bg-forest hover:bg-forest/95 dark:bg-gold dark:hover:bg-gold/90 text-cream dark:text-forest font-sans text-xs font-bold tracking-widest uppercase transition-all duration-300 shadow-md shadow-forest/10 flex items-center justify-center space-x-2 cursor-pointer"
         >
           {loading ? (
             <>

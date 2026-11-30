@@ -20,7 +20,7 @@ export default function FAQPage({ onBack, onApply }: FAQPageProps) {
       <div className="space-y-4">
         <button
           onClick={onBack}
-          className="inline-flex items-center space-x-2 px-4 py-2.5 rounded-xl border border-gold/30 bg-white hover:bg-forest/5 text-forest font-sans text-xs font-bold tracking-widest uppercase transition-all duration-200 cursor-pointer"
+          className="inline-flex items-center space-x-2 px-4 py-2.5 rounded-xl border border-gold/30 bg-white dark:bg-[#131F1B] hover:bg-forest/5 dark:hover:bg-white/5 text-forest dark:text-cream font-sans text-xs font-bold tracking-widest uppercase transition-all duration-200 cursor-pointer"
           id="faq-back-btn"
         >
           <ArrowLeft className="h-4 w-4 text-gold" />
@@ -28,14 +28,14 @@ export default function FAQPage({ onBack, onApply }: FAQPageProps) {
         </button>
 
         <div className="text-center max-w-3xl mx-auto space-y-4">
-          <span className="px-3.5 py-1.5 text-[10px] font-mono font-bold tracking-widest uppercase rounded-full bg-forest/10 text-forest border border-gold/20 inline-flex items-center space-x-1.5">
+          <span className="px-3.5 py-1.5 text-[10px] font-mono font-bold tracking-widest uppercase rounded-full bg-forest/10 dark:bg-gold/15 text-forest dark:text-gold border border-gold/20 inline-flex items-center space-x-1.5">
             <HelpCircle className="h-3.5 w-3.5 text-gold" />
             <span>TRANSPARENCY & FREQUENTLY ASKED QUESTIONS</span>
           </span>
-          <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-forest tracking-tight uppercase">
+          <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-forest dark:text-cream tracking-tight uppercase">
             Frequently Asked Questions
           </h1>
-          <p className="text-charcoal/70 font-light text-sm sm:text-base leading-relaxed">
+          <p className="text-charcoal/70 dark:text-cream/75 font-light text-sm sm:text-base leading-relaxed">
             Everything you need to know about booth fees, inclusions, refund guarantees, utility power, setup schedules, and attendee marketing.
           </p>
         </div>
@@ -43,37 +43,37 @@ export default function FAQPage({ onBack, onApply }: FAQPageProps) {
 
       {/* Highlights Quick Banner */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="p-5 rounded-2xl bg-white border border-gold/20 flex items-start space-x-3.5 shadow-xs">
-          <div className="p-2.5 rounded-xl bg-forest/5 text-forest shrink-0">
+        <div className="p-5 rounded-2xl bg-white dark:bg-[#131F1B] border border-gold/20 flex items-start space-x-3.5 shadow-xs">
+          <div className="p-2.5 rounded-xl bg-forest/5 dark:bg-gold/15 text-forest dark:text-gold shrink-0">
             <ShieldCheck className="h-5 w-5 text-gold" />
           </div>
           <div>
-            <h4 className="font-serif font-bold text-forest text-sm uppercase tracking-wide">100% Refund Policy</h4>
-            <p className="text-xs text-charcoal/65 font-light leading-relaxed mt-0.5">
+            <h4 className="font-serif font-bold text-forest dark:text-cream text-sm uppercase tracking-wide">100% Refund Policy</h4>
+            <p className="text-xs text-charcoal/65 dark:text-cream/70 font-light leading-relaxed mt-0.5">
               Full refund if space isn't confirmed within 14 days of application.
             </p>
           </div>
         </div>
 
-        <div className="p-5 rounded-2xl bg-white border border-gold/20 flex items-start space-x-3.5 shadow-xs">
-          <div className="p-2.5 rounded-xl bg-forest/5 text-forest shrink-0">
+        <div className="p-5 rounded-2xl bg-white dark:bg-[#131F1B] border border-gold/20 flex items-start space-x-3.5 shadow-xs">
+          <div className="p-2.5 rounded-xl bg-forest/5 dark:bg-gold/15 text-forest dark:text-gold shrink-0">
             <CheckCircle2 className="h-5 w-5 text-gold" />
           </div>
           <div>
-            <h4 className="font-serif font-bold text-forest text-sm uppercase tracking-wide">0% Sales Commission</h4>
-            <p className="text-xs text-charcoal/65 font-light leading-relaxed mt-0.5">
+            <h4 className="font-serif font-bold text-forest dark:text-cream text-sm uppercase tracking-wide">0% Sales Commission</h4>
+            <p className="text-xs text-charcoal/65 dark:text-cream/70 font-light leading-relaxed mt-0.5">
               Flat booth fee only. You keep 100% of your festival sales.
             </p>
           </div>
         </div>
 
-        <div className="p-5 rounded-2xl bg-white border border-gold/20 flex items-start space-x-3.5 shadow-xs">
-          <div className="p-2.5 rounded-xl bg-forest/5 text-forest shrink-0">
+        <div className="p-5 rounded-2xl bg-white dark:bg-[#131F1B] border border-gold/20 flex items-start space-x-3.5 shadow-xs">
+          <div className="p-2.5 rounded-xl bg-forest/5 dark:bg-gold/15 text-forest dark:text-gold shrink-0">
             <Mail className="h-5 w-5 text-gold" />
           </div>
           <div>
-            <h4 className="font-serif font-bold text-forest text-sm uppercase tracking-wide">Direct Curator Support</h4>
-            <p className="text-xs text-charcoal/65 font-light leading-relaxed mt-0.5">
+            <h4 className="font-serif font-bold text-forest dark:text-cream text-sm uppercase tracking-wide">Direct Curator Support</h4>
+            <p className="text-xs text-charcoal/65 dark:text-cream/70 font-light leading-relaxed mt-0.5">
               Email info@valerianevents.com for rapid 24-hour response.
             </p>
           </div>
@@ -89,8 +89,8 @@ export default function FAQPage({ onBack, onApply }: FAQPageProps) {
               key={faq.id || index}
               className={`rounded-2xl border transition-all duration-200 overflow-hidden ${
                 isOpen 
-                  ? 'bg-white border-gold/50 shadow-md ring-1 ring-gold/25' 
-                  : 'bg-[#FAF6F0]/60 border-gold/20 hover:border-gold/40'
+                  ? 'bg-white dark:bg-[#131F1B] border-gold/50 shadow-md ring-1 ring-gold/25' 
+                  : 'bg-[#FAF6F0]/60 dark:bg-[#131F1B]/70 border-gold/20 hover:border-gold/40'
               }`}
             >
               <button
@@ -98,16 +98,16 @@ export default function FAQPage({ onBack, onApply }: FAQPageProps) {
                 className="w-full p-6 text-left flex items-center justify-between gap-4 cursor-pointer focus:outline-none"
                 id={`faq-btn-${index}`}
               >
-                <span className="font-serif font-bold text-forest text-base sm:text-lg tracking-wide">
+                <span className="font-serif font-bold text-forest dark:text-cream text-base sm:text-lg tracking-wide">
                   {faq.question}
                 </span>
-                <span className="p-2 rounded-xl bg-forest/5 text-forest shrink-0">
-                  {isOpen ? <ChevronUp className="h-4 w-4 text-gold" /> : <ChevronDown className="h-4 w-4 text-forest" />}
+                <span className="p-2 rounded-xl bg-forest/5 dark:bg-gold/15 text-forest dark:text-gold shrink-0">
+                  {isOpen ? <ChevronUp className="h-4 w-4 text-gold" /> : <ChevronDown className="h-4 w-4 text-forest dark:text-gold" />}
                 </span>
               </button>
 
               {isOpen && (
-                <div className="px-6 pb-6 pt-2 text-sm text-charcoal/75 font-light leading-relaxed border-t border-gold/10">
+                <div className="px-6 pb-6 pt-2 text-sm text-charcoal/75 dark:text-cream/80 font-light leading-relaxed border-t border-gold/10">
                   <p>{faq.answer}</p>
                 </div>
               )}

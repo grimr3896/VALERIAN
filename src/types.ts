@@ -1,10 +1,31 @@
+export interface EventBoothOption {
+  id: string;
+  name: string;
+  dimensions: string;
+  description: string;
+  price: string;
+  rawPrice: number;
+}
+
+export interface EventPolicySection {
+  id: string;
+  title: string;
+  paragraphs?: string[];
+  bullets?: string[];
+  linkText?: string;
+  linkUrl?: string;
+}
+
 export interface Event {
   id: string;
   slug?: string;
   title: string;
+  organizer?: string;
   date: string;
   location: string;
+  venueAddress?: string;
   image: string;
+  galleryImages?: string[];
   spotsLeft: number;
   totalSpots: number;
   tag: string;
@@ -17,6 +38,10 @@ export interface Event {
   hours?: string;
   hostContact?: string;
   isPast?: boolean;
+  keyDates?: { label: string; value: string }[];
+  boothOptions?: EventBoothOption[];
+  policies?: EventPolicySection[];
+  applicationMode?: 'standard' | 'neom-union-station';
 }
 
 export interface FAQ {

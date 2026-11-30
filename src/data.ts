@@ -2,6 +2,12 @@ import { Event, FAQ, VendorCategory } from './types';
 import { isEventDatePast } from './utils/eventDateUtils';
 // @ts-ignore
 import foodTruckFestivalImg from './assets/images/food_truck_vendor_festival.jpg';
+// @ts-ignore
+import unionStationHeroImg from './assets/images/union_station_holiday_hero_1796004373250.jpg';
+// @ts-ignore
+import unionStationExteriorImg from './assets/images/union_station_exterior_twilight_1796004373184.jpg';
+// @ts-ignore
+import unionStationBoothsImg from './assets/images/union_station_artisan_booths_1796004372835.jpg';
 
 const RAW_EVENTS_DATA: Event[] = [
   {
@@ -1706,22 +1712,113 @@ const RAW_EVENTS_DATA: Event[] = [
   },
   {
     "id": "ev-86",
-    "slug": "holiday-kickoff-food-vendor-festival-2026",
-    "title": "Holiday Kickoff Food & Vendor Festival 2026",
-    "date": "Nov 27–29, 2026",
-    "location": "1701 North Highland Avenue - Tampa, FL 33602",
-    "image": foodTruckFestivalImg,
-    "spotsLeft": 28,
-    "totalSpots": 85,
-    "tag": "Tampa",
-    "category": "Food Truck & Vendor Festival",
-    "description": "HOLIDAY KICKOFF FOOD & VENDOR FESTIVAL 2026 — TAMPA, FL (Friday, November 27 – Sunday, November 29, 2026)\n\nKick off the holiday season in Tampa Heights! Join us starting Friday, November 27, 2026 at 10:00 AM (EST) at Water Works Park (1701 North Highland Avenue, Tampa, FL 33602) along the Tampa Riverwalk for a festive Thanksgiving-weekend food truck rally and holiday vendor marketplace.\n\n• Dates & Hours: Friday, Nov 27 – Sunday, Nov 29, 2026 • 10:00 AM – 8:00 PM Daily (EST)\n• Location: Water Works Park, 1701 North Highland Avenue, Tampa, FL 33602\n• Admission: Free General Admission\n\n🍴 FOOD TRUCKS & SAVORY STREET EATS:\nEnjoy dozens of gourmet food trucks and specialty food vendors serving fresh hot bites, BBQ, tacos, pretzels, sweet desserts, craft beverages, and seasonal favorites.\n\n🛍️ HOLIDAY ARTISAN & MAKER MARKETPLACE:\nSkip the crowded malls and shop small this Black Friday weekend with independent Florida crafters, boutique apparel, handmade gifts, seasonal decor, and specialty goods.\n\n🎶 LIVE MUSIC & FAMILY FUN:\nAll-ages waterfront atmosphere featuring live music, family activities, and community gathering along the Hillsborough River.\n\n🏪 VENDORS & FOOD TRUCKS WELCOME:\nLimited food truck spaces and 10'×10' vendor booths available. Apply online or contact info@valerianevents.com for booth details.",
-    "cost": "Free Admission / Vendor Spaces Available",
-    "attendance": "15,000+ expected",
-    "highlight": "Thanksgiving-weekend outdoor food truck rally & holiday vendor marketplace starting Friday, Nov 27 at 10:00 AM EST at 1701 North Highland Avenue (Water Works Park), Tampa.",
-    "hours": "10:00 AM – 8:00 PM Daily (Starts Nov 27 at 10:00 AM EST)",
+    "slug": "union-station-holiday-market",
+    "title": "Union Station Holiday Market",
+    "organizer": "New England Open Markets (NEOM)",
+    "date": "Dec 6, 2026",
+    "location": "Worcester, MA",
+    "venueAddress": "Union Station, 2 Washington Square, Worcester, MA 01604",
+    "image": unionStationHeroImg,
+    "galleryImages": [
+      unionStationHeroImg,
+      unionStationExteriorImg,
+      unionStationBoothsImg
+    ],
+    "spotsLeft": 14,
+    "totalSpots": 125,
+    "tag": "Worcester",
+    "category": "Holiday Market & Makers",
+    "description": "Step into the grandeur of Worcester's historic Union Station, a breathtaking Beaux-Arts landmark with soaring twin towers, white marble, and a luminous stained-glass Grand Hall. This holiday season it fills with over 100 makers, artists, and artisanal food vendors for an unforgettable day of shopping. Join us Sunday, December 6 in one of New England's most beautiful restored spaces. 125 makers, artists, and specialty food vendors.",
+    "cost": "$250 – $450 / Booth",
+    "attendance": "125 Makers, Artists & Specialty Food Vendors",
+    "highlight": "Worcester's historic Beaux-Arts Union Station fills with 125 makers, artists, and specialty food vendors on Sunday, December 6.",
+    "hours": "10:00 AM – 5:00 PM",
     "hostContact": "info@valerianevents.com",
-    "isPast": false
+    "isPast": false,
+    "applicationMode": "neom-union-station",
+    "keyDates": [
+      { "label": "Applications Open", "value": "June 19, 2026" },
+      { "label": "Application Deadline", "value": "Rolling, final deadline November 10, 2026" },
+      { "label": "Notification Date", "value": "Rolling" },
+      { "label": "Payment Deadline", "value": "Due upon acceptance" },
+      { "label": "Setup Email Sent", "value": "December 1, 2026" },
+      { "label": "Show Date", "value": "Sunday, December 6, 2026" },
+      { "label": "Hours", "value": "10:00 AM – 5:00 PM (Ready by 9:30 AM)" },
+      { "label": "Location", "value": "Union Station, 2 Washington Square, Worcester, MA 01604" }
+    ],
+    "boothOptions": [
+      {
+        "id": "standard-booth",
+        "name": "Standard Booth",
+        "dimensions": "6′ × 4.5′",
+        "description": "Fits a standard 6 ft table",
+        "price": "$250",
+        "rawPrice": 250
+      },
+      {
+        "id": "double-spot",
+        "name": "Double Spot",
+        "dimensions": "12′ × 4.5′",
+        "description": "Two side-by-side spaces",
+        "price": "$450",
+        "rawPrice": 450
+      }
+    ],
+    "policies": [
+      {
+        "id": "setup",
+        "title": "Setup & Booth Assignments",
+        "paragraphs": [
+          "On December 1, all vendors will be sent a detailed setup email with load-in times, space assignments, and parking instructions. Space assignments are at the sole discretion of NEOM and are non-negotiable.",
+          "Vendors must be ready for customers by 9:30 AM. Vendors are responsible for supplying and setting up their own displays, booth signage, decorations, tables, and chairs. All booth sizes are 6′ wide × 4.5′ deep.",
+          "Vendors are required to remain open for business until closing time. Early breakdowns and departures are strictly forbidden. Vendors must clean up their assigned booth area at the conclusion of the event, and all trash must be disposed of properly."
+        ]
+      },
+      {
+        "id": "lighting",
+        "title": "Lighting & Electricity",
+        "paragraphs": [
+          "The entire space is generously covered in very bright overhead lighting. We cannot guarantee the usage of electricity to vendors, so please plan accordingly."
+        ]
+      },
+      {
+        "id": "aesthetic",
+        "title": "Aesthetic Guidelines",
+        "paragraphs": [
+          "All vendors are required to display their booths in a professional manner:"
+        ],
+        "bullets": [
+          "You must display your Business Name / Logo at your table",
+          "Floor-length tablecloths are required for all display tables",
+          "Additional stock and boxes must be kept hidden under your display",
+          "Rented space must be kept tidy during operating hours, and your goods and displays must not extend outside of your 6′ × 4.5′ area"
+        ]
+      },
+      {
+        "id": "tax-id",
+        "title": "Tax ID Certificates",
+        "paragraphs": [
+          "Tax ID Numbers are required in Massachusetts. All exhibitors must be in compliance with State & Federal Tax Laws. This is required for both in-state and out-of-state vendors. You can obtain one online in a few minutes at no cost."
+        ],
+        "linkText": "Register with the Massachusetts Department of Revenue",
+        "linkUrl": "https://mtc.dor.state.ma.us/mtc/_/"
+      },
+      {
+        "id": "cancellation",
+        "title": "Cancellation Policy",
+        "paragraphs": [
+          "We do not offer credits or refunds of any kind for the Union Station Holiday Market. Once you cancel, you forfeit your fee and your spot in the market. Vendors are not permitted to sell or trade their space."
+        ]
+      },
+      {
+        "id": "indemnification",
+        "title": "Indemnification",
+        "paragraphs": [
+          "Vendors are recommended to have their own general liability insurance. The producer, vendor, and vendor employee is solely responsible for damages resulting from the sale of unsafe or unsound goods, in addition to any accidents occurring while at the Union Station Holiday Market.",
+          "The vendor agrees to indemnify and hold harmless NE Open Markets LLC, the City of Worcester, and their affiliates, employees, and agents from any and all liability, loss, or damages which may be incurred as a result of all claims, demands, costs, judgments, or expenses, including attorney's fees, arising from the vendor's participation in the Union Station Holiday Market."
+        ]
+      }
+    ]
   }
 ];
 
