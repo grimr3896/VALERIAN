@@ -300,10 +300,12 @@ export function getEventShareUrl(event: Event): string {
 /**
  * Generates a direct shareable payment link URL for a specific event
  */
-export function getEventPaymentShareUrl(event: Event): string {
+export function getEventPaymentShareUrl(event: Event, vendorId?: string): string {
   const slug = getEventSlug(event);
   const origin = typeof window !== 'undefined' ? window.location.origin : '';
   const rawPathname = typeof window !== 'undefined' ? window.location.pathname : '/';
   const pathname = /^\/(events?|pay(ment)?)\b/i.test(rawPathname) ? '/' : rawPathname;
-  return `${origin}${pathname}?page=payment&event=${slug}`;
+  const cleanVendorId = vendorId ? vendorId.trim().toUpperCase() : '';
+  const vendorParam = cleanVendorId ? `&app=${encodeURIComponent(cleanVendorId)}` : '';
+  return `${origin}${pathname}?page=payment&event=${slug}${vendorParam}`;
 }

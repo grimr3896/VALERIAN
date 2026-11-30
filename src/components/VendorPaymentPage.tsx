@@ -52,14 +52,32 @@ export const AUTHORIZED_VENDOR_IDS = [
   'JNG-905',
   'WZB-998',
   'VOW-061',
-  'PLC-559'
+  'PLC-559',
+  'AWC-029'
 ] as const;
 
 // Custom fee mapping per Vendor ID; defaults to $300 unless specified
 export const VENDOR_ID_CUSTOM_FEES: Record<string, number> = {
   'PLC-559': 15,
   'MUZ-225': 450,
+  'AWC-029': 80,
 };
+
+// Business name mapping per Vendor ID
+export const VENDOR_ID_BUSINESS_NAMES: Record<string, string> = {
+  'AWC-029': 'Coiled Creations Collection by Anne',
+};
+
+function getInitialVendorIdFromUrl(): string {
+  try {
+    if (typeof window === 'undefined') return '';
+    const params = new URLSearchParams(window.location.search);
+    const raw = params.get('app') || params.get('vendor') || params.get('ref') || '';
+    return raw.trim().toUpperCase();
+  } catch {
+    return '';
+  }
+}
 
 interface VendorPaymentPageProps {
   event: Event;
@@ -68,20 +86,22 @@ interface VendorPaymentPageProps {
 }
 
 export default function VendorPaymentPage({ event, onBack, onSuccessReturn }: VendorPaymentPageProps) {
-  const [businessName, setBusinessName] = useState('');
+  const initialVendorId = getInitialVendorIdFromUrl();
+  const [businessName, setBusinessName] = useState(() => VENDOR_ID_BUSINESS_NAMES[initialVendorId] || '');
   const [contactName, setContactName] = useState('');
   const [contactEmail, setContactEmail] = useState('');
   const [contactPhone, setContactPhone] = useState('');
   const [vendorCategory, setVendorCategory] = useState('Food & Beverage');
-  const [appReference, setAppReference] = useState('');
+  const [appReference, setAppReference] = useState(initialVendorId);
 
   // Vendor ID validation computed state
   const normalizedVendorId = appReference.trim().toUpperCase();
   const isFormatValid = /^[A-Z]{3}-\d{3}$/.test(normalizedVendorId);
   const isVendorIdAuthorized = (AUTHORIZED_VENDOR_IDS as readonly string[]).includes(normalizedVendorId);
   const isVendorIdValid = isFormatValid && isVendorIdAuthorized;
+  const matchedBusinessName = isVendorIdValid ? VENDOR_ID_BUSINESS_NAMES[normalizedVendorId] : undefined;
 
-  // Fee calculation: if Vendor ID is PLC-559, fee is 15$; otherwise standard 300$
+  // Fee calculation: uses custom fee mapping if set, otherwise standard $300
   const feeDueToday = VENDOR_ID_CUSTOM_FEES[normalizedVendorId] !== undefined 
     ? VENDOR_ID_CUSTOM_FEES[normalizedVendorId] 
     : 300;
@@ -98,6 +118,13 @@ export default function VendorPaymentPage({ event, onBack, onSuccessReturn }: Ve
       val = val.slice(0, 7);
     }
     setAppReference(val);
+
+    const mappedBusiness = VENDOR_ID_BUSINESS_NAMES[val];
+    if (mappedBusiness) {
+      setBusinessName(mappedBusiness);
+    } else if (Object.values(VENDOR_ID_BUSINESS_NAMES).includes(businessName)) {
+      setBusinessName('');
+    }
   };
 
   const [selectedPaymentMethod, setSelectedPaymentMethod] = useState<'mastercard' | 'visa' | 'amex' | 'discover' | 'paypal' | 'applepay' | 'googlepay'>('visa');
@@ -123,7 +150,7 @@ export default function VendorPaymentPage({ event, onBack, onSuccessReturn }: Ve
   const [linkCopied, setLinkCopied] = useState(false);
 
   const handleCopyPaymentLink = async () => {
-    const paymentUrl = getEventPaymentShareUrl(event);
+    const paymentUrl = getEventPaymentShareUrl(event, isVendorIdValid ? normalizedVendorId : undefined);
     try {
       if (navigator.clipboard && navigator.clipboard.writeText) {
         await navigator.clipboard.writeText(paymentUrl);
@@ -505,7 +532,18 @@ export default function VendorPaymentPage({ event, onBack, onSuccessReturn }: Ve
               <p className="text-charcoal/70 dark:text-cream/75 text-sm font-light mt-1 max-w-2xl leading-relaxed">
                 {isVendorIdValid ? (
                   <>
-                    Authorized rate for Vendor ID <strong className="font-mono text-forest dark:text-gold">{normalizedVendorId}</strong> finalized for <strong>{event.title}</strong> (${feeDueToday}.00 USD).
+                    Authorized rate for{' '}
+                    {matchedBusinessName ? (
+                      <>
+                        <strong className="text-forest dark:text-gold">{matchedBusinessName}</strong>{' '}
+                        (Vendor ID <strong className="font-mono text-forest dark:text-gold">{normalizedVendorId}</strong>)
+                      </>
+                    ) : (
+                      <>
+                        Vendor ID <strong className="font-mono text-forest dark:text-gold">{normalizedVendorId}</strong>
+                      </>
+                    )}{' '}
+                    finalized for <strong>{event.title}</strong> (${feeDueToday}.00 USD).
                   </>
                 ) : (
                   <>
@@ -682,9 +720,16 @@ export default function VendorPaymentPage({ event, onBack, onSuccessReturn }: Ve
                         <div className="flex items-center justify-between flex-wrap gap-2 text-xs text-emerald-800 dark:text-emerald-200 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/60 p-3 rounded-lg">
                           <div className="flex items-center space-x-2">
                             <CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
-                            <span className="font-medium">
-                              Vendor ID <strong>{normalizedVendorId}</strong> verified & authorized.
-                            </span>
+                            <div className="space-y-0.5">
+                              <span className="font-medium block">
+                                Vendor ID <strong>{normalizedVendorId}</strong> verified & authorized.
+                              </span>
+                              {matchedBusinessName && (
+                                <span className="text-[11px] font-bold text-emerald-900 dark:text-emerald-100 block">
+                                  Business Name: {matchedBusinessName}
+                                </span>
+                              )}
+                            </div>
                           </div>
                           <div className="flex items-center space-x-1 font-mono font-bold bg-emerald-100/90 dark:bg-emerald-900/60 text-emerald-900 dark:text-emerald-100 px-2.5 py-1 rounded border border-emerald-300 dark:border-emerald-700">
                             <span className="text-[10px] font-sans font-normal uppercase text-emerald-700 dark:text-emerald-300">Booth Fee:</span>
