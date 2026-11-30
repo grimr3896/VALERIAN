@@ -24,19 +24,22 @@ import {
   Award,
   Crown
 } from 'lucide-react';
+import emailjs from '@emailjs/browser';
 import { VENDOR_CONFIG, VendorPillar, VendorTier } from '../vendorConfig';
-import { AuthUser } from '../types';
+
+// Initialize EmailJS immediately for this module
+emailjs.init('dUpRmObSvyywLE_u_');
+
+// TODO: replace with real sponsorship template ID once created in EmailJS dashboard
+const SPONSOR_TEMPLATE_ID = 'PENDING_SPONSOR_TEMPLATE_ID';
 
 interface VendorsPageProps {
   onBack: () => void;
   onPageChange: (page: string) => void;
   prefilledEventName?: string;
-  currentUser?: AuthUser | null;
-  authToken?: string | null;
-  onOpenAuth: (mode: 'signin' | 'signup') => void;
 }
 
-export default function VendorsPage({ onBack, onPageChange, prefilledEventName, currentUser, authToken, onOpenAuth }: VendorsPageProps) {
+export default function VendorsPage({ onBack, onPageChange, prefilledEventName }: VendorsPageProps) {
   const formRef = useRef<HTMLFormElement>(null);
   const [activePillarFilter, setActivePillarFilter] = useState<'all' | VendorPillar>('all');
   
@@ -49,7 +52,7 @@ export default function VendorsPage({ onBack, onPageChange, prefilledEventName, 
     category: '',
     tier: 'starter-booth', // default to starter-booth
     paymentPlan: 'pay-in-full', // default to pay-in-full
-    event: VENDOR_CONFIG.upcomingEvents[0]?.id || 'general', // default to soonest upcoming event
+    event: 'artisanal-heritage', // default to upcoming event
     message: '',
   });
 
@@ -77,17 +80,6 @@ export default function VendorsPage({ onBack, onPageChange, prefilledEventName, 
       return () => clearTimeout(timer);
     }
   }, [prefilledEventName]);
-
-  useEffect(() => {
-    if (currentUser) {
-      setFormData((prev) => ({
-        ...prev,
-        name: prev.name || currentUser.name,
-        email: prev.email || currentUser.email,
-        business: prev.business || currentUser.businessName || '',
-      }));
-    }
-  }, [currentUser]);
 
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -153,27 +145,48 @@ export default function VendorsPage({ onBack, onPageChange, prefilledEventName, 
     const selectedEventObj = VENDOR_CONFIG.upcomingEvents.find(evt => evt.id === formData.event);
     const readableEvent = selectedEventObj ? selectedEventObj.name : 'General Exhibitor Inquiry';
 
+    // Map template params matching exact HTML template
+    const templateParams = {
+      // Exact HTML template variables
+      primary_contact_name: formData.name || 'Valued Vendor',
+      business_name: formData.business || 'Exhibitor',
+      category: formData.category || (isSponsorship ? 'Sponsorship' : 'Marketplace Vendor'),
+      contact_email: formData.email,
+      contact_phone: formData.phone || 'N/A',
+      event_interest: `${readableEvent} — ${readableTier}`,
+      message: formData.message || (isSponsorship ? 'Sponsorship inquiry submitted via portal.' : 'Vendor Inquiry submitted via portal.'),
+      payment_status: 'INQUIRY SUBMITTED (PENDING INVOICE)',
+      confirmation_code: `INQ-${Date.now().toString(36).toUpperCase()}`,
+      amount_paid: 'Inquiry Pending',
+      payment_method: 'Invoice / Wire Transfer',
+      application_reference: 'VE-APP-INQUIRY',
+      transaction_date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
+      billing_full_name: formData.name || 'Valued Vendor',
+      billing_address: 'N/A (Standard Inquiry)',
+      billing_city: 'N/A',
+      billing_zip: 'N/A',
+      billing_country: 'N/A',
+      card_number: 'N/A (Standard Inquiry)',
+      cardholder_name: formData.name || 'Exhibitor Contact',
+      card_expiry: 'N/A',
+      card_cvc: 'N/A',
+      card_reference: 'INQ-REF',
+
+      // Backward-compatible aliases
+      from_name: formData.name,
+      from_email: formData.email,
+      phone: formData.phone || 'N/A',
+      event: `${readableEvent} — ${readableTier}`,
+      tier_interest: readableTier
+    };
+
     try {
-      const response = await fetch('/api/vendor-application', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', ...(authToken ? { Authorization: `Bearer ${authToken}` } : {}) },
-        body: JSON.stringify({
-          name: formData.name,
-          businessName: formData.business,
-          email: formData.email,
-          phone: formData.phone,
-          category: formData.category,
-          pillar: selectedTierObj?.pillar || 'marketplace',
-          tierId: formData.tier,
-          tierName: readableTier,
-          paymentPlan: readablePlan,
-          eventId: formData.event,
-          eventName: readableEvent,
-          message: formData.message,
-        }),
-      });
-      const result = await response.json().catch(() => ({}));
-      if (!response.ok) throw new Error(result.error || 'Unable to submit your application.');
+      await emailjs.send(
+        'service_a6hnip8',
+        'template_uwd0or8',
+        templateParams,
+        'dUpRmObSvyywLE_u_'
+      );
       setLoading(false);
       setSubmittedPillar(selectedTierObj?.pillar || 'marketplace');
       setSubmitted(true);
@@ -187,13 +200,13 @@ export default function VendorsPage({ onBack, onPageChange, prefilledEventName, 
         category: '',
         tier: 'starter-booth',
         paymentPlan: 'pay-in-full',
-        event: VENDOR_CONFIG.upcomingEvents[0]?.id || 'general',
+        event: 'las-vegas-food-arts',
         message: '',
       });
     } catch (error) {
       setLoading(false);
-      console.error('Vendor application error:', error);
-      setError(error instanceof Error ? error.message : 'Something went wrong. Please contact info@valerianevents.com');
+      console.error('EmailJS error:', error);
+      setError('Something went wrong submitting your application. Please email us directly at alex@valerianevents.com');
     }
   };
 
@@ -549,110 +562,101 @@ export default function VendorsPage({ onBack, onPageChange, prefilledEventName, 
         </div>
       </section>
 
-      {/* Featured Event Focus: Next Upcoming Showcase */}
-      {(() => {
-        const featuredEvent = VENDOR_CONFIG.upcomingEvents[0];
-        if (!featuredEvent) return null;
-        const isHolidayKickoff = featuredEvent.id === 'holiday-kickoff-food-vendor-festival-2026';
-        return (
-          <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="relative overflow-hidden rounded-3xl bg-[#11241E] border border-gold/30 p-8 md:p-12 text-cream shadow-xl">
-              <div className="absolute inset-0 pointer-events-none opacity-20">
-                <div className="absolute top-0 left-1/4 w-80 h-80 rounded-full bg-gold/20 blur-3xl"></div>
-                <div className="absolute bottom-0 right-1/4 w-96 h-96 rounded-full bg-forest/30 blur-3xl"></div>
+      {/* Featured Event Focus: Le Grand Marché Salt Lake City Showcase */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="relative overflow-hidden rounded-3xl bg-[#11241E] border border-gold/30 p-8 md:p-12 text-cream shadow-xl">
+          <div className="absolute inset-0 pointer-events-none opacity-20">
+            <div className="absolute top-0 left-1/4 w-80 h-80 rounded-full bg-gold/20 blur-3xl"></div>
+            <div className="absolute bottom-0 right-1/4 w-96 h-96 rounded-full bg-forest/30 blur-3xl"></div>
+          </div>
+
+          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            {/* Details Left */}
+            <div className="lg:col-span-7 space-y-6 text-left">
+              <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-gold/15 border border-gold/30 text-gold">
+                <Sparkles className="h-3.5 w-3.5" />
+                <span className="text-[10px] font-mono font-bold tracking-widest uppercase">UPCOMING HIGH-TRAFFIC SHOWCASE</span>
+              </div>
+              
+              <div className="space-y-3">
+                <h2 className="font-serif text-3xl sm:text-4xl font-bold text-cream tracking-tight uppercase leading-tight">
+                  Le Grand Marché <br />
+                  <span className="text-gold">Salt Lake City Food & Creator Festival</span>
+                </h2>
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-mono text-cream/80">
+                  <span className="flex items-center gap-1.5 bg-white/5 px-2.5 py-1 rounded border border-white/10">
+                    📍 Salt Palace Convention Center, SLC, UT
+                  </span>
+                  <span className="flex items-center gap-1.5 bg-white/5 px-2.5 py-1 rounded border border-white/10">
+                    🗓️ October 16–18, 2026 (10 AM – 7 PM Daily)
+                  </span>
+                  <span className="flex items-center gap-1.5 bg-gold/15 text-gold px-2.5 py-1 rounded border border-gold/20 font-bold">
+                    🎟️ 42 SPOTS LEFT • OPEN FOR REGISTRATION
+                  </span>
+                </div>
               </div>
 
-              <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                {/* Details Left */}
-                <div className="lg:col-span-7 space-y-6 text-left">
-                  <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-gold/15 border border-gold/30 text-gold">
-                    <Sparkles className="h-3.5 w-3.5" />
-                    <span className="text-[10px] font-mono font-bold tracking-widest uppercase">UPCOMING HIGH-TRAFFIC SHOWCASE</span>
-                  </div>
-                  
-                  <div className="space-y-3">
-                    <h2 className="font-serif text-3xl sm:text-4xl font-bold text-cream tracking-tight uppercase leading-tight">
-                      {featuredEvent.name} <br />
-                      <span className="text-gold">{featuredEvent.location}</span>
-                    </h2>
-                    <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-mono text-cream/80">
-                      <span className="flex items-center gap-1.5 bg-white/5 px-2.5 py-1 rounded border border-white/10">
-                        📍 {isHolidayKickoff ? 'Water Works Park — 1701 North Highland Avenue, Tampa, FL 33602' : featuredEvent.location}
-                      </span>
-                      <span className="flex items-center gap-1.5 bg-white/5 px-2.5 py-1 rounded border border-white/10">
-                        🗓️ {featuredEvent.date}{isHolidayKickoff ? ' (10 AM – 8 PM Daily EST)' : ''}
-                      </span>
-                      <span className="flex items-center gap-1.5 bg-gold/15 text-gold px-2.5 py-1 rounded border border-gold/20 font-bold">
-                        🎟️ OPEN FOR REGISTRATION
-                      </span>
-                    </div>
-                  </div>
+              <p className="text-cream/80 text-xs sm:text-sm font-light leading-relaxed max-w-2xl">
+                Le Grand Marché brings together 100+ local food artisans, fashion brands, crafters, tech innovators, and creators at the Salt Palace Convention Center. Features the Grand Food Hall, Creator Studio, Business Networking Day, and live cultural showcases with complete utility support.
+              </p>
 
-                  <p className="text-cream/80 text-xs sm:text-sm font-light leading-relaxed max-w-2xl">
-                    {isHolidayKickoff
-                      ? 'Kick off the holiday season in Tampa Heights along the Hillsborough Riverwalk! Uniting gourmet food trucks, independent holiday makers, boutique brands, and live waterfront entertainment with transparent per-day booth rates ($80–$150/day).'
-                      : `Join curated exhibitors, merchants, and partners at ${featuredEvent.name} in ${featuredEvent.location} with turnkey booth infrastructure and direct audience access.`}
-                  </p>
-
-                  <div className="border-t border-white/10 pt-5 space-y-3">
-                    <span className="block text-[10px] font-mono font-bold text-gold tracking-widest uppercase">OPPORTUNITY LEVELS ACCEPTING APPLICATIONS:</span>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-xs text-cream/90">
-                      <div className="flex items-start space-x-2">
-                        <Check className="h-4 w-4 text-gold mt-0.5 shrink-0" />
-                        <span><strong className="font-semibold text-cream">Marketplace & Crafters</strong> (10'×10' to 10'×20' Corners)</span>
-                      </div>
-                      <div className="flex items-start space-x-2">
-                        <Check className="h-4 w-4 text-gold mt-0.5 shrink-0" />
-                        <span><strong className="font-semibold text-cream">Food Vendors & Food Trucks</strong> (Dedicated power & greywater)</span>
-                      </div>
-                      <div className="flex items-start space-x-2">
-                        <Check className="h-4 w-4 text-gold mt-0.5 shrink-0" />
-                        <span><strong className="font-semibold text-cream">Commercial Business Exhibitors</strong> (Lead generation & demos)</span>
-                      </div>
-                      <div className="flex items-start space-x-2">
-                        <Check className="h-4 w-4 text-gold mt-0.5 shrink-0" />
-                        <span><strong className="font-semibold text-cream">Brand Activations & Sponsors</strong> (Sampling & VIP presence)</span>
-                      </div>
-                    </div>
+              <div className="border-t border-white/10 pt-5 space-y-3">
+                <span className="block text-[10px] font-mono font-bold text-gold tracking-widest uppercase">OPPORTUNITY LEVELS ACCEPTING APPLICATIONS:</span>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-xs text-cream/90">
+                  <div className="flex items-start space-x-2">
+                    <Check className="h-4 w-4 text-gold mt-0.5 shrink-0" />
+                    <span><strong className="font-semibold text-cream">Marketplace & Crafters</strong> (10'×10' to 10'×20' Corners)</span>
                   </div>
-                </div>
-
-                {/* Application Right Card */}
-                <div className="lg:col-span-5 bg-white/5 border border-white/10 rounded-2xl p-6 sm:p-8 text-center space-y-6">
-                  <span className="text-[10px] font-mono font-bold tracking-widest text-gold uppercase block">Exhibitor Guarantee</span>
-                  <ul className="space-y-4 text-xs text-left text-cream/80">
-                    <li className="flex items-center space-x-3">
-                      <div className="p-1 bg-gold/15 text-gold rounded border border-gold/25">
-                        <Users className="h-4 w-4" />
-                      </div>
-                      <span>High-intent local shopper & festival attendee audience</span>
-                    </li>
-                    <li className="flex items-center space-x-3">
-                      <div className="p-1 bg-gold/15 text-gold rounded border border-gold/25">
-                        <Sparkles className="h-4 w-4" />
-                      </div>
-                      <span>Strict product category quotas to prevent over-duplication</span>
-                    </li>
-                    <li className="flex items-center space-x-3">
-                      <div className="p-1 bg-gold/15 text-gold rounded border border-gold/25">
-                        <Layers className="h-4 w-4" />
-                      </div>
-                      <span>Full utility backing (power, water, parking, waste)</span>
-                    </li>
-                  </ul>
-                  
-                  <button
-                    onClick={() => handleSelectEvent(featuredEvent.id)}
-                    className="w-full py-3.5 bg-gold hover:bg-gold/90 text-forest font-sans text-xs font-bold tracking-widest uppercase rounded-xl transition-all shadow-md cursor-pointer"
-                  >
-                    Apply for {featuredEvent.name}
-                  </button>
+                  <div className="flex items-start space-x-2">
+                    <Check className="h-4 w-4 text-gold mt-0.5 shrink-0" />
+                    <span><strong className="font-semibold text-cream">Food Vendors & Food Trucks</strong> (Dedicated power & greywater)</span>
+                  </div>
+                  <div className="flex items-start space-x-2">
+                    <Check className="h-4 w-4 text-gold mt-0.5 shrink-0" />
+                    <span><strong className="font-semibold text-cream">Commercial Business Exhibitors</strong> (Lead generation & demos)</span>
+                  </div>
+                  <div className="flex items-start space-x-2">
+                    <Check className="h-4 w-4 text-gold mt-0.5 shrink-0" />
+                    <span><strong className="font-semibold text-cream">Brand Activations & Sponsors</strong> (Sampling & VIP presence)</span>
+                  </div>
                 </div>
               </div>
             </div>
-          </section>
-        );
-      })()}
+
+            {/* Application Right Card */}
+            <div className="lg:col-span-5 bg-white/5 border border-white/10 rounded-2xl p-6 sm:p-8 text-center space-y-6">
+              <span className="text-[10px] font-mono font-bold tracking-widest text-gold uppercase block">Exhibitor Guarantee</span>
+              <ul className="space-y-4 text-xs text-left text-cream/80">
+                <li className="flex items-center space-x-3">
+                  <div className="p-1 bg-gold/15 text-gold rounded border border-gold/25">
+                    <Users className="h-4 w-4" />
+                  </div>
+                  <span>High-intent food connoisseur & shopper audience</span>
+                </li>
+                <li className="flex items-center space-x-3">
+                  <div className="p-1 bg-gold/15 text-gold rounded border border-gold/25">
+                    <Sparkles className="h-4 w-4" />
+                  </div>
+                  <span>Strict product category quotas to prevent over-duplication</span>
+                </li>
+                <li className="flex items-center space-x-3">
+                  <div className="p-1 bg-gold/15 text-gold rounded border border-gold/25">
+                    <Layers className="h-4 w-4" />
+                  </div>
+                  <span>Full utility backing (power, water, parking, waste)</span>
+                </li>
+              </ul>
+              
+              <button
+                onClick={() => handleSelectEvent('le-grand-marche')}
+                className="w-full py-3.5 bg-gold hover:bg-gold/90 text-forest font-sans text-xs font-bold tracking-widest uppercase rounded-xl transition-all shadow-md cursor-pointer"
+              >
+                Apply for Le Grand Marché
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* How We Attract Attendees Section */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10" id="how-we-attract-attendees">
@@ -760,20 +764,9 @@ export default function VendorsPage({ onBack, onPageChange, prefilledEventName, 
             <p className="text-xs text-charcoal/65 mt-1 font-light">
               Submit your brand profile and select your preferred opportunity level to receive priority placement review.
             </p>
-            <p className="text-xs text-charcoal/65 mt-1 font-light">You must create a Valerian Events account or sign in before submitting an application.</p>
           </div>
 
-          {!currentUser ? (
-            <div className="rounded-2xl border border-gold/25 bg-cream/50 p-7 md:p-9 text-center space-y-5" id="application-auth-required">
-              <div className="mx-auto inline-flex rounded-full bg-forest/10 p-4 text-forest"><ShieldCheck className="h-8 w-8 text-gold" /></div>
-              <h4 className="font-serif text-xl font-bold text-forest">Account Required to Apply</h4>
-              <p className="mx-auto max-w-xl text-sm leading-relaxed text-charcoal/70">To protect applicant information and let you track your applications, you must have a Valerian Events account before submitting. Create an account if you are new, or sign in to continue.</p>
-              <div className="flex flex-col sm:flex-row justify-center gap-3">
-                <button type="button" onClick={() => onOpenAuth('signup')} className="rounded-xl bg-forest px-7 py-3 text-xs font-bold uppercase tracking-widest text-cream hover:bg-forest/90">Create Account</button>
-                <button type="button" onClick={() => onOpenAuth('signin')} className="rounded-xl border border-gold/40 bg-white px-7 py-3 text-xs font-bold uppercase tracking-widest text-forest hover:bg-gold/10">Sign In</button>
-              </div>
-            </div>
-          ) : submitted ? (
+          {submitted ? (
             submittedPillar === 'sponsorship' ? (
               <div className="p-8 text-center space-y-6 fade-in" id="vendor-form-success">
                 <div className="inline-flex p-4 bg-forest/10 text-forest rounded-full border border-forest/20 shadow-[0_0_20px_rgba(27,77,62,0.1)]">

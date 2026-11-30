@@ -581,7 +581,7 @@ export const ALL_VENDOR_EVENTS: UpcomingVendorEvent[] = [
     "id": "holiday-kickoff-food-vendor-festival-2026",
     "name": "Holiday Kickoff Food & Vendor Festival 2026",
     "date": "Nov 27–29, 2026",
-    "location": "1701 North Highland Avenue - Tampa, FL 33602"
+    "location": "1701 North Highland Avenue, Tampa, FL 33602"
   }
 ];
 

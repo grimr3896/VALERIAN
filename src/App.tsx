@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
-import { PageType, Event, AuthUser } from './types';
+import { PageType, Event } from './types';
 import Navbar from './components/Navbar';
-import AuthModal from './components/AuthModal';
 import Footer from './components/Footer';
 import EventCard from './components/EventCard';
 import EventDetailPage from './components/EventDetailPage';
@@ -15,7 +14,6 @@ import RefundPolicyPage from './components/RefundPolicyPage';
 import VendorPaymentPage from './components/VendorPaymentPage';
 import Accordion from './components/Accordion';
 import ContactForm from './components/ContactForm';
-import { supabase } from './lib/supabase';
 // @ts-ignore
 import foodTruckFestivalImg from './assets/images/food_truck_vendor_festival.jpg';
 import { EVENTS_DATA, VENDOR_CATEGORIES, FAQS_DATA, FOUNDER_DATA } from './data';
@@ -57,11 +55,6 @@ export default function App() {
   const [timeFilter, setTimeFilter] = useState<'upcoming' | 'past'>('upcoming');
   const [searchQuery, setSearchQuery] = useState<string>('');
   
-  // In-memory Auth Session State (Bearer token held strictly in memory)
-  const [authUser, setAuthUser] = useState<AuthUser | null>(null);
-  const [authToken, setAuthToken] = useState<string | null>(null);
-  const [authModalMode, setAuthModalMode] = useState<'signin' | 'signup' | null>(null);
-
   // Custom Toast State
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [toastType, setToastType] = useState<'success' | 'info'>('success');
@@ -73,49 +66,6 @@ export default function App() {
       setToastMessage(null);
     }, 4000);
   };
-
-  const handleAuthSuccess = (user: AuthUser, token: string, mode: 'signin' | 'signup') => {
-    setAuthUser(user);
-    setAuthToken(token);
-    setAuthModalMode(null);
-    triggerToast(
-      mode === 'signup' ? `Account created! Welcome, ${user.name}.` : `Welcome back, ${user.name}.`,
-      'success'
-    );
-  };
-
-  const handleLogout = async () => {
-    const tokenToRevoke = authToken;
-    setAuthUser(null);
-    setAuthToken(null);
-    if (tokenToRevoke) {
-      try {
-        await fetch('/api/auth/logout', {
-          method: 'POST',
-          headers: { Authorization: `Bearer ${tokenToRevoke}` },
-        });
-      } catch {
-        // Ignore network errors on logout; client state is cleared
-      }
-    }
-    triggerToast('You have been logged out.', 'info');
-  };
-
-  // Restore OAuth sessions after Google redirects back to the site.
-  useEffect(() => {
-    let mounted = true;
-    const applySession = (session: any) => {
-      if (!mounted || !session?.access_token || !session?.user) return;
-      const profile = session.user.user_metadata || {};
-      const name = String(profile.full_name || profile.name || session.user.email?.split('@')[0] || 'Exhibitor');
-      setAuthUser({ id: session.user.id, name, email: session.user.email || '', businessName: String(profile.business_name || ''), createdAt: session.user.created_at || new Date().toISOString() });
-      setAuthToken(session.access_token);
-      setAuthModalMode(null);
-    };
-    supabase.auth.getSession().then(({ data }) => applySession(data.session));
-    const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => applySession(session));
-    return () => { mounted = false; listener.subscription.unsubscribe(); };
-  }, []);
 
   // URL state synchronization on mount & browser back/forward buttons
   useEffect(() => {
@@ -198,7 +148,6 @@ export default function App() {
       const slug = getEventSlug(event);
       const matchesTitle = event.title.toLowerCase().includes(q);
       const matchesLocation = event.location.toLowerCase().includes(q);
-      const matchesTag = event.tag.toLowerCase().includes(q);
       const matchesCategory = event.category.toLowerCase().includes(q);
       const matchesDescription = event.description.toLowerCase().includes(q);
       const matchesSlug = slug.includes(q);
@@ -208,7 +157,6 @@ export default function App() {
       return (
         matchesTitle || 
         matchesLocation || 
-        matchesTag ||
         matchesCategory || 
         matchesDescription || 
         matchesSlug || 
@@ -293,21 +241,7 @@ export default function App() {
       )}
 
       {/* Navigation */}
-      <Navbar
-        currentPage={currentPage}
-        onPageChange={handlePageChange}
-        currentUser={authUser}
-        onOpenAuth={(mode) => setAuthModalMode(mode)}
-        onLogout={handleLogout}
-      />
-
-      {/* Sign In / Sign Up Modal */}
-      <AuthModal
-        isOpen={authModalMode !== null}
-        initialMode={authModalMode || 'signin'}
-        onClose={() => setAuthModalMode(null)}
-        onSuccess={handleAuthSuccess}
-      />
+      <Navbar currentPage={currentPage} onPageChange={handlePageChange} />
 
       {/* Main Page Routing */}
       <main className="flex-grow">
@@ -336,7 +270,7 @@ export default function App() {
                 <div className="inline-flex items-center space-x-2 px-4 py-2 rounded-full bg-forest/15 border border-gold/40 text-forest backdrop-blur-xs">
                   <Sparkles className="h-4 w-4 text-gold" />
                   <span className="text-[11px] md:text-xs font-bold tracking-widest uppercase font-mono">
-                    2026–2027 National Schedule – 45+ Locations
+                    Debut Season 2026 – 5 Cities | Apply by May 15, 2026
                   </span>
                 </div>
                 
@@ -375,7 +309,7 @@ export default function App() {
 
               {/* Decorative side margins indicators */}
               <div className="absolute bottom-6 left-6 right-6 hidden md:flex items-center justify-between text-[10px] text-forest/70 font-mono tracking-widest uppercase">
-                <span>[ NATIONWIDE METROS · 100% SALES KEPT ]</span>
+                <span>[ 5 MAJOR METROS · 100% SALES KEPT ]</span>
                 <span>FLAT BOOTH FEE · COI VERIFICATION INCLUDED</span>
               </div>
             </section>
@@ -446,7 +380,7 @@ export default function App() {
                     <div className="p-6 space-y-3 flex-1 flex flex-col justify-between">
                       <div className="space-y-2">
                         <span className="text-[10px] font-bold text-gold tracking-widest uppercase font-sans block">
-                          {evt.location}
+                          {evt.tag} • {evt.location}
                         </span>
                         <h3 className="font-serif text-lg font-bold text-forest group-hover:text-gold transition-colors line-clamp-2">
                           {evt.title}
@@ -1025,9 +959,6 @@ export default function App() {
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
             prefilledEventName={selectedEventForApplication}
-            currentUser={authUser}
-            authToken={authToken}
-            onOpenAuth={(mode) => setAuthModalMode(mode)}
           />
         )}
 
@@ -1104,9 +1035,6 @@ export default function App() {
               <div className="lg:col-span-7">
                 <ContactForm
                   prefilledEventName={selectedEventForApplication}
-                  currentUser={authUser}
-                  authToken={authToken}
-                  onOpenAuth={(mode) => setAuthModalMode(mode)}
                   onSuccess={() => {
                     triggerToast("Your application has been securely transmitted!", "success");
                   }}

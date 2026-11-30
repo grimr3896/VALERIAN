@@ -1,18 +1,18 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Send, CheckCircle2, RefreshCw, CalendarDays } from 'lucide-react';
+import emailjs from '@emailjs/browser';
 import { EVENTS_DATA } from '../data';
 import { sortUpcomingEvents, sortPastEvents } from '../utils/eventDateUtils';
-import { AuthUser } from '../types';
+
+// Initialize EmailJS immediately so it is configured before any send call
+emailjs.init('dUpRmObSvyywLE_u_');
 
 interface ContactFormProps {
   prefilledEventName?: string;
-  currentUser?: AuthUser | null;
-  authToken?: string | null;
-  onOpenAuth: (mode: 'signin' | 'signup') => void;
   onSuccess?: () => void;
 }
 
-export default function ContactForm({ prefilledEventName, currentUser, authToken, onOpenAuth, onSuccess }: ContactFormProps) {
+export default function ContactForm({ prefilledEventName, onSuccess }: ContactFormProps) {
   const formRef = useRef<HTMLFormElement>(null);
   const [formData, setFormData] = useState({
     name: '',
@@ -45,17 +45,6 @@ export default function ContactForm({ prefilledEventName, currentUser, authToken
     }
   }, [prefilledEventName]);
 
-  useEffect(() => {
-    if (currentUser) {
-      setFormData((prev) => ({
-        ...prev,
-        name: prev.name || currentUser.name,
-        email: prev.email || currentUser.email,
-        business: prev.business || currentUser.businessName || '',
-      }));
-    }
-  }, [currentUser]);
-
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
@@ -73,21 +62,22 @@ export default function ContactForm({ prefilledEventName, currentUser, authToken
 
     setLoading(true);
 
+    const templateParams = {
+      from_name: formData.name,
+      business_name: formData.business,
+      from_email: formData.email,
+      phone: formData.phone,
+      event: formData.event,
+      message: formData.message
+    };
+
     try {
-      const response = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', ...(authToken ? { Authorization: `Bearer ${authToken}` } : {}) },
-        body: JSON.stringify({
-          name: formData.name,
-          businessName: formData.business,
-          email: formData.email,
-          phone: formData.phone,
-          eventInterest: formData.event,
-          message: formData.message,
-        }),
-      });
-      const result = await response.json().catch(() => ({}));
-      if (!response.ok) throw new Error(result.error || 'Unable to submit your message.');
+      await emailjs.send(
+        'service_a6hnip8',
+        'template_uwd0or8',
+        templateParams,
+        'dUpRmObSvyywLE_u_'
+      );
       setLoading(false);
       setSubmitted(true);
       if (onSuccess) {
@@ -104,8 +94,8 @@ export default function ContactForm({ prefilledEventName, currentUser, authToken
       });
     } catch (error) {
       setLoading(false);
-      console.error('Contact form error:', error);
-      setError(error instanceof Error ? error.message : 'Something went wrong. Please email info@valerianevents.com');
+      console.error('EmailJS error:', error);
+      setError('Something went wrong. Please email us at alex@valerianevents.com');
     }
   };
 
@@ -120,20 +110,6 @@ export default function ContactForm({ prefilledEventName, currentUser, authToken
     });
     setSubmitted(false);
   };
-
-  if (!currentUser) {
-    return (
-      <div className="p-8 md:p-10 bg-white border border-gold/20 rounded-2xl shadow-xl shadow-forest/5 text-center space-y-5" id="contact-auth-required">
-        <div className="mx-auto inline-flex rounded-full bg-forest/10 p-4"><CheckCircle2 className="h-8 w-8 text-gold" /></div>
-        <h3 className="font-serif text-xl font-bold text-forest">Account Required</h3>
-        <p className="mx-auto max-w-md text-sm leading-relaxed text-charcoal/70">You must create a Valerian Events account or sign in before submitting an application or inquiry through this form.</p>
-        <div className="flex flex-col sm:flex-row justify-center gap-3">
-          <button type="button" onClick={() => onOpenAuth('signup')} className="rounded-xl bg-forest px-7 py-3 text-xs font-bold uppercase tracking-widest text-cream hover:bg-forest/90">Create Account</button>
-          <button type="button" onClick={() => onOpenAuth('signin')} className="rounded-xl border border-gold/40 bg-white px-7 py-3 text-xs font-bold uppercase tracking-widest text-forest hover:bg-gold/10">Sign In</button>
-        </div>
-      </div>
-    );
-  }
 
   if (submitted) {
     return (
