@@ -53,7 +53,8 @@ export const AUTHORIZED_VENDOR_IDS = [
   'WZB-998',
   'VOW-061',
   'PLC-559',
-  'AWC-029'
+  'AWC-029',
+  'AWC-033'
 ] as const;
 
 // Custom fee mapping per Vendor ID; defaults to $300 unless specified
@@ -61,11 +62,13 @@ export const VENDOR_ID_CUSTOM_FEES: Record<string, number> = {
   'PLC-559': 15,
   'MUZ-225': 450,
   'AWC-029': 80,
+  'AWC-033': 150,
 };
 
 // Business name mapping per Vendor ID
 export const VENDOR_ID_BUSINESS_NAMES: Record<string, string> = {
   'AWC-029': 'Coiled Creations Collection by Anne',
+  'AWC-033': 'Baked By Danny',
 };
 
 function getInitialVendorIdFromUrl(): string {
