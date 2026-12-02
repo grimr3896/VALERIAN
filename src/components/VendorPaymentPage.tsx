@@ -62,7 +62,7 @@ export const VENDOR_ID_CUSTOM_FEES: Record<string, number> = {
   'PLC-559': 15,
   'MUZ-225': 450,
   'AWC-029': 80,
-  'AWC-033': 150,
+  'AWC-033': 125,
 };
 
 // Business name mapping per Vendor ID
